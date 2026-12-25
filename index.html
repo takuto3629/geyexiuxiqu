@@ -1,0 +1,2101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>旅客过夜休息区 · 席位管理演示</title>
+<style>
+:root{
+  --bg:#F4F7FB;
+  --surface:#FFFFFF;
+  --surface-soft:#F8FAFC;
+  --border:#E2E8F0;
+  --border-strong:#CBD5E1;
+  --text:#0F172A;
+  --muted:#64748B;
+  --subtle:#94A3B8;
+
+  /* 民航蓝 */
+  --blue:#2563EB;
+  --blue-hover:#1D4ED8;
+  --blue-soft:#EFF6FF;
+  --blue-border:#93C5FD;
+  --blue-text:#1E40AF;
+
+  /* 中转玫红 */
+  --rose:#DB2777;
+  --rose-hover:#BE185D;
+  --rose-soft:#FDF2F8;
+  --rose-border:#F9A8D4;
+  --rose-text:#9D174D;
+
+  /* 语义状态 */
+  --ok:#16A34A;
+  --ok-soft:#F0FDF4;
+  --ok-border:#BBF7D0;
+  --warn:#D97706;
+  --warn-soft:#FFFBEB;
+  --warn-border:#FCD34D;
+  --danger:#DC2626;
+  --danger-soft:#FEF2F2;
+  --danger-border:#FCA5A5;
+
+  --shadow-sm:0 1px 2px rgba(15,23,42,.04),0 2px 8px rgba(15,23,42,.03);
+  --shadow-md:0 10px 30px rgba(15,23,42,.09);
+  --shadow-lg:0 20px 50px rgba(15,23,42,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+}
+.app{max-width:1420px;margin:0 auto;padding:12px 16px 26px;display:flex;flex-direction:column;gap:12px}
+
+/* ========== 极简顶栏 ========== */
+.topbar{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:9px 15px;min-height:58px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  box-shadow:var(--shadow-sm);
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{
+  width:36px;height:36px;border-radius:10px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--blue) 0%,var(--rose) 100%);
+  color:#fff;font-weight:800;font-size:13px;letter-spacing:.4px;
+  display:grid;place-items:center;
+  box-shadow:0 4px 12px rgba(219,39,119,.2);
+}
+.title-input{
+  background:transparent;border:1px dashed transparent;color:var(--text);
+  font-size:16px;font-weight:700;padding:2px 6px;border-radius:7px;
+  width:255px;max-width:56vw;letter-spacing:-.2px;
+}
+.title-input:hover,.title-input:focus{border-color:var(--blue-border);background:var(--blue-soft);outline:none}
+.top-meta{font-size:12px;color:var(--muted);padding-left:6px}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.date-pill{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:9px;
+  border:1px solid var(--border);background:var(--surface-soft);font-size:12px;color:var(--muted);font-weight:600;
+}
+.date-pill input{border:0;background:transparent;color:var(--text);font-size:12px;font-weight:600;outline:none;font-family:inherit}
+.clock{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;font-weight:700;min-width:44px;text-align:right}
+
+/* ========== 顶部 6 卡总览 ========== */
+.overview-grid{
+  display:grid;grid-template-columns:repeat(6,1fr);gap:10px;
+}
+@media(max-width:1180px){.overview-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){.overview-grid{grid-template-columns:repeat(2,1fr)}}
+.ov-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:13px;
+  padding:10px 13px;box-shadow:var(--shadow-sm);
+  display:flex;flex-direction:column;gap:2px;font-variant-numeric:tabular-nums;
+  transition:border-color .15s,box-shadow .15s,transform .12s;
+  text-align:left;font-family:inherit;color:inherit;
+}
+.ov-card.clickable{cursor:pointer}
+.ov-card.clickable:hover{transform:translateY(-1px);box-shadow:var(--shadow-md);border-color:var(--blue-border)}
+.ov-card .ol{font-size:11.5px;color:var(--muted);font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:4px}
+.ov-card .ov{font-size:22px;font-weight:800;line-height:1.18;color:var(--text)}
+.ov-card .os{font-size:11.5px;color:var(--muted)}
+.ov-card.green .ov{color:var(--ok)}
+.ov-card.blue .ov{color:var(--blue)}
+.ov-card.warn{border-color:var(--warn-border);background:var(--warn-soft)}
+.ov-card.warn .ov{color:var(--warn)}
+.ov-card.danger{border-color:var(--danger-border);background:var(--danger-soft)}
+.ov-card.danger .ov{color:var(--danger)}
+.ov-card.rose .ov{color:var(--rose)}
+
+/* ========== 演示条 ========== */
+.demo-bar{
+  display:none;background:linear-gradient(90deg,var(--blue-soft),var(--rose-soft));
+  border:1px solid var(--blue-border);border-radius:11px;padding:8px 14px;
+  align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;
+}
+.demo-bar.show{display:flex}
+
+/* ========== 按钮与标签 ========== */
+.btn{
+  background:var(--surface);border:1px solid var(--border-strong);color:var(--text);
+  border-radius:9px;padding:6px 12px;font-size:12.5px;font-weight:600;
+  cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:5px;
+  white-space:nowrap;font-family:inherit;
+}
+.btn:hover{background:var(--surface-soft);border-color:#94A3B8}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{background:var(--blue-hover)}
+.btn.rose{background:var(--rose);border-color:var(--rose);color:#fff}
+.btn.rose:hover{background:var(--rose-hover)}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.ok:hover{background:#15803D}
+.btn.warn{background:var(--warn-soft);border-color:var(--warn-border);color:#B45309}
+.btn.warn:hover{background:#FEF3C7}
+.btn.danger{background:var(--danger-soft);border-color:var(--danger-border);color:#B91C1C}
+.btn.danger:hover{background:#FEE2E2}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
+.btn.ghost:hover{background:#E2E8F0;color:var(--text)}
+.btn.sm{padding:4px 10px;font-size:12px;border-radius:7px}
+.btn.xs{padding:2px 8px;font-size:11.5px;border-radius:6px}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+
+.tag{
+  display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;
+  font-size:11px;font-weight:700;white-space:nowrap;
+}
+.tag.blue{background:var(--blue-soft);color:var(--blue-text);border:1px solid var(--blue-border)}
+.tag.rose{background:var(--rose-soft);color:var(--rose-text);border:1px solid var(--rose-border)}
+.tag.ok{background:var(--ok-soft);color:#15803D;border:1px solid var(--ok-border)}
+.tag.warn{background:var(--warn-soft);color:#B45309;border:1px solid var(--warn-border)}
+.tag.danger{background:var(--danger-soft);color:#B91C1C;border:1px solid var(--danger-border)}
+.tag.gray{background:#F1F5F9;color:var(--muted);border:1px solid var(--border)}
+
+.badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:18px;height:18px;padding:0 5px;border-radius:999px;
+  font-size:11px;font-weight:700;background:#E2E8F0;color:var(--text);font-variant-numeric:tabular-nums;
+}
+.badge.warn{background:#FDE68A;color:#92400E}
+.badge.danger{background:#FECACA;color:#991B1B}
+.badge.ok{background:#BBF7D0;color:#14532D}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--subtle);flex-shrink:0}
+.dot.ok{background:var(--ok)}
+.dot.warn{background:var(--warn)}
+
+/* ========== 轻量 4 页签导航 ========== */
+.tabs-bar{
+  display:inline-flex;flex-wrap:wrap;gap:4px;
+  background:#E9EEF5;padding:4px;border-radius:12px;align-self:flex-start;
+  max-width:100%;
+}
+.tab-btn{
+  border:0;background:transparent;color:var(--muted);
+  padding:7px 14px;border-radius:9px;font-size:13px;font-weight:700;
+  cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:6px;
+  font-family:inherit;white-space:nowrap;
+}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.active{background:var(--surface);color:var(--blue-text);box-shadow:0 1px 4px rgba(15,23,42,.08)}
+.tab-pane{display:none;flex-direction:column;gap:12px}
+.tab-pane.active{display:flex}
+
+/* ========== 卡片 ========== */
+.card{
+  background:var(--surface);border:1px solid var(--border);border-radius:15px;
+  padding:14px 16px;box-shadow:var(--shadow-sm);
+  display:flex;flex-direction:column;gap:11px;
+}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.card-title{font-size:14.5px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card-sub{font-size:12px;color:var(--muted)}
+
+input[type=text],input[type=number],input[type=date],select{
+  background:#FFFFFF;border:1px solid var(--border-strong);color:var(--text);
+  border-radius:8px;padding:7px 10px;font-size:13px;outline:none;font-family:inherit;
+}
+input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+
+/* ========== ① 座位安排：操作条 & 60 座平面图 ========== */
+.toolbar-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.seg{
+  display:inline-flex;background:#F1F5F9;border:1px solid var(--border);
+  border-radius:10px;padding:3px;gap:2px;flex-shrink:0;
+}
+.seg button{
+  background:transparent;border:0;color:var(--muted);padding:6px 16px;border-radius:7px;
+  font-size:13px;font-weight:700;cursor:pointer;transition:.15s;font-family:inherit;
+}
+.seg button.active-male{background:var(--blue);color:#fff;box-shadow:0 2px 6px rgba(37,99,235,.26)}
+.seg button.active-female{background:var(--rose);color:#fff;box-shadow:0 2px 6px rgba(219,39,119,.26)}
+
+.toggle-chip{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:9px;
+  border:1px solid var(--border);background:var(--surface-soft);color:var(--muted);
+  font-size:12.5px;font-weight:600;cursor:pointer;user-select:none;transition:.15s;
+}
+.toggle-chip input{accent-color:var(--blue);width:14px;height:14px;cursor:pointer}
+.toggle-chip.active{background:var(--blue-soft);border-color:var(--blue-border);color:var(--blue-text)}
+
+.search-wrap{
+  flex:1;min-width:220px;display:flex;align-items:center;gap:6px;
+}
+.search-wrap input{flex:1;min-width:140px}
+
+.feedback-line{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  background:var(--surface-soft);border:1px solid var(--border);border-radius:9px;
+  padding:6px 12px;font-size:12.5px;color:var(--muted);min-height:34px;
+}
+.feedback-line strong{color:var(--text)}
+.feedback-line.ok{background:var(--ok-soft);border-color:var(--ok-border);color:#166534}
+.feedback-line.ok strong{color:#14532D}
+.feedback-line.warn{background:var(--warn-soft);border-color:var(--warn-border);color:#92400E}
+.feedback-line.warn strong{color:#78350F}
+.feedback-line.err{background:var(--danger-soft);border-color:var(--danger-border);color:#991B1B}
+.feedback-line.err strong{color:#7F1D1D}
+
+.legend{display:flex;flex-wrap:wrap;gap:11px;align-items:center;font-size:12px;color:var(--muted)}
+.leg{display:inline-flex;align-items:center;gap:5px}
+.sw{width:13px;height:13px;border-radius:4px;border:1.5px solid transparent;display:inline-block}
+
+.floorplan-scroll{overflow-x:auto;padding-bottom:2px}
+.floorplan{
+  min-width:780px;background:#F8FAFC;border:1px solid var(--border);border-radius:13px;
+  padding:12px;display:flex;flex-direction:column;gap:10px;
+}
+.landmark-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:1px 6px}
+.lm{
+  display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;
+  font-size:11.5px;font-weight:600;background:#fff;border:1px solid var(--border);color:var(--muted);
+}
+.lm.entry{background:var(--blue-soft);border-color:var(--blue-border);color:var(--blue-text)}
+.lm.female{background:var(--rose-soft);border-color:var(--rose-border);color:var(--rose-text)}
+
+.zone{
+  border-radius:12px;padding:12px;background:#fff;border:1.5px solid var(--border);
+  display:flex;flex-direction:column;gap:10px;
+}
+.zone.zone-a{border-color:#BFDBFE}
+.zone.zone-b{border-color:#FBCFE8;background:linear-gradient(180deg,#FFF8FB 0%,#FFFFFF 100%)}
+.zone.zone-b.male-locked{border-style:dashed;border-color:#CBD5E1;background:#F8FAFC}
+.zone-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.zone-name{font-size:13.5px;font-weight:700;display:flex;align-items:center;gap:7px}
+.zone-name.a{color:var(--blue-text)}
+.zone-name.b{color:var(--rose-text)}
+.zone-sub{font-size:11.5px;color:var(--muted)}
+
+.zone-a-body{display:grid;grid-template-columns:1.13fr 30px 1fr;gap:8px;align-items:stretch}
+.zone-b-wrap{display:grid;grid-template-columns:1fr 118px;gap:10px;align-items:stretch}
+.zone-b-seats{display:flex;flex-direction:column;gap:8px}
+.zone-b-row-pair{display:grid;grid-template-columns:1.17fr 30px 1fr;gap:8px;align-items:stretch}
+.aisle{
+  background:#F1F5F9;border-radius:7px;display:flex;align-items:center;justify-content:center;
+  writing-mode:vertical-rl;font-size:10.5px;letter-spacing:3px;color:var(--subtle);font-weight:600;
+}
+.side-room{
+  background:var(--rose-soft);border:1px dashed var(--rose-border);border-radius:9px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  padding:8px 6px;text-align:center;font-size:12px;font-weight:700;color:var(--rose-text);
+}
+.side-room span{font-size:11px;font-weight:500;color:#BE185D;opacity:.85}
+.seat-rows{display:flex;flex-direction:column;gap:7px}
+.seat-row{display:flex;gap:6px;align-items:center}
+.row-label{width:30px;text-align:right;font-size:10.5px;color:var(--subtle);font-weight:600;flex-shrink:0}
+.corridor{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:8px 12px;border-radius:10px;
+  background:linear-gradient(90deg,#EFF6FF 0%,#F8FAFC 50%,#FDF2F8 100%);
+  border:1px dashed var(--border-strong);
+}
+
+.seat{
+  flex:1;min-width:56px;height:55px;border-radius:10px;
+  border:1.5px solid var(--ok-border);background:#FFFFFF;color:var(--text);
+  cursor:pointer;position:relative;font-family:inherit;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  transition:transform .12s,box-shadow .15s,border-color .15s,background .15s;
+  box-shadow:0 1px 2px rgba(15,23,42,.04);
+}
+.seat:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(15,23,42,.09);z-index:2}
+.seat .sid{font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.seat .sst{font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.1;white-space:nowrap}
+.seat .lost-mark{position:absolute;top:4px;left:5px;width:7px;height:7px;border-radius:50%;background:var(--danger)}
+.seat .occ-sensor{position:absolute;top:4px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--warn)}
+
+.seat.available{background:#fff;border-color:var(--ok-border)}
+.seat.available .sst{color:#15803D}
+.seat.available:hover{border-color:#4ADE80;background:var(--ok-soft)}
+.seat.available.female-pref{background:#FFF5F9;border-color:var(--rose-border)}
+.seat.available.female-pref .sst{color:var(--rose-text)}
+.seat.available.female-pref:hover{background:#FCE7F3;border-color:var(--rose)}
+
+.seat.occupied-male{background:var(--blue-soft);border-color:#3B82F6;color:var(--blue-text)}
+.seat.occupied-male .sst{color:var(--blue)}
+.seat.occupied-female{background:var(--rose-soft);border-color:#EC4899;color:var(--rose-text)}
+.seat.occupied-female .sst{color:var(--rose)}
+
+.seat.pending_check{background:var(--warn-soft);border-color:#F59E0B;color:#92400E}
+.seat.pending_check .sst{color:#B45309}
+.seat.cleaning{background:var(--danger-soft);border-color:#EF4444;color:#991B1B;animation:softPulse 1.5s infinite alternate}
+.seat.cleaning .sst{color:#DC2626}
+@keyframes softPulse{from{box-shadow:0 0 0 rgba(239,68,68,.12)}to{box-shadow:0 0 12px rgba(239,68,68,.26)}}
+
+.seat.blocked{background:#F1F5F9;border-color:#E2E8F0;color:#94A3B8;box-shadow:none;cursor:not-allowed}
+.seat.blocked .sst{color:#94A3B8}
+.seat.blocked:hover{transform:none;box-shadow:none}
+
+.seat.recommended{outline:3px solid var(--blue);outline-offset:1px;box-shadow:0 0 0 5px rgba(37,99,235,.16)!important;z-index:3}
+.seat.recommended.b-rec{outline-color:var(--rose);box-shadow:0 0 0 5px rgba(219,39,119,.18)!important}
+.seat.hit{outline:3px solid #F59E0B;outline-offset:1px;box-shadow:0 0 0 5px rgba(245,158,11,.2)!important;z-index:3}
+
+.pending-bar{
+  display:none;background:var(--warn-soft);border:1px solid var(--warn-border);
+  border-radius:11px;padding:9px 13px;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.pending-bar.show{display:flex}
+.pending-chips{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.p-chip{
+  border:1px solid var(--warn-border);background:#fff;color:#92400E;
+  border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;
+}
+.p-chip.clean{border-color:var(--danger-border);color:#B91C1C;background:#FEF2F2}
+
+/* ========== 表格 ========== */
+.table-wrap{border:1px solid var(--border);border-radius:11px;overflow:auto;max-height:420px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+thead{position:sticky;top:0;background:#F8FAFC;z-index:1}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid #EEF2F6;vertical-align:middle;font-variant-numeric:tabular-nums}
+th{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+tr:hover td{background:#FAFCFF}
+tr.row-warn td{background:#FFFBEB}
+tr.row-err td{background:#FEF2F2}
+.empty{text-align:center;color:var(--subtle);padding:22px 10px;font-size:12.5px}
+
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}
+.sum-card{background:var(--surface-soft);border:1px solid var(--border);border-radius:11px;padding:10px 12px}
+.sum-card .sl{font-size:11.5px;color:var(--muted);font-weight:600}
+.sum-card .sv{font-size:21px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+
+/* ========== ③ 物品盘点 ========== */
+.pack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:860px){.pack-grid{grid-template-columns:1fr}}
+.pack-card{
+  background:var(--surface-soft);border:1px solid var(--border);border-radius:12px;padding:13px;
+  display:flex;flex-direction:column;gap:9px;
+}
+.pack-title{font-size:14.5px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.pack-comp{font-size:12px;color:var(--muted);min-height:36px}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper input{width:76px;text-align:center;font-weight:700;font-size:15px}
+.sign-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:820px){.sign-pair{grid-template-columns:1fr}}
+.sign-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(max-width:560px){.sign-grid{grid-template-columns:1fr}}
+details.calib{background:var(--surface-soft);border:1px solid var(--border);border-radius:10px;padding:9px 12px}
+details.calib summary{cursor:pointer;font-size:12.5px;color:var(--blue-text);font-weight:700}
+
+/* ========== ④ 巡视、温控与应急 ========== */
+.split-2{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;align-items:start}
+@media(max-width:1024px){.split-2{grid-template-columns:1fr}}
+.phone-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.phone-card{
+  background:var(--surface-soft);border:1px solid var(--border);border-radius:10px;padding:9px 12px;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;
+}
+.phone-card b{color:var(--blue-text);font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.phone-card.hl{background:var(--rose-soft);border-color:var(--rose-border)}
+.phone-card.hl b{color:var(--rose-text)}
+.aed-list{display:flex;flex-direction:column;gap:6px;font-size:12.5px}
+.aed-item{background:var(--ok-soft);border:1px solid var(--ok-border);border-radius:9px;padding:8px 11px;color:#166534;font-weight:600}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;align-items:end}
+.field{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);font-weight:600}
+
+/* ========== 弹窗 & 抽屉 ========== */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(15,23,42,.38);backdrop-filter:blur(2px);
+  display:none;place-items:center;padding:16px;z-index:70;
+}
+.modal-mask.show{display:grid}
+.modal{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  padding:18px;width:100%;max-width:455px;box-shadow:var(--shadow-lg);
+  display:flex;flex-direction:column;gap:12px;max-height:92vh;overflow-y:auto;
+}
+.modal h3{font-size:16.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.modal-body{display:flex;flex-direction:column;gap:10px;font-size:13px}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--border)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.check-line{
+  display:flex;align-items:flex-start;gap:8px;padding:9px 11px;border-radius:9px;
+  border:1px solid var(--border);background:var(--surface-soft);cursor:pointer;font-size:12.5px;
+}
+.check-line input{margin-top:2px;width:16px;height:16px;accent-color:var(--blue)}
+.note-box{border-radius:9px;padding:9px 11px;font-size:12.5px;border:1px solid var(--border);background:var(--surface-soft);color:var(--muted)}
+.note-box.blue{background:var(--blue-soft);border-color:var(--blue-border);color:var(--blue-text)}
+.note-box.rose{background:var(--rose-soft);border-color:var(--rose-border);color:var(--rose-text)}
+.note-box.warn{background:var(--warn-soft);border-color:var(--warn-border);color:#92400E}
+.note-box.danger{background:var(--danger-soft);border-color:var(--danger-border);color:#991B1B}
+.note-box.ok{background:var(--ok-soft);border-color:var(--ok-border);color:#166534}
+
+.drawer-mask{
+  position:fixed;inset:0;background:rgba(15,23,42,.32);backdrop-filter:blur(1.5px);
+  display:none;z-index:60;justify-content:flex-end;
+}
+.drawer-mask.show{display:flex}
+.drawer{
+  width:min(620px,96vw);height:100vh;background:var(--surface);
+  box-shadow:-12px 0 36px rgba(15,23,42,.15);display:flex;flex-direction:column;
+}
+.drawer-head{
+  padding:14px 18px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.drawer-head h2{font-size:16px;font-weight:700}
+.drawer-body{flex:1;overflow-y:auto;padding:14px 18px;display:flex;flex-direction:column;gap:13px}
+.setting-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-soft);font-size:13px;font-weight:600;
+}
+.setting-row small{display:block;color:var(--muted);font-size:11.5px;font-weight:400}
+pre.json-view{
+  background:#F1F5F9;border:1px solid var(--border);border-radius:10px;padding:11px;
+  font-size:11.5px;color:#1E293B;max-height:280px;overflow:auto;white-space:pre;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+}
+
+.toast{
+  position:fixed;left:50%;bottom:20px;transform:translate(-50%,10px);
+  background:#0F172A;color:#fff;padding:9px 16px;border-radius:999px;
+  font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;
+  box-shadow:var(--shadow-md);z-index:90;max-width:92vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.ok{background:#15803D}
+.toast.warn{background:#B45309}
+.toast.err{background:#B91C1C}
+
+.hidden{display:none!important}
+.print-only{display:none}
+
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  body{background:#fff!important}
+  .topbar,.overview-grid,.demo-bar,.tabs-bar,.no-print,.modal-mask,.drawer-mask,.toast,.pending-bar{display:none!important}
+  .print-only{display:block!important;margin-bottom:8px}
+  .tab-pane{display:none!important}
+  .tab-pane.active{display:flex!important}
+  .card{box-shadow:none!important;border:1px solid #333!important;padding:10px!important}
+  .table-wrap{max-height:none!important;overflow:visible!important;border:1px solid #333!important}
+  th,td{border:1px solid #666!important;color:#000!important;background:#fff!important;padding:5px 7px!important}
+  .sum-card{background:#fff!important;border:1px solid #666!important}
+  .tag{border:1px solid #666!important;background:#fff!important;color:#000!important}
+  input[type=text],input[type=number]{border:0!important;background:transparent!important;color:#000!important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- 极简顶栏 -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">YA</div>
+      <div>
+        <input id="siteNameInput" class="title-input" type="text" title="点击修改站点名称" value="旅客过夜休息区 · 席位管理演示">
+        <div class="top-meta">21:00 预受理 · 22:00 开放 · 次日 08:00–09:00 清场保洁</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <label class="date-pill">班次 <input id="shiftDateInput" type="date"></label>
+      <button id="openExtBtn" class="btn sm" type="button">接口与备份</button>
+      <span id="clockPill" class="clock">--:--</span>
+    </div>
+  </header>
+
+  <!-- 公开演示说明条 -->
+  <div id="demoBar" class="demo-bar show">
+    <span><strong>公开演示版</strong>（已脱敏，不含内部专线）· 内置模拟夜班数据，操作仅保存在当前浏览器本地。</span>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button id="resetDemoBtn" class="btn primary sm" type="button">重置演示数据</button>
+      <button id="blankDemoBtn" class="btn sm" type="button">清空为空白体验</button>
+    </div>
+  </div>
+
+  <!-- 顶部 6 卡全局总览 -->
+  <section class="overview-grid">
+    <button class="ov-card green clickable" data-jump="seats" type="button">
+      <span class="ol">空闲可派</span>
+      <span class="ov" id="ovAvail">60</span>
+      <span class="os" id="ovAvailSub">A空 39 / B空 21</span>
+    </button>
+    <button class="ov-card blue clickable" data-jump="seats" type="button">
+      <span class="ol">当前在位</span>
+      <span class="ov" id="ovOcc">0</span>
+      <span class="os" id="ovOccSub">男 0 / 女 0</span>
+    </button>
+    <button class="ov-card clickable" id="ovPendCard" data-jump="seats" type="button">
+      <span class="ol">待整理 / 保洁中</span>
+      <span class="ov" id="ovPend">0</span>
+      <span class="os" id="ovPendSub">无待处理席位</span>
+    </button>
+    <button class="ov-card clickable" id="ovCardCard" data-jump="ledger" type="button">
+      <span class="ol">号牌对账</span>
+      <span class="ov" id="ovCardDiff">0</span>
+      <span class="os" id="ovCardSub">发 0 / 收 0</span>
+    </button>
+    <button class="ov-card clickable" id="ovAmenityCard" data-jump="amenity" type="button">
+      <span class="ol">洗漱包盘点</span>
+      <span class="ov" id="ovPackTotal">0</span>
+      <span class="os" id="ovPackSub">单 · 待08:00实盘</span>
+    </button>
+    <button class="ov-card clickable" id="ovEnvCard" type="button">
+      <span class="ol">环境温湿度 <span id="ovEnvDot" class="dot"></span></span>
+      <span class="ov" id="ovEnvVal" style="font-size:17px;padding-top:3px">未接入</span>
+      <span class="os" id="ovEnvSub">预留二期接口</span>
+    </button>
+  </section>
+
+  <!-- 4 个轻量分段页签 -->
+  <nav class="tabs-bar" aria-label="功能导航">
+    <button class="tab-btn active" data-tab="seats" type="button">① 座位安排 <span id="tabPendBadge" class="badge hidden">0</span></button>
+    <button class="tab-btn" data-tab="ledger" type="button">② 号牌核销与过夜登记表 <span id="tabUnretBadge" class="badge">0</span></button>
+    <button class="tab-btn" data-tab="amenity" type="button">③ 物品盘点</button>
+    <button class="tab-btn" data-tab="patrol" type="button">④ 每小时巡视、温控与应急</button>
+  </nav>
+
+  <!-- ========== ① 座位安排 ========== -->
+  <section id="tab-seats" class="tab-pane active">
+    <div class="card">
+      <div class="toolbar-row">
+        <div class="seg" role="group" aria-label="旅客性别">
+          <button id="genderMaleBtn" class="active-male" type="button">男</button>
+          <button id="genderFBtn" type="button">女</button>
+        </div>
+        <label id="earlyChip" class="toggle-chip" title="勾选后优先推荐靠近主通道的前排席位">
+          <input id="earlyChk" type="checkbox">
+          <span>早班靠前</span>
+        </label>
+        <div class="search-wrap">
+          <input id="seatSearchInput" type="text" autocomplete="off" placeholder="床位号快速定位或防错（如 A-05、B-12，或输 5 / 14）">
+          <button id="seatSearchBtn" class="btn primary sm" type="button">定位</button>
+        </div>
+        <button id="recBtn" class="btn rose sm" type="button">推荐空位</button>
+      </div>
+      <div id="feedbackLine" class="feedback-line">
+        <span id="feedbackText">已选 <strong>男</strong> · 点击空闲席位即可办理入住（B 区女性专区已锁定）</span>
+        <span id="ambigBox" style="display:flex;gap:6px;flex-wrap:wrap"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">休息区座位图 <span class="tag gray">共 60 座</span></div>
+        <div class="legend">
+          <span class="leg"><i class="sw" style="background:#fff;border-color:var(--ok-border)"></i>空闲</span>
+          <span class="leg"><i class="sw" style="background:var(--blue-soft);border-color:#3B82F6"></i>男在位</span>
+          <span class="leg"><i class="sw" style="background:var(--rose-soft);border-color:#EC4899"></i>女在位</span>
+          <span class="leg"><i class="sw" style="background:var(--warn-soft);border-color:#F59E0B"></i>待整理</span>
+          <span class="leg"><i class="sw" style="background:var(--danger-soft);border-color:#EF4444"></i>保洁中</span>
+          <span class="leg"><i class="sw" style="background:#F1F5F9;border-color:#CBD5E1"></i>男禁派</span>
+        </div>
+      </div>
+
+      <div class="floorplan-scroll">
+        <div class="floorplan">
+          <div class="landmark-strip">
+            <span class="lm">消防栓</span>
+            <span class="lm">洗漱用品售卖机</span>
+            <span class="lm entry">卫生间 · 淋浴间</span>
+            <span class="lm">休息桌椅</span>
+          </div>
+
+          <div class="zone zone-a">
+            <div class="zone-head">
+              <div class="zone-name a">A 区 · 综合区 <span class="tag blue" id="zoneABadge">39 / 39 空</span></div>
+              <span class="zone-sub">39 座（标号 1–56，不含 4、13、14、18、24、34、40–49、54）</span>
+            </div>
+            <div class="zone-a-body">
+              <div class="seat-rows" id="zoneALeft"></div>
+              <div class="aisle">通道</div>
+              <div class="seat-rows" id="zoneARight"></div>
+            </div>
+          </div>
+
+          <div class="corridor">
+            <span class="lm entry">入口 · 服务台</span>
+            <span class="lm">行李寄存柜</span>
+            <span class="lm">航显屏</span>
+            <span class="lm female">女性专区 ↓</span>
+          </div>
+
+          <div class="zone zone-b" id="zoneBBox">
+            <div class="zone-head">
+              <div class="zone-name b">
+                B 区 · 女性专区
+                <span class="tag rose" id="zoneBBadge">21 / 21 空</span>
+                <span id="maleLockTag" class="tag gray hidden">男性不可派</span>
+              </div>
+              <span class="zone-sub">21 座（标号 1–27，不含 4、8、13、14、18、24）</span>
+            </div>
+            <div class="zone-b-wrap">
+              <div class="zone-b-seats">
+                <div class="zone-b-row-pair">
+                  <div class="seat-rows" id="zoneBTopLeft"></div>
+                  <div class="aisle" style="letter-spacing:1px">柱</div>
+                  <div class="seat-rows" id="zoneBTopRight"></div>
+                </div>
+                <div style="border-top:1px dashed #FBCFE8"></div>
+                <div class="zone-b-row-pair">
+                  <div class="seat-rows" id="zoneBBotLeft"></div>
+                  <div class="aisle" style="letter-spacing:1px">柱</div>
+                  <div class="seat-rows" id="zoneBBotRight"></div>
+                </div>
+              </div>
+              <div class="side-room">
+                哺乳间
+                <span>婴儿洗手池</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="landmark-strip">
+            <span class="lm">柜机空调（西）</span>
+            <span class="zone-sub">建议温控：冬季制热 24℃ / 夏季制冷 26℃</span>
+            <span class="lm">柜机空调（东）</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="pendingBar" class="pending-bar">
+        <span style="font-size:12.5px;font-weight:700;color:#92400E">待处理席位：</span>
+        <div id="pendingChips" class="pending-chips"></div>
+        <span style="font-size:12px;color:#B45309">保洁电话：内线-保洁调度（演示占位）</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ② 号牌核销与过夜登记表 ========== -->
+  <section id="tab-ledger" class="tab-pane">
+    <div class="print-only">
+      <h2 style="font-size:16px">旅客过夜休息区登记表（公开演示版）</h2>
+      <p id="printLedgerMeta" style="font-size:12px;margin-top:4px"></p>
+    </div>
+
+    <div class="card no-print" id="unretCard">
+      <div class="card-head">
+        <div class="card-title">未交回号码卡置顶区 <span class="tag warn" id="unretTag">0 张</span></div>
+        <button id="batchCheckoutBtn" class="btn warn sm" type="button">08:00 一键清场收卡</button>
+      </div>
+      <div id="unretWrap" class="table-wrap" style="max-height:210px"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">当班汇总与过夜旅客登记表</div>
+        <div class="no-print" style="display:flex;gap:7px;flex-wrap:wrap">
+          <button id="exportLedgerCsvBtn" class="btn primary sm" type="button">导出 CSV</button>
+          <button id="printLedgerBtn" class="btn sm" type="button">打印登记表</button>
+          <button id="newShiftBtn" class="btn danger sm" type="button">开启新班次</button>
+        </div>
+      </div>
+      <div class="summary-grid" id="ledgerSummary"></div>
+
+      <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <select id="fZone">
+          <option value="all">全部区域</option>
+          <option value="A">A 区（综合）</option>
+          <option value="B">B 区（女性专区）</option>
+        </select>
+        <select id="fGender">
+          <option value="all">全部性别</option>
+          <option value="男">男</option>
+          <option value="女">女</option>
+        </select>
+        <select id="fCard">
+          <option value="all">全部号牌状态</option>
+          <option value="issued">在位待收</option>
+          <option value="returned">已回收</option>
+          <option value="lost">未交回/遗失</option>
+        </select>
+        <span class="card-sub">证件与乘机凭证只看不留，本表仅记床位号、性别、凭证核验确认、号牌状态及合规备注。</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>序号</th><th>日期</th><th>床位号</th><th>区域</th><th>性别</th>
+              <th>凭证核验</th><th>号牌状态</th><th>入住时间</th><th>离场时间</th><th>备注</th>
+              <th class="no-print">操作</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ③ 物品盘点（洗漱包 3 套餐 → 5 单品） ========== -->
+  <section id="tab-amenity" class="tab-pane">
+    <div class="print-only">
+      <h2 style="font-size:16px">过夜洗漱包盘点台账（公开演示版）</h2>
+      <p id="printAmenityMeta" style="font-size:12px;margin-top:4px"></p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">洗漱包盘点折算（3 套餐 → 5 单品）</div>
+          <div class="card-sub">毛毯属售卖套餐商品、不回收；输入核销单数自动折算理论应扣，每日 21:00 与 08:00 两次 3 人签字盘点。</div>
+        </div>
+        <div class="no-print" style="display:flex;gap:7px;flex-wrap:wrap">
+          <button id="exportAmenityCsvBtn" class="btn primary sm" type="button">导出 CSV</button>
+          <button id="printAmenityBtn" class="btn sm" type="button">打印盘点表</button>
+        </div>
+      </div>
+
+      <div class="pack-grid" id="packGrid"></div>
+
+      <details class="calib no-print">
+        <summary>展开调整套餐 → 单品配比件数（自动保存）</summary>
+        <div style="margin-top:9px;overflow-x:auto">
+          <table>
+            <thead>
+              <tr><th>套餐</th><th>洗漱套装</th><th>过夜套装</th><th>洗澡拖鞋</th><th>一次性拖鞋</th><th>毛毯</th></tr>
+            </thead>
+            <tbody id="ratioTbody"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:8px;display:flex;justify-content:flex-end">
+          <button id="resetRatioBtn" class="btn sm" type="button">恢复默认配比</button>
+        </div>
+      </details>
+
+      <div class="table-wrap" style="max-height:none">
+        <table>
+          <thead>
+            <tr>
+              <th>单品名称</th><th>21:00 期初实盘（件）</th><th>套餐折算应扣（件）</th>
+              <th>08:00 理论结存（件）</th><th>08:00 实盘（件）</th><th>账实差异</th>
+            </tr>
+          </thead>
+          <tbody id="amenityTbody"></tbody>
+        </table>
+      </div>
+
+      <div class="sign-pair">
+        <div class="card" style="background:var(--surface-soft);box-shadow:none;padding:12px">
+          <div class="card-title" style="font-size:13px">21:00–22:00 预开放盘点签字（3人）</div>
+          <div class="sign-grid">
+            <label class="field"><span>值守员 1</span><input id="sigOpen1" type="text" placeholder="工号/签字"></label>
+            <label class="field"><span>值守员 2</span><input id="sigOpen2" type="text" placeholder="工号/签字"></label>
+            <label class="field"><span>中转专员</span><input id="sigOpen3" type="text" placeholder="工号/签字"></label>
+          </div>
+        </div>
+        <div class="card" style="background:var(--surface-soft);box-shadow:none;padding:12px">
+          <div class="card-title" style="font-size:13px">08:00 清场后盘点签字（3人）</div>
+          <div class="sign-grid">
+            <label class="field"><span>值守员 1</span><input id="sigClose1" type="text" placeholder="工号/签字"></label>
+            <label class="field"><span>值守员 2</span><input id="sigClose2" type="text" placeholder="工号/签字"></label>
+            <label class="field"><span>中转专员</span><input id="sigClose3" type="text" placeholder="工号/签字"></label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ④ 每小时巡视、温控与应急 ========== -->
+  <section id="tab-patrol" class="tab-pane">
+    <div class="split-2">
+      <div class="card">
+        <div>
+          <div class="card-title">每小时巡视与室温记录（22:00–08:00）</div>
+          <div class="card-sub">建议冬季制热 <strong>24℃</strong>、夏季制冷 <strong>26℃</strong>；偏离区间自动提醒联系空调维保（内线-空调维保（演示占位））。</div>
+        </div>
+        <div class="table-wrap" style="max-height:470px">
+          <table>
+            <thead>
+              <tr><th>时段</th><th>秩序</th><th>卫生</th><th>淋浴</th><th>空调</th><th>室温(℃)</th><th>状态 / 备注</th></tr>
+            </thead>
+            <tbody id="patrolTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">异常与事件登记</div>
+            <span class="card-sub">自动同步至第 ② 页当班汇总</span>
+          </div>
+          <div class="form-grid">
+            <label class="field">
+              <span>分类</span>
+              <select id="incType">
+                <option value="设备故障">设备故障</option>
+                <option value="投诉">投诉</option>
+                <option value="温感不适投诉">温感不适投诉(单列)</option>
+                <option value="特情">特情</option>
+                <option value="遗失物品">遗失物品</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>位置 / 席位</span>
+              <input id="incLoc" type="text" placeholder="如 A-05 / 淋浴间">
+            </label>
+            <label class="field" style="grid-column:1 / -1">
+              <span>简述（勿填证件号/手机号）</span>
+              <input id="incDesc" type="text" placeholder="如 东侧柜机空调出风异响，已报修">
+            </label>
+          </div>
+          <div style="display:flex;justify-content:flex-end">
+            <button id="addIncBtn" class="btn primary sm" type="button">记录事件</button>
+          </div>
+          <div class="table-wrap" style="max-height:190px">
+            <table>
+              <thead><tr><th>时间</th><th>分类</th><th>位置</th><th>简述</th><th class="no-print">操作</th></tr></thead>
+              <tbody id="incTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">常用应急电话</div>
+          <div class="phone-grid">
+            <div class="phone-card hl"><span>保洁/灯光/门锁调度</span><b>内线-保洁调度（演示占位）</b></div>
+            <div class="phone-card"><span>航站楼空调维保</span><b>内线-空调维保（演示占位）</b></div>
+            <div class="phone-card"><span>安检门禁值班</span><b>内线-门禁值班（演示占位）</b></div>
+            <div class="phone-card"><span>消防火警</span><b>内线-消防值班（演示占位）</b></div>
+            <div class="phone-card"><span>机场公安</span><b>内线-公安值班（演示占位）</b></div>
+            <div class="phone-card"><span>机场医疗</span><b>内线-医疗急救（演示占位）</b></div>
+            <div class="phone-card" style="grid-column:1 / -1"><span>中转值班经理（异常上报/暂离联系）</span><b>内线-值班经理（演示占位）</b></div>
+          </div>
+          <div class="card-title" style="margin-top:4px;font-size:13.5px">附近 AED 点位（隔离区外）</div>
+          <div class="aed-list">
+            <div class="aed-item">1. 航站楼贵宾区附近 1 台（示例）</div>
+            <div class="aed-item">2. 四楼 2 号门附近 1 台（示例）</div>
+            <div class="aed-item">3. 四楼 4 号门附近 1 台（示例）</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- 弹窗 -->
+<div id="modalMask" class="modal-mask" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h3 id="modalTitle">席位操作</h3>
+    <div id="modalBody" class="modal-body"></div>
+    <div id="modalActions" class="modal-actions"></div>
+  </div>
+</div>
+
+<!-- 右侧抽屉：二期接口与本地备份 -->
+<div id="extDrawer" class="drawer-mask">
+  <div class="drawer">
+    <div class="drawer-head">
+      <h2>接口与备份</h2>
+      <button class="btn ghost sm" id="closeExtBtn" type="button">关闭</button>
+    </div>
+    <div class="drawer-body">
+      <div class="note-box blue" style="display:flex;flex-direction:column;gap:8px">
+        <div><strong>二期/三期传感扩展接口</strong>：已预留 <code>window.RestAreaAPI</code>，后期可直接接入温湿度传感器与压力在位感应模块：</div>
+        <div style="font-size:12px">
+          • <code>getSeatsSnapshot()</code>：读取 60 座实时账面 JSON<br>
+          • <code>updateEnvironment({ tempC, humidity })</code>：更新顶栏温湿度<br>
+          • <code>updateOccupancy({ "A-05": true })</code>：回传压力在位标记
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button id="simEnvOkBtn" class="btn sm" type="button">模拟 24.8℃ / 52%</button>
+          <button id="simEnvColdBtn" class="btn warn sm" type="button">模拟 21.5℃ 偏冷</button>
+          <button id="simOccBtn" class="btn sm" type="button">模拟压力标记</button>
+          <button id="clearExtBtn" class="btn sm" type="button">恢复未接入</button>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <label class="setting-row">
+          <div>退卡后先进入「待整理」状态<small>关闭后退卡直接恢复空闲可派</small></div>
+          <input id="optPendingCheck" type="checkbox" style="width:17px;height:17px;accent-color:var(--blue)">
+        </label>
+        <label class="setting-row">
+          <div>操作轻音提示<small>派位、退卡、拦截或重号提醒时播放</small></div>
+          <input id="optSound" type="checkbox" style="width:17px;height:17px;accent-color:var(--blue)">
+        </label>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button id="copyJsonBtn" class="btn primary sm" type="button">复制接口 JSON</button>
+        <button id="dlJsonBtn" class="btn sm" type="button">下载接口 JSON</button>
+        <button id="dlBackupBtn" class="btn sm" type="button">导出完整备份</button>
+        <label class="btn sm" style="cursor:pointer">
+          导入恢复备份
+          <input id="importBackupInput" type="file" accept=".json,application/json" style="display:none">
+        </label>
+        <button id="resetAllBtn" class="btn danger sm" type="button">清空数据</button>
+      </div>
+
+      <div>
+        <div class="card-sub" style="margin-bottom:5px;font-weight:700">实时账面 JSON 预览</div>
+        <pre id="jsonPreview" class="json-view"></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =========================================================
+   * 1. 60 座真实空间拓扑
+   * ========================================================= */
+  const LAYOUT = {
+    A: {
+      leftRows: [
+        { label: '后排', seats: [19, 20, 21, 22, 23, 25, 26] },
+        { label: '中排', seats: [9, 10, 11, 12, 15, 16, 17] },
+        { label: '前排', seats: [1, 2, 3, 5, 6, 7, 8] }
+      ],
+      rightRows: [
+        { label: '后排', seats: [50, 51, 52, 53, 55, 56] },
+        { label: '中排', seats: [33, 35, 36, 37, 38, 39] },
+        { label: '前排', seats: [27, 28, 29, 30, 31, 32] }
+      ],
+      skipped: [4, 13, 14, 18, 24, 34, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 54],
+      maxNo: 56
+    },
+    B: {
+      topLeft: [1, 2, 3, 5, 6, 7],
+      topRight: [17, 19, 20, 21],
+      botLeft: [9, 10, 11, 12, 15, 16],
+      botRight: [22, 23, 25, 26, 27],
+      skipped: [4, 8, 13, 14, 18, 24],
+      maxNo: 27
+    }
+  };
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function seatId(zone, no) { return `${zone}-${pad2(no)}`; }
+
+  const SEATS_META = [];
+  const SEAT_MAP = new Map();
+  function addMeta(zone, no, isFront) {
+    const id = seatId(zone, no);
+    const meta = { seat_id: id, zone, seat_no: no, is_front: isFront };
+    SEATS_META.push(meta);
+    SEAT_MAP.set(id, meta);
+  }
+  LAYOUT.A.leftRows.forEach((r, i) => r.seats.forEach(n => addMeta('A', n, i === 2)));
+  LAYOUT.A.rightRows.forEach((r, i) => r.seats.forEach(n => addMeta('A', n, i === 2)));
+  LAYOUT.B.topLeft.forEach(n => addMeta('B', n, true));
+  LAYOUT.B.topRight.forEach(n => addMeta('B', n, true));
+  LAYOUT.B.botLeft.forEach(n => addMeta('B', n, false));
+  LAYOUT.B.botRight.forEach(n => addMeta('B', n, false));
+
+  const ITEMS = ['洗漱套装', '过夜套装', '洗澡拖鞋', '一次性拖鞋', '毛毯'];
+  const PACKS = [
+    { key: 'shushui', name: '舒睡包', desc: '含淋浴服务 + 洗漱套装 + 洗澡拖鞋' },
+    { key: 'anshui',  name: '安睡包', desc: '含过夜套装 + 一次性拖鞋 + 毛毯' },
+    { key: 'wuyou',   name: '无忧包', desc: '含淋浴服务 + 全部 5 类单品' }
+  ];
+  const DEFAULT_RATIOS = {
+    shushui: { '洗漱套装': 1, '过夜套装': 0, '洗澡拖鞋': 1, '一次性拖鞋': 0, '毛毯': 0 },
+    anshui:  { '洗漱套装': 0, '过夜套装': 1, '洗澡拖鞋': 0, '一次性拖鞋': 1, '毛毯': 1 },
+    wuyou:   { '洗漱套装': 1, '过夜套装': 1, '洗澡拖鞋': 1, '一次性拖鞋': 1, '毛毯': 1 }
+  };
+  const PATROL_HOURS = ['22:00', '23:00', '00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00'];
+
+  const STORAGE_KEY = 'YA_REST_AREA_PUBLIC_DEMO_V1';
+
+  /* =========================================================
+   * 2. 工具函数（含隐私号码静默拦截）
+   * ========================================================= */
+  function detectPII(str) {
+    if (!str) return null;
+    const s = String(str).replace(/[\s-]/g, '');
+    if (/(?<!\d)\d{17}[\dXx](?!\d)/.test(s) || /(?<!\d)\d{15}(?!\d)/.test(s)) {
+      return '请勿填写身份证号（证件仅目视核验，只看不留）';
+    }
+    if (/(?<!\d)1[3-9]\d{9}(?!\d)/.test(s)) {
+      return '请勿填写旅客手机号（只看不留）';
+    }
+    return null;
+  }
+  function todayStr() {
+    const d = new Date();
+    return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+  }
+  function nowHHMM() {
+    const d = new Date();
+    return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+  }
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function csvCell(v) {
+    const s = String(v == null ? '' : v);
+    const safe = /^[=+\-@]/.test(s) ? "'" + s : s;
+    return `"${safe.replace(/"/g, '""')}"`;
+  }
+
+  /* =========================================================
+   * 3. 状态与持久化
+   * ========================================================= */
+  function freshSeats() {
+    const obj = {};
+    SEATS_META.forEach(m => {
+      obj[m.seat_id] = {
+        seat_id: m.seat_id,
+        zone: m.zone,
+        seat_no: m.seat_no,
+        ledger_status: 'available', // available | occupied | pending_check | cleaning
+        gender: null,
+        early: false,
+        credential_verified: false,
+        assigned_at: null,
+        returned_at: null,
+        active_log_id: null,
+        lost_card: false,
+        note: ''
+      };
+    });
+    return obj;
+  }
+  function freshAmenity() {
+    const opening = {}, closing = {};
+    ITEMS.forEach(k => { opening[k] = 0; closing[k] = ''; });
+    return {
+      ratios: JSON.parse(JSON.stringify(DEFAULT_RATIOS)),
+      sold: { shushui: 0, anshui: 0, wuyou: 0 },
+      opening, closing,
+      signOpen: ['', '', ''],
+      signClose: ['', '', '']
+    };
+  }
+  function freshPatrol() {
+    return PATROL_HOURS.map(h => ({
+      hour: h, order: false, hygiene: false, shower: false, ac: false, temp: '', note: ''
+    }));
+  }
+  function freshState(siteName = '旅客过夜休息区 · 席位管理演示', shiftDate = todayStr()) {
+    return {
+      siteName,
+      shiftDate,
+      opts: { pendingCheck: true, sound: true },
+      env: { tempC: null, humidity: null, updatedAt: null },
+      occSensor: {}, // 二期压力传感回传占位：{ "A-05": true }
+      seats: freshSeats(),
+      logs: [], // {id, date, seat_id, zone, gender, early, credential_verified, card_status, assigned_at, returned_at, note}
+      amenity: freshAmenity(),
+      patrol: freshPatrol(),
+      incidents: [], // {id, time, type, loc, desc}
+      nextLogSeq: 1,
+      nextIncSeq: 1
+    };
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return freshState();
+      const p = JSON.parse(raw);
+      const base = freshState(p.siteName || '旅客过夜休息区 · 席位管理演示', p.shiftDate || todayStr());
+      if (p.opts) base.opts = Object.assign(base.opts, p.opts);
+      if (p.env) base.env = Object.assign(base.env, p.env);
+      if (p.occSensor && typeof p.occSensor === 'object') base.occSensor = p.occSensor;
+      if (p.seats) {
+        SEATS_META.forEach(m => {
+          if (p.seats[m.seat_id]) base.seats[m.seat_id] = Object.assign(base.seats[m.seat_id], p.seats[m.seat_id]);
+        });
+      }
+      if (Array.isArray(p.logs)) base.logs = p.logs;
+      if (p.amenity) {
+        base.amenity.ratios = Object.assign(JSON.parse(JSON.stringify(DEFAULT_RATIOS)), p.amenity.ratios || {});
+        base.amenity.sold = Object.assign({ shushui: 0, anshui: 0, wuyou: 0 }, p.amenity.sold || {});
+        base.amenity.opening = Object.assign(freshAmenity().opening, p.amenity.opening || {});
+        base.amenity.closing = Object.assign(freshAmenity().closing, p.amenity.closing || {});
+        base.amenity.signOpen = Array.isArray(p.amenity.signOpen) ? p.amenity.signOpen : ['', '', ''];
+        base.amenity.signClose = Array.isArray(p.amenity.signClose) ? p.amenity.signClose : ['', '', ''];
+      }
+      if (Array.isArray(p.patrol) && p.patrol.length === PATROL_HOURS.length) base.patrol = p.patrol;
+      if (Array.isArray(p.incidents)) base.incidents = p.incidents;
+      base.nextLogSeq = Number(p.nextLogSeq) || (base.logs.length + 1);
+      base.nextIncSeq = Number(p.nextIncSeq) || (base.incidents.length + 1);
+      return base;
+    } catch (e) {
+      return freshState();
+    }
+  }
+
+  function buildDemoState() {
+    const st = freshState('旅客过夜休息区 · 席位管理演示', todayStr());
+    const seed = [
+      ['A-01','男',true,'21:15',''], ['A-02','男',true,'21:18',''], ['A-05','男',true,'21:22',''],
+      ['A-09','男',false,'21:27',''], ['A-10','男',false,'21:30',''], ['A-19','男',false,'21:34',''],
+      ['A-27','男',true,'21:38',''], ['A-33','男',false,'21:42',''], ['A-50','男',false,'21:46',''],
+      ['B-01','女',true,'21:14',''], ['B-02','女',true,'21:19',''], ['B-05','女',true,'21:25',''],
+      ['B-09','女',false,'21:31',''], ['B-19','女',true,'21:40',''], ['B-25','女',false,'21:49','']
+    ];
+    seed.forEach(([id, g, e, t, nt]) => {
+      const seat = st.seats[id]; const lid = `L${st.nextLogSeq++}`;
+      Object.assign(seat, { ledger_status:'occupied', gender:g, early:e, credential_verified:true, assigned_at:t, active_log_id:lid, note:nt });
+      st.logs.push({ id:lid, date:st.shiftDate, seat_id:id, zone:seat.zone, gender:g, early:e, credential_verified:true, card_status:'issued', assigned_at:t, returned_at:'', note:nt });
+    });
+    st.seats['A-06'].ledger_status = 'pending_check'; st.seats['A-06'].note = '04:10 提前退卡';
+    st.seats['B-06'].ledger_status = 'cleaning'; st.seats['B-06'].note = '饮品洒漏需消杀';
+    st.amenity.opening = { '洗漱套装': 20, '过夜套装': 20, '洗澡拖鞋': 15, '一次性拖鞋': 25, '毛毯': 20 };
+    st.amenity.sold = { shushui: 3, anshui: 2, wuyou: 1 };
+    st.amenity.signOpen = ['值守01', '值守02', '专员A'];
+    st.patrol[0] = { hour:'22:00', order:true, hygiene:true, shower:true, ac:true, temp:'24.8', note:'已开两台柜机' };
+    st.patrol[3] = { hour:'01:00', order:true, hygiene:true, shower:true, ac:true, temp:'22.4', note:'偏冷已调高' };
+    st.incidents.push({ id:`I${st.nextIncSeq++}`, time:'01:05', type:'设备故障', loc:'东侧柜机', desc:'温控切换偏慢，已报修（示例）' });
+    return st;
+  }
+
+  function loadInitialState() {
+    try {
+      if (!localStorage.getItem(STORAGE_KEY)) {
+        const demo = buildDemoState();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(demo));
+        return demo;
+      }
+    } catch (e) {}
+    return loadState();
+  }
+
+  let state = loadInitialState();
+  let demoBackup = null;
+  let ui = { gender: '男', early: false, recommendedId: null, hitId: null };
+
+  function saveState() {
+    if (demoBackup) return;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  /* =========================================================
+   * 4. 音频 / Toast / 反馈条
+   * ========================================================= */
+  let audioCtx = null;
+  function beep(kind = 'ok') {
+    if (!state.opts.sound) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      const t = audioCtx.currentTime;
+      if (kind === 'err') {
+        osc.type = 'sawtooth'; osc.frequency.setValueAtTime(240, t); osc.frequency.setValueAtTime(170, t + 0.11);
+        gain.gain.setValueAtTime(0.06, t); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+        osc.start(t); osc.stop(t + 0.26);
+      } else if (kind === 'warn') {
+        osc.type = 'triangle'; osc.frequency.setValueAtTime(520, t);
+        gain.gain.setValueAtTime(0.055, t); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.17);
+        osc.start(t); osc.stop(t + 0.18);
+      } else {
+        osc.type = 'sine'; osc.frequency.setValueAtTime(780, t);
+        gain.gain.setValueAtTime(0.05, t); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
+        osc.start(t); osc.stop(t + 0.12);
+      }
+    } catch (e) {}
+  }
+  let toastTimer = null;
+  function toast(msg, kind = '') {
+    const el = document.getElementById('toast');
+    el.textContent = msg; el.className = `toast show ${kind}`;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.className = 'toast'; }, 2800);
+  }
+  function setFeedback(html, kind = '', choices = []) {
+    const line = document.getElementById('feedbackLine');
+    line.className = `feedback-line ${kind}`;
+    document.getElementById('feedbackText').innerHTML = html;
+    const box = document.getElementById('ambigBox'); box.innerHTML = '';
+    choices.forEach(sid => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = sid.startsWith('B-') ? 'btn rose xs' : 'btn primary xs';
+      b.textContent = sid.startsWith('B-') ? `${sid} 女性专区` : `${sid} 综合区`;
+      b.onclick = () => { ui.hitId = sid; renderMap(); openSeatModal(sid); };
+      box.appendChild(b);
+    });
+  }
+
+  /* =========================================================
+   * 5. 核心规则
+   * ========================================================= */
+  function parseSeatInput(raw) {
+    const s = String(raw || '').trim().toUpperCase().replace(/\s+/g, '');
+    if (!s) return { kind: 'empty' };
+    const mFull = s.match(/^([AB])[-_]?(\d{1,2})$/);
+    if (mFull) {
+      const z = mFull[1], no = Number(mFull[2]);
+      const id = seatId(z, no);
+      if (SEAT_MAP.has(id)) return { kind: 'exact', seat_id: id };
+      return { kind: 'skipped', text: id };
+    }
+    const mNum = s.match(/^(\d{1,2})$/);
+    if (mNum) {
+      const no = Number(mNum[1]);
+      const hasA = SEAT_MAP.has(seatId('A', no));
+      const hasB = SEAT_MAP.has(seatId('B', no));
+      if (hasA && hasB) return { kind: 'ambiguous', no, candidates: [seatId('A', no), seatId('B', no)] };
+      if (hasA) return { kind: 'exact', seat_id: seatId('A', no) };
+      if (hasB) return { kind: 'exact', seat_id: seatId('B', no) };
+      return { kind: 'skipped', text: `${no} 号` };
+    }
+    return { kind: 'invalid', text: s };
+  }
+
+  function recommendSeat(gender, early) {
+    const ok = id => state.seats[id].ledger_status === 'available';
+    const order = gender === '女' ? ['B', 'A'] : ['A'];
+    for (const z of order) {
+      const list = SEATS_META.filter(m => m.zone === z && ok(m.seat_id));
+      const pref = list.filter(m => m.is_front === early);
+      if (pref.length) return pref[0].seat_id;
+      if (list.length) return list[0].seat_id;
+    }
+    return null;
+  }
+
+  function calcAmenityDeductions() {
+    const out = {};
+    ITEMS.forEach(item => {
+      let sum = 0;
+      PACKS.forEach(p => {
+        sum += (Number(state.amenity.sold[p.key]) || 0) * (Number((state.amenity.ratios[p.key] || {})[item]) || 0);
+      });
+      out[item] = sum;
+    });
+    return out;
+  }
+
+  function checkIn(sid, gender, early, credOk, note = '') {
+    const s = state.seats[sid];
+    if (!s || s.ledger_status !== 'available') return false;
+    if (s.zone === 'B' && gender === '男') {
+      beep('err'); toast(`${sid} 为女性专区，男性不可派发`, 'err');
+      setFeedback(`<strong>已拦截：</strong>${sid} 属于 B 区女性专区，请选择 A 区空位。`, 'err');
+      return false;
+    }
+    if (!credOk) {
+      beep('err'); toast('请先勾选确认已核验乘机凭证与证件', 'err'); return false;
+    }
+    const pii = detectPII(note);
+    if (pii) { beep('err'); toast(pii, 'err'); return false; }
+
+    const t = nowHHMM();
+    const lid = `L${state.nextLogSeq++}`;
+    Object.assign(s, {
+      ledger_status: 'occupied', gender, early, credential_verified: true,
+      assigned_at: t, returned_at: null, active_log_id: lid, lost_card: false, note: note.trim()
+    });
+    state.logs.push({
+      id: lid, date: state.shiftDate, seat_id: sid, zone: s.zone, gender, early,
+      credential_verified: true, card_status: 'issued', assigned_at: t, returned_at: '', note: note.trim()
+    });
+    ui.recommendedId = null; ui.hitId = sid;
+    saveState(); beep('ok');
+    toast(`${sid} 已发卡入住`, 'ok');
+    setFeedback(`<strong>已入住：</strong>${sid}（${gender}${early ? ' · 早班' : ''}）· ${t}`, 'ok');
+    renderAll();
+    return true;
+  }
+
+  function checkOut(sid, forceClear = false, note = '') {
+    const s = state.seats[sid];
+    if (!s || s.ledger_status !== 'occupied') return false;
+    const pii = detectPII(note);
+    if (pii) { beep('err'); toast(pii, 'err'); return false; }
+
+    const t = nowHHMM();
+    const log = state.logs.find(l => l.id === s.active_log_id);
+    if (log) {
+      log.card_status = 'returned'; log.returned_at = t;
+      if (note.trim()) log.note = log.note ? `${log.note}；${note.trim()}` : note.trim();
+    }
+    const toPending = !forceClear && state.opts.pendingCheck;
+    s.ledger_status = toPending ? 'pending_check' : 'available';
+    s.active_log_id = null; s.returned_at = t; s.lost_card = false;
+    if (toPending) {
+      s.note = note.trim() || '待检查遗留物与卫生';
+    } else {
+      s.gender = null; s.early = false; s.credential_verified = false; s.assigned_at = null; s.note = '';
+    }
+    ui.hitId = sid;
+    saveState(); beep('ok');
+    toast(toPending ? `${sid} 已退卡 → 待整理` : `${sid} 已退卡并恢复可派`, toPending ? 'warn' : 'ok');
+    setFeedback(toPending
+      ? `<strong>已退卡：</strong>${sid} 已收回号牌，请整理后恢复可派。`
+      : `<strong>已退卡：</strong>${sid} 已恢复为空闲可派。`, toPending ? 'warn' : 'ok');
+    renderAll();
+    return true;
+  }
+
+  function markLost(sid, reason) {
+    const s = state.seats[sid];
+    if (!s || s.ledger_status !== 'occupied') return false;
+    const r = String(reason || '').trim() || '未交回';
+    const pii = detectPII(r);
+    if (pii) { beep('err'); toast(pii, 'err'); return false; }
+    const t = nowHHMM();
+    const log = state.logs.find(l => l.id === s.active_log_id);
+    if (log) {
+      log.card_status = 'lost'; log.returned_at = t;
+      log.note = log.note ? `${log.note}；号牌${r}` : `号牌${r}`;
+    }
+    s.ledger_status = 'pending_check'; s.active_log_id = null; s.returned_at = t;
+    s.lost_card = true; s.note = `号牌未交回（${r}）`;
+    saveState(); beep('warn'); toast(`${sid} 已标记号牌未交回`, 'warn'); renderAll();
+    return true;
+  }
+
+  function resetSeat(sid) {
+    const s = state.seats[sid]; if (!s) return;
+    Object.assign(s, {
+      ledger_status: 'available', gender: null, early: false, credential_verified: false,
+      assigned_at: null, lost_card: false, note: ''
+    });
+    saveState(); beep('ok'); toast(`${sid} 已恢复空闲可派`, 'ok');
+    setFeedback(`<strong>已复位：</strong>${sid} 可继续派发。`, 'ok');
+    renderAll();
+  }
+
+  function setCleaning(sid, reason) {
+    const s = state.seats[sid]; if (!s) return;
+    const r = String(reason || '').trim() || '需保洁清理';
+    const pii = detectPII(r);
+    if (pii) { beep('err'); toast(pii, 'err'); return false; }
+    s.ledger_status = 'cleaning'; s.note = r;
+    saveState(); beep('warn'); toast(`${sid} 已标为保洁中（内线-保洁调度（演示占位））`, 'warn');
+    setFeedback(`<strong>保洁中：</strong>${sid} · ${esc(r)}（保洁电话 内线-保洁调度（演示占位））`, 'err');
+    renderAll();
+    return true;
+  }
+
+  function transferSeat(fromId, toId) {
+    const from = state.seats[fromId], to = state.seats[toId];
+    if (!from || !to || from.ledger_status !== 'occupied' || to.ledger_status !== 'available') return false;
+    if (to.zone === 'B' && from.gender === '男') {
+      beep('err'); toast('男性旅客不能换入女性专区', 'err'); return false;
+    }
+    const t = nowHHMM();
+    Object.assign(to, {
+      ledger_status: 'occupied', gender: from.gender, early: from.early,
+      credential_verified: from.credential_verified, assigned_at: t, returned_at: null,
+      active_log_id: from.active_log_id, note: from.note ? `${from.note}（由${fromId}换入）` : `由${fromId}换入`
+    });
+    const log = state.logs.find(l => l.id === from.active_log_id);
+    if (log) { log.seat_id = toId; log.zone = to.zone; log.note = (log.note ? log.note + '；' : '') + `${fromId}→${toId}`; }
+    from.ledger_status = state.opts.pendingCheck ? 'pending_check' : 'available';
+    from.active_log_id = null; from.returned_at = t;
+    from.note = state.opts.pendingCheck ? `原旅客已换至 ${toId}` : '';
+    if (!state.opts.pendingCheck) { from.gender = null; from.early = false; from.credential_verified = false; from.assigned_at = null; }
+    saveState(); beep('ok'); toast(`已换座：${fromId} → ${toId}`, 'ok'); renderAll();
+    return true;
+  }
+
+  /* =========================================================
+   * 6. 弹窗
+   * ========================================================= */
+  const modalMask = document.getElementById('modalMask');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalBody = document.getElementById('modalBody');
+  const modalActions = document.getElementById('modalActions');
+  function closeModal() { modalMask.classList.remove('show'); }
+  modalMask.addEventListener('click', e => { if (e.target === modalMask) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeExt(); } });
+
+  function openSeatModal(sid) {
+    const s = state.seats[sid]; if (!s) return;
+    const zTag = s.zone === 'B' ? '<span class="tag rose">B区女性专区</span>' : '<span class="tag blue">A区综合区</span>';
+    modalBody.innerHTML = ''; modalActions.innerHTML = '';
+
+    if (s.ledger_status === 'available') {
+      if (s.zone === 'B' && ui.gender === '男') {
+        beep('err');
+        modalTitle.innerHTML = `${sid} ${zTag}`;
+        modalBody.innerHTML = `<div class="note-box danger"><strong>女性专区不可派发给男性旅客</strong><br>请选择 A 区空位，或先在上方切换为「女」。</div>`;
+        const bRec = document.createElement('button');
+        bRec.className = 'btn primary'; bRec.textContent = '推荐 A 区空位';
+        bRec.onclick = () => {
+          closeModal();
+          const r = recommendSeat('男', ui.early);
+          if (r) { ui.recommendedId = r; renderMap(); setFeedback(`推荐 A 区空位：<strong>${r}</strong>`, 'ok'); }
+        };
+        const bCl = document.createElement('button'); bCl.className = 'btn'; bCl.textContent = '关闭'; bCl.onclick = closeModal;
+        modalActions.append(bCl, bRec);
+        modalMask.classList.add('show');
+        return;
+      }
+
+      const bAvail = SEATS_META.filter(m => m.zone === 'B' && state.seats[m.seat_id].ledger_status === 'available').length;
+      const tipHtml = (s.zone === 'A' && ui.gender === '女' && bAvail > 0)
+        ? `<div class="note-box rose">B 区女性专区尚有 <strong>${bAvail}</strong> 个空位；如携家人同行可继续安排 A 区。</div>` : '';
+
+      modalTitle.innerHTML = `${sid} · 办理入住 ${zTag}`;
+      modalBody.innerHTML = `
+        ${tipHtml}
+        <div class="grid-2">
+          <label class="field"><span>性别</span>
+            <select id="mG"><option value="男" ${ui.gender==='男'?'selected':''}>男</option><option value="女" ${ui.gender==='女'?'selected':''}>女</option></select>
+          </label>
+          <label class="field"><span>离场偏好</span>
+            <select id="mE"><option value="0" ${!ui.early?'selected':''}>常规（睡至清场）</option><option value="1" ${ui.early?'selected':''}>早班靠前</option></select>
+          </label>
+        </div>
+        <label class="check-line"><input id="mCred" type="checkbox" checked><span>已目视核验本人有效证件及前/后 48 小时乘机凭证（<strong>只看不留</strong>，不存证件号与航班号）</span></label>
+        <label class="field"><span>备注（可选）</span><input id="mNote" type="text" placeholder="如：携童同行 / 05:30 离场"></label>
+      `;
+      const bOk = document.createElement('button');
+      bOk.className = ui.gender === '女' ? 'btn rose' : 'btn primary';
+      bOk.textContent = `确认发卡（${sid}）`;
+      bOk.onclick = () => {
+        if (checkIn(sid, document.getElementById('mG').value, document.getElementById('mE').value === '1', document.getElementById('mCred').checked, document.getElementById('mNote').value)) closeModal();
+      };
+      const bCl = document.createElement('button'); bCl.className = 'btn'; bCl.textContent = '取消'; bCl.onclick = closeModal;
+      modalActions.append(bCl, bOk);
+      modalMask.classList.add('show');
+      return;
+    }
+
+    if (s.ledger_status === 'occupied') {
+      const targets = SEATS_META
+        .filter(m => state.seats[m.seat_id].ledger_status === 'available' && !(m.zone === 'B' && s.gender === '男'))
+        .map(m => `<option value="${m.seat_id}">${m.seat_id}（${m.zone==='B'?'女性':'综合'}）</option>`).join('');
+      const sensorWarn = state.occSensor[sid] === false
+        ? `<div class="note-box warn">二期压力提示：该席位当前无压，请核实是否已离场未退卡。</div>` : '';
+      modalTitle.innerHTML = `${sid} ${zTag} <span class="tag ${s.gender==='女'?'rose':'blue'}">${s.gender}</span>`;
+      modalBody.innerHTML = `
+        ${sensorWarn}
+        <div class="note-box ${s.gender==='女'?'rose':'blue'}">入住 <strong>${s.assigned_at||'--:--'}</strong>${s.early?' · 早班':''} · 凭证已核验${s.note?`<br>备注：${esc(s.note)}`:''}</div>
+        <label class="field"><span>备注（遗失号牌可填原因）</span><input id="mOutNote" type="text" placeholder="如：凌晨提前离场 / 号牌遗失"></label>
+        <div style="display:flex;gap:7px">
+          <select id="mSwap" style="flex:1">${targets||'<option value="">无空位</option>'}</select>
+          <button id="mSwapBtn" class="btn sm" type="button" ${targets?'':'disabled'}>换座</button>
+        </div>
+      `;
+      setTimeout(() => {
+        const sb = document.getElementById('mSwapBtn');
+        if (sb) sb.onclick = () => { const to = document.getElementById('mSwap').value; if (to && transferSeat(sid, to)) closeModal(); };
+      }, 0);
+      const bLost = document.createElement('button'); bLost.className = 'btn danger'; bLost.textContent = '号牌未交回';
+      bLost.onclick = () => { if (markLost(sid, document.getElementById('mOutNote').value)) closeModal(); };
+      const bOut = document.createElement('button'); bOut.className = 'btn primary'; bOut.textContent = '退卡离场';
+      bOut.onclick = () => { if (checkOut(sid, false, document.getElementById('mOutNote').value)) closeModal(); };
+      const bCl = document.createElement('button'); bCl.className = 'btn'; bCl.textContent = '取消'; bCl.onclick = closeModal;
+      modalActions.append(bCl, bLost, bOut);
+      modalMask.classList.add('show');
+      return;
+    }
+
+    if (s.ledger_status === 'pending_check') {
+      modalTitle.innerHTML = `${sid} · 待整理 ${zTag}`;
+      modalBody.innerHTML = `
+        <div class="note-box warn">${esc(s.note || '旅客已退卡，请检查无遗留物品且卫生达标后恢复可派。')}</div>
+        <label class="check-line"><input id="chkLost" type="checkbox"><span>已核查无遗留物品</span></label>
+        <label class="check-line"><input id="chkClean" type="checkbox"><span>卫生达标，无脏乱、积水或异味</span></label>
+        <label class="field"><span>如需呼叫保洁，填写原因（可选）</span><input id="mCleanReason" type="text" placeholder="如：饮品洒漏 / 需消杀"></label>
+      `;
+      const bClean = document.createElement('button'); bClean.className = 'btn danger'; bClean.textContent = '呼叫保洁';
+      bClean.onclick = () => { if (setCleaning(sid, document.getElementById('mCleanReason').value)) closeModal(); };
+      const bOk = document.createElement('button'); bOk.className = 'btn ok'; bOk.textContent = '恢复可派';
+      bOk.onclick = () => {
+        if (!document.getElementById('chkLost').checked || !document.getElementById('chkClean').checked) {
+          beep('err'); toast('请先勾选无遗留物与卫生达标', 'err'); return;
+        }
+        resetSeat(sid); closeModal();
+      };
+      const bCl = document.createElement('button'); bCl.className = 'btn'; bCl.textContent = '关闭'; bCl.onclick = closeModal;
+      modalActions.append(bCl, bClean, bOk);
+      modalMask.classList.add('show');
+      return;
+    }
+
+    modalTitle.innerHTML = `${sid} · 保洁中 ${zTag}`;
+    modalBody.innerHTML = `<div class="note-box danger"><strong>保洁电话：内线-保洁调度（演示占位）</strong><br>原因：${esc(s.note || '待保洁')}</div>`;
+    const bDone = document.createElement('button'); bDone.className = 'btn ok'; bDone.textContent = '保洁完成 · 恢复可派';
+    bDone.onclick = () => { resetSeat(sid); closeModal(); };
+    const bCl = document.createElement('button'); bCl.className = 'btn'; bCl.textContent = '关闭'; bCl.onclick = closeModal;
+    modalActions.append(bCl, bDone);
+    modalMask.classList.add('show');
+  }
+
+  /* =========================================================
+   * 7. 渲染函数
+   * ========================================================= */
+  function renderOverview() {
+    document.getElementById('siteNameInput').value = state.siteName;
+    document.getElementById('shiftDateInput').value = state.shiftDate;
+
+    const all = SEATS_META.map(m => state.seats[m.seat_id]);
+    const aAv = all.filter(s => s.zone === 'A' && s.ledger_status === 'available').length;
+    const bAv = all.filter(s => s.zone === 'B' && s.ledger_status === 'available').length;
+    const occM = all.filter(s => s.ledger_status === 'occupied' && s.gender === '男').length;
+    const occF = all.filter(s => s.ledger_status === 'occupied' && s.gender === '女').length;
+    const pend = all.filter(s => s.ledger_status === 'pending_check').length;
+    const clean = all.filter(s => s.ledger_status === 'cleaning').length;
+    const issued = state.logs.length;
+    const ret = state.logs.filter(l => l.card_status === 'returned').length;
+    const lost = state.logs.filter(l => l.card_status === 'lost').length;
+    const unret = issued - ret;
+
+    document.getElementById('ovAvail').textContent = aAv + bAv;
+    document.getElementById('ovAvailSub').textContent = `A空 ${aAv} / B空 ${bAv}`;
+    document.getElementById('ovOcc').textContent = occM + occF;
+    document.getElementById('ovOccSub').textContent = `男 ${occM} / 女 ${occF}`;
+    document.getElementById('ovPend').textContent = pend + clean;
+    document.getElementById('ovPendSub').textContent = (pend + clean) ? `整理 ${pend} / 保洁 ${clean}` : '无待处理席位';
+    document.getElementById('ovPendCard').className = `ov-card clickable ${clean ? 'danger' : (pend ? 'warn' : '')}`;
+
+    document.getElementById('ovCardDiff').textContent = unret;
+    document.getElementById('ovCardSub').textContent = `发 ${issued} / 收 ${ret}${lost ? ' / 遗' + lost : ''}`;
+    document.getElementById('ovCardCard').className = `ov-card clickable ${lost ? 'danger' : (unret ? 'warn' : 'green')}`;
+
+    const packTotal = PACKS.reduce((a, p) => a + (Number(state.amenity.sold[p.key]) || 0), 0);
+    const ded = calcAmenityDeductions();
+    const hasAllClose = ITEMS.every(i => state.amenity.closing[i] !== '' && state.amenity.closing[i] !== null);
+    const hasDiff = hasAllClose && ITEMS.some(i => Number(state.amenity.closing[i]) !== (Number(state.amenity.opening[i]) || 0) - ded[i]);
+    document.getElementById('ovPackTotal').textContent = packTotal;
+    document.getElementById('ovPackSub').textContent = hasAllClose ? (hasDiff ? '单 · 盘点有差异' : '单 · 账实相符') : '单 · 待08:00实盘';
+    document.getElementById('ovAmenityCard').className = `ov-card clickable ${hasAllClose ? (hasDiff ? 'danger' : 'green') : ''}`;
+
+    const envDot = document.getElementById('ovEnvDot');
+    const envCard = document.getElementById('ovEnvCard');
+    if (state.env.tempC !== null) {
+      const out = state.env.tempC < 24 || state.env.tempC > 26;
+      envDot.className = `dot ${out ? 'warn' : 'ok'}`;
+      envCard.className = `ov-card clickable ${out ? 'warn' : 'green'}`;
+      document.getElementById('ovEnvVal').textContent = `${state.env.tempC.toFixed(1)}℃`;
+      document.getElementById('ovEnvSub').textContent = `${state.env.humidity !== null ? '湿度 ' + state.env.humidity + '% · ' : ''}${out ? '偏离24-26℃' : '适宜'}`;
+    } else {
+      envDot.className = 'dot';
+      envCard.className = 'ov-card clickable';
+      document.getElementById('ovEnvVal').textContent = '未接入';
+      document.getElementById('ovEnvSub').textContent = '预留二期接口';
+    }
+
+    // 页签角标
+    const tp = document.getElementById('tabPendBadge');
+    tp.textContent = pend + clean;
+    tp.classList.toggle('hidden', pend + clean === 0);
+    tp.className = `badge ${clean ? 'danger' : 'warn'}${pend + clean === 0 ? ' hidden' : ''}`;
+    const tu = document.getElementById('tabUnretBadge');
+    tu.textContent = unret;
+    tu.className = `badge ${lost ? 'danger' : (unret ? 'warn' : 'ok')}`;
+  }
+
+  function makeSeatBtn(zone, no) {
+    const id = seatId(zone, no);
+    const s = state.seats[id];
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'seat';
+
+    let stText = '空闲';
+    if (s.ledger_status === 'available') {
+      if (zone === 'B' && ui.gender === '男') { btn.classList.add('blocked'); stText = '禁派'; }
+      else { btn.classList.add('available'); if (zone === 'B' && ui.gender === '女') btn.classList.add('female-pref'); }
+    } else if (s.ledger_status === 'occupied') {
+      btn.classList.add(s.gender === '女' ? 'occupied-female' : 'occupied-male');
+      stText = `${s.gender}${s.early ? '·早' : ''}`;
+    } else if (s.ledger_status === 'pending_check') {
+      btn.classList.add('pending_check'); stText = '待整理';
+    } else {
+      btn.classList.add('cleaning'); stText = '保洁中';
+    }
+    if (ui.recommendedId === id) btn.classList.add('recommended', zone === 'B' ? 'b-rec' : 'a-rec');
+    if (ui.hitId === id) btn.classList.add('hit');
+
+    const hasSensorMismatch = (state.occSensor[id] === true && s.ledger_status !== 'occupied') ||
+                              (state.occSensor[id] === false && s.ledger_status === 'occupied');
+    btn.title = `${id}${s.assigned_at ? ' · ' + s.assigned_at : ''}${s.note ? ' · ' + s.note : ''}${hasSensorMismatch ? ' · 账实待核' : ''}`;
+    btn.innerHTML = `${s.lost_card ? '<i class="lost-mark"></i>' : ''}${hasSensorMismatch ? '<i class="occ-sensor" title="二期压力传感账实差异"></i>' : ''}<span class="sid">${id}</span><span class="sst">${stText}</span>`;
+    btn.onclick = () => openSeatModal(id);
+    return btn;
+  }
+
+  function renderMap() {
+    const fillRows = (elId, zone, rows) => {
+      const box = document.getElementById(elId); box.innerHTML = '';
+      rows.forEach(r => {
+        const div = document.createElement('div'); div.className = 'seat-row';
+        div.innerHTML = `<span class="row-label">${r.label}</span>`;
+        r.seats.forEach(n => div.appendChild(makeSeatBtn(zone, n)));
+        box.appendChild(div);
+      });
+    };
+    fillRows('zoneALeft', 'A', LAYOUT.A.leftRows);
+    fillRows('zoneARight', 'A', LAYOUT.A.rightRows);
+    fillRows('zoneBTopLeft', 'B', [{ label: '上左', seats: LAYOUT.B.topLeft }]);
+    fillRows('zoneBTopRight', 'B', [{ label: '上右', seats: LAYOUT.B.topRight }]);
+    fillRows('zoneBBotLeft', 'B', [{ label: '下左', seats: LAYOUT.B.botLeft }]);
+    fillRows('zoneBBotRight', 'B', [{ label: '下右', seats: LAYOUT.B.botRight }]);
+
+    const aAv = SEATS_META.filter(m => m.zone === 'A' && state.seats[m.seat_id].ledger_status === 'available').length;
+    const bAv = SEATS_META.filter(m => m.zone === 'B' && state.seats[m.seat_id].ledger_status === 'available').length;
+    document.getElementById('zoneABadge').textContent = `${aAv} / 39 空`;
+    document.getElementById('zoneBBadge').textContent = `${bAv} / 21 空`;
+    document.getElementById('zoneBBox').classList.toggle('male-locked', ui.gender === '男');
+    document.getElementById('maleLockTag').classList.toggle('hidden', ui.gender !== '男');
+
+    const pList = SEATS_META.map(m => state.seats[m.seat_id]).filter(s => s.ledger_status === 'pending_check' || s.ledger_status === 'cleaning');
+    document.getElementById('pendingBar').classList.toggle('show', pList.length > 0);
+    const pc = document.getElementById('pendingChips'); pc.innerHTML = '';
+    pList.forEach(s => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `p-chip ${s.ledger_status === 'cleaning' ? 'clean' : ''}`;
+      btn.textContent = `${s.seat_id} · ${s.ledger_status === 'cleaning' ? '保洁中' : '待整理'}`;
+      btn.onclick = () => openSeatModal(s.seat_id);
+      pc.appendChild(btn);
+    });
+  }
+
+  function renderLedger() {
+    const fz = document.getElementById('fZone').value;
+    const fg = document.getElementById('fGender').value;
+    const fc = document.getElementById('fCard').value;
+
+    const total = state.logs.length;
+    const mCnt = state.logs.filter(l => l.gender === '男').length;
+    const fCnt = state.logs.filter(l => l.gender === '女').length;
+    const ret = state.logs.filter(l => l.card_status === 'returned').length;
+    const lost = state.logs.filter(l => l.card_status === 'lost').length;
+    const diff = total - ret;
+    const faultCnt = state.incidents.filter(i => i.type === '设备故障').length;
+    const compCnt = state.incidents.filter(i => i.type === '投诉' || i.type === '温感不适投诉').length;
+    const specCnt = state.incidents.filter(i => i.type === '特情').length;
+
+    document.getElementById('printLedgerMeta').textContent = `${state.siteName} ｜ 日期：${state.shiftDate} ｜ 总人数 ${total}（男${mCnt} / 女${fCnt}）｜ 发卡 ${total} / 回收 ${ret} / 差额 ${diff}（遗失 ${lost}）｜ 设备故障 ${faultCnt} / 投诉 ${compCnt} / 特情 ${specCnt}`;
+    document.getElementById('ledgerSummary').innerHTML = `
+      <div class="sum-card"><div class="sl">过夜总人数</div><div class="sv">${total}</div><div class="card-sub">男 ${mCnt} / 女 ${fCnt}</div></div>
+      <div class="sum-card"><div class="sl">号牌发放 / 回收</div><div class="sv">${total} / ${ret}</div><div class="card-sub">差额 ${diff}（遗失 ${lost}）</div></div>
+      <div class="sum-card"><div class="sl">设备故障</div><div class="sv">${faultCnt}</div><div class="card-sub">起</div></div>
+      <div class="sum-card"><div class="sl">投诉（含温感单列）</div><div class="sv">${compCnt}</div><div class="card-sub">起</div></div>
+      <div class="sum-card"><div class="sl">特情处置</div><div class="sv">${specCnt}</div><div class="card-sub">起</div></div>
+    `;
+
+    const unret = state.logs.filter(l => l.card_status !== 'returned');
+    document.getElementById('unretTag').textContent = `${unret.length} 张`;
+    document.getElementById('unretTag').className = `tag ${lost ? 'danger' : (unret.length ? 'warn' : 'ok')}`;
+    const uw = document.getElementById('unretWrap');
+    if (!unret.length) {
+      uw.innerHTML = '<div class="empty" style="color:#15803D">当班全部已发号码卡均已核销收回</div>';
+    } else {
+      uw.innerHTML = `<table><thead><tr><th>床位号</th><th>区域</th><th>性别</th><th>入住</th><th>状态</th><th>备注</th><th>操作</th></tr></thead><tbody>${
+        unret.map(l => `<tr class="${l.card_status==='lost'?'row-err':'row-warn'}">
+          <td><strong>${l.seat_id}</strong></td>
+          <td>${l.zone==='B'?'B区女性':'A区综合'}</td>
+          <td>${l.gender}</td>
+          <td>${l.assigned_at}</td>
+          <td><span class="tag ${l.card_status==='lost'?'danger':'warn'}">${l.card_status==='lost'?'未交回/遗失':'待收回'}</span></td>
+          <td>${esc(l.note || '—')}</td>
+          <td>${l.card_status==='issued'
+            ? `<button class="btn ok xs" data-ret="${l.seat_id}" type="button">收卡并复位</button>`
+            : `<button class="btn ok xs" data-found="${l.id}" type="button">找回补收</button>`}</td>
+        </tr>`).join('')
+      }</tbody></table>`;
+      uw.querySelectorAll('[data-ret]').forEach(b => b.onclick = () => checkOut(b.dataset.ret, true, '清场收卡'));
+      uw.querySelectorAll('[data-found]').forEach(b => b.onclick = () => {
+        const log = state.logs.find(x => x.id === b.dataset.found);
+        if (log) {
+          log.card_status = 'returned'; log.returned_at = nowHHMM();
+          if (state.seats[log.seat_id]) state.seats[log.seat_id].lost_card = false;
+          saveState(); beep('ok'); toast(`${log.seat_id} 号牌已补收`, 'ok'); renderAll();
+        }
+      });
+    }
+
+    const list = state.logs.filter(l => (fz === 'all' || l.zone === fz) && (fg === 'all' || l.gender === fg) && (fc === 'all' || l.card_status === fc));
+    document.getElementById('ledgerTbody').innerHTML = list.length ? list.map((l, i) => `
+      <tr class="${l.card_status==='lost'?'row-err':(l.card_status==='issued'?'row-warn':'')}">
+        <td>${i + 1}</td>
+        <td>${l.date}</td>
+        <td><strong>${l.seat_id}</strong></td>
+        <td>${l.zone==='B'?'<span class="tag rose">B区</span>':'<span class="tag blue">A区</span>'}</td>
+        <td>${l.gender}</td>
+        <td>${l.credential_verified!==false?'<span class="tag ok">已核验</span>':'—'}</td>
+        <td>${l.card_status==='returned'?'<span class="tag ok">已回收</span>':(l.card_status==='lost'?'<span class="tag danger">未交回</span>':'<span class="tag warn">在位待收</span>')}</td>
+        <td>${l.assigned_at||'—'}</td>
+        <td>${l.returned_at||'—'}</td>
+        <td>${esc(l.note||'—')}</td>
+        <td class="no-print">${l.card_status==='issued'?`<button class="btn primary xs" data-go="${l.seat_id}" type="button">处理</button>`:'—'}</td>
+      </tr>`).join('') : '<tr><td colspan="11" class="empty">暂无登记记录</td></tr>';
+    document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => openSeatModal(b.dataset.go));
+  }
+
+  function renderAmenity() {
+    document.getElementById('printAmenityMeta').textContent = `${state.siteName} ｜ 日期：${state.shiftDate} ｜ 21:00签字：${state.amenity.signOpen.filter(Boolean).join('/')||'待签'} ｜ 08:00签字：${state.amenity.signClose.filter(Boolean).join('/')||'待签'}`;
+
+    const pg = document.getElementById('packGrid');
+    pg.innerHTML = PACKS.map(p => {
+      const comp = ITEMS.filter(i => (state.amenity.ratios[p.key][i] || 0) > 0)
+        .map(i => `${i}×${state.amenity.ratios[p.key][i]}`).join('、');
+      return `<div class="pack-card">
+        <div class="pack-title"><span>${p.name}</span><span class="tag blue">核销单数</span></div>
+        <div class="pack-comp">${esc(p.desc)}<br><span style="color:var(--blue-text)">配比：${comp || '无'}</span></div>
+        <div class="stepper no-print">
+          <button class="btn sm" data-pminus="${p.key}" type="button">-1</button>
+          <input type="number" min="0" value="${state.amenity.sold[p.key] || 0}" data-pinput="${p.key}">
+          <button class="btn primary sm" data-pplus="${p.key}" type="button">+1</button>
+          <span class="card-sub">单</span>
+        </div>
+      </div>`;
+    }).join('');
+    pg.querySelectorAll('[data-pminus]').forEach(b => b.onclick = () => {
+      const k = b.dataset.pminus; state.amenity.sold[k] = Math.max(0, (Number(state.amenity.sold[k]) || 0) - 1);
+      saveState(); renderOverview(); renderAmenity();
+    });
+    pg.querySelectorAll('[data-pplus]').forEach(b => b.onclick = () => {
+      const k = b.dataset.pplus; state.amenity.sold[k] = (Number(state.amenity.sold[k]) || 0) + 1;
+      saveState(); renderOverview(); renderAmenity();
+    });
+    pg.querySelectorAll('[data-pinput]').forEach(inp => inp.onchange = () => {
+      const k = inp.dataset.pinput; state.amenity.sold[k] = Math.max(0, parseInt(inp.value, 10) || 0);
+      saveState(); renderOverview(); renderAmenity();
+    });
+
+    document.getElementById('ratioTbody').innerHTML = PACKS.map(p => `<tr>
+      <td><strong>${p.name}</strong></td>
+      ${ITEMS.map(item => `<td><input type="number" min="0" style="width:62px;text-align:center" value="${state.amenity.ratios[p.key][item]||0}" data-rpack="${p.key}" data-ritem="${item}"></td>`).join('')}
+    </tr>`).join('');
+    document.querySelectorAll('[data-rpack]').forEach(inp => inp.onchange = () => {
+      state.amenity.ratios[inp.dataset.rpack][inp.dataset.ritem] = Math.max(0, parseInt(inp.value, 10) || 0);
+      saveState(); renderOverview(); renderAmenity();
+    });
+
+    const ded = calcAmenityDeductions();
+    document.getElementById('amenityTbody').innerHTML = ITEMS.map(item => {
+      const op = Number(state.amenity.opening[item]) || 0;
+      const d = ded[item];
+      const theo = op - d;
+      const clRaw = state.amenity.closing[item];
+      const hasCl = clRaw !== '' && clRaw !== null && clRaw !== undefined;
+      const cl = hasCl ? Number(clRaw) : null;
+      const diff = hasCl ? (cl - theo) : null;
+      let badge = '<span class="tag gray">待08:00实盘</span>', cls = '';
+      if (hasCl) {
+        if (diff === 0) badge = '<span class="tag ok">账实相符 (0)</span>';
+        else { cls = 'row-err'; badge = `<span class="tag danger">${diff > 0 ? '盘盈 +' + diff : '盘亏 ' + diff}</span>`; }
+      }
+      return `<tr class="${cls}">
+        <td><strong>${item}</strong></td>
+        <td><input type="number" min="0" style="width:86px" value="${op}" data-open="${item}"></td>
+        <td style="color:var(--blue);font-weight:700">-${d}</td>
+        <td style="font-weight:700;${theo<0?'color:var(--danger)':''}">${theo}</td>
+        <td><input type="number" min="0" style="width:86px" placeholder="待盘" value="${hasCl?cl:''}" data-close="${item}"></td>
+        <td>${badge}</td>
+      </tr>`;
+    }).join('');
+    document.querySelectorAll('[data-open]').forEach(inp => inp.onchange = () => {
+      state.amenity.opening[inp.dataset.open] = Math.max(0, parseInt(inp.value, 10) || 0);
+      saveState(); renderOverview(); renderAmenity();
+    });
+    document.querySelectorAll('[data-close]').forEach(inp => inp.onchange = () => {
+      state.amenity.closing[inp.dataset.close] = inp.value === '' ? '' : Math.max(0, parseInt(inp.value, 10) || 0);
+      saveState(); renderOverview(); renderAmenity();
+    });
+
+    ['sigOpen1','sigOpen2','sigOpen3'].forEach((id, i) => {
+      const el = document.getElementById(id); if (document.activeElement !== el) el.value = state.amenity.signOpen[i] || '';
+    });
+    ['sigClose1','sigClose2','sigClose3'].forEach((id, i) => {
+      const el = document.getElementById(id); if (document.activeElement !== el) el.value = state.amenity.signClose[i] || '';
+    });
+  }
+
+  function renderPatrol() {
+    const pt = document.getElementById('patrolTbody');
+    pt.innerHTML = state.patrol.map((p, idx) => {
+      const tv = p.temp === '' ? null : Number(p.temp);
+      const out = tv !== null && (tv < 24 || tv > 26);
+      const tip = out ? '<span class="tag danger">偏离24-26℃ 报修内线-空调维保（演示占位）</span>' : (tv !== null ? '<span class="tag ok">适宜</span>' : '');
+      return `<tr class="${out?'row-err':''}">
+        <td><strong>${p.hour}</strong></td>
+        <td><input type="checkbox" ${p.order?'checked':''} data-pi="${idx}" data-pk="order"></td>
+        <td><input type="checkbox" ${p.hygiene?'checked':''} data-pi="${idx}" data-pk="hygiene"></td>
+        <td><input type="checkbox" ${p.shower?'checked':''} data-pi="${idx}" data-pk="shower"></td>
+        <td><input type="checkbox" ${p.ac?'checked':''} data-pi="${idx}" data-pk="ac"></td>
+        <td><input type="number" step="0.1" style="width:68px" placeholder="℃" value="${p.temp}" data-pi="${idx}" data-pk="temp"></td>
+        <td>${tip}<input type="text" style="width:100%;min-width:110px;margin-top:${tip?'3px':'0'}" placeholder="巡视备注" value="${esc(p.note)}" data-pi="${idx}" data-pk="note"></td>
+      </tr>`;
+    }).join('');
+    pt.querySelectorAll('[data-pi]').forEach(el => {
+      el.addEventListener('change', () => {
+        const i = Number(el.dataset.pi), k = el.dataset.pk;
+        if (k === 'note') {
+          const pii = detectPII(el.value);
+          if (pii) { beep('err'); toast(pii, 'err'); el.value = state.patrol[i][k]; return; }
+        }
+        state.patrol[i][k] = el.type === 'checkbox' ? el.checked : el.value;
+        saveState();
+        if (k === 'temp') renderPatrol();
+      });
+    });
+
+    const ib = document.getElementById('incTbody');
+    if (!state.incidents.length) {
+      ib.innerHTML = '<tr><td colspan="5" class="empty">暂无异常记录</td></tr>';
+    } else {
+      ib.innerHTML = state.incidents.map(it => `<tr>
+        <td>${it.time}</td>
+        <td><span class="tag ${it.type.includes('投诉')||it.type==='特情'?'danger':'warn'}">${esc(it.type)}</span></td>
+        <td>${esc(it.loc||'—')}</td>
+        <td>${esc(it.desc)}</td>
+        <td class="no-print"><button class="btn danger xs" data-delinc="${it.id}" type="button">删除</button></td>
+      </tr>`).join('');
+      ib.querySelectorAll('[data-delinc]').forEach(b => b.onclick = () => {
+        state.incidents = state.incidents.filter(x => x.id !== b.dataset.delinc);
+        saveState(); renderPatrol(); renderLedger();
+      });
+    }
+  }
+
+  function buildSnapshot() {
+    return {
+      schema: 'REST_AREA_LEDGER_V1',
+      site: state.siteName,
+      shift_date: state.shiftDate,
+      generated_at: new Date().toISOString(),
+      env: state.env,
+      seat_count: SEATS_META.length,
+      seats: SEATS_META.map(m => {
+        const s = state.seats[m.seat_id];
+        return {
+          seat_id: s.seat_id, zone: s.zone, seat_no: s.seat_no,
+          ledger_status: s.ledger_status, gender: s.gender, early: s.early,
+          credential_verified: s.credential_verified,
+          assigned_at: s.assigned_at, returned_at: s.returned_at, note: s.note
+        };
+      })
+    };
+  }
+  function renderExt() {
+    document.getElementById('optPendingCheck').checked = state.opts.pendingCheck;
+    document.getElementById('optSound').checked = state.opts.sound;
+    document.getElementById('jsonPreview').textContent = JSON.stringify(buildSnapshot(), null, 2);
+  }
+
+  function renderAll() {
+    renderOverview();
+    renderMap();
+    renderLedger();
+    renderAmenity();
+    renderPatrol();
+    renderExt();
+  }
+
+  /* =========================================================
+   * 8. 页签 / 抽屉 / 事件绑定
+   * ========================================================= */
+  function switchTab(name) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === `tab-${name}`));
+  }
+  document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+  document.querySelectorAll('[data-jump]').forEach(el => el.onclick = () => switchTab(el.dataset.jump));
+
+  function openExt() { renderExt(); document.getElementById('extDrawer').classList.add('show'); }
+  function closeExt() { document.getElementById('extDrawer').classList.remove('show'); }
+  document.getElementById('openExtBtn').onclick = openExt;
+  document.getElementById('ovEnvCard').onclick = openExt;
+  document.getElementById('closeExtBtn').onclick = closeExt;
+  document.getElementById('extDrawer').addEventListener('click', e => { if (e.target.id === 'extDrawer') closeExt(); });
+
+  document.getElementById('siteNameInput').onchange = e => { state.siteName = e.target.value.trim() || state.siteName; saveState(); renderExt(); };
+  document.getElementById('shiftDateInput').onchange = e => { state.shiftDate = e.target.value || todayStr(); saveState(); renderAll(); };
+
+  // 性别与早班偏好
+  document.getElementById('genderMaleBtn').onclick = () => {
+    ui.gender = '男'; ui.recommendedId = null;
+    document.getElementById('genderMaleBtn').className = 'active-male';
+    document.getElementById('genderFBtn').className = '';
+    setFeedback('已选 <strong>男</strong> · 点击空闲席位即可办理入住（B 区女性专区已锁定）');
+    renderMap();
+  };
+  document.getElementById('genderFBtn').onclick = () => {
+    ui.gender = '女'; ui.recommendedId = null;
+    document.getElementById('genderFBtn').className = 'active-female';
+    document.getElementById('genderMaleBtn').className = '';
+    setFeedback('已选 <strong>女</strong> · 已优先高亮 B 区女性专区空位');
+    renderMap();
+  };
+  document.getElementById('earlyChk').onchange = e => {
+    ui.early = e.target.checked; ui.recommendedId = null;
+    document.getElementById('earlyChip').classList.toggle('active', ui.early);
+    renderMap();
+  };
+
+  document.getElementById('recBtn').onclick = () => {
+    const r = recommendSeat(ui.gender, ui.early);
+    if (!r) { beep('warn'); toast('当前已满员，无空闲座位', 'warn'); return; }
+    ui.recommendedId = r; ui.hitId = null;
+    renderMap();
+    setFeedback(`推荐空位：<strong>${r}</strong>（点击高亮席位办理入住）`, 'ok');
+    beep('ok');
+  };
+
+  function runSearch() {
+    const raw = document.getElementById('seatSearchInput').value;
+    const p = parseSeatInput(raw);
+    if (p.kind === 'empty') { setFeedback('请输入床位号（如 A-05、B-12，或仅输 5 / 14）'); return; }
+    if (p.kind === 'skipped') {
+      beep('err'); toast(`无此座位：${p.text}`, 'err');
+      setFeedback(`<strong>无此座位：</strong>${esc(p.text)} 不存在，请重新核对。`, 'err');
+      return;
+    }
+    if (p.kind === 'invalid') {
+      beep('err');
+      setFeedback(`<strong>未识别：</strong>${esc(p.text)}，请按 A-01~A-56 或 B-01~B-27 输入。`, 'err');
+      return;
+    }
+    if (p.kind === 'ambiguous') {
+      beep('warn');
+      setFeedback(`<strong>重号提示：</strong>A 区和 B 区均有 ${pad2(p.no)} 号，请选择：`, 'warn', p.candidates);
+      return;
+    }
+    ui.hitId = p.seat_id; renderMap();
+    setFeedback(`已定位 <strong>${p.seat_id}</strong>`, 'ok');
+    openSeatModal(p.seat_id);
+  }
+  document.getElementById('seatSearchBtn').onclick = runSearch;
+  document.getElementById('seatSearchInput').addEventListener('keydown', e => { if (e.key === 'Enter') runSearch(); });
+
+  // 登记表事件
+  ['fZone','fGender','fCard'].forEach(id => document.getElementById(id).addEventListener('change', renderLedger));
+  document.getElementById('batchCheckoutBtn').onclick = () => {
+    const occ = SEATS_META.map(m => state.seats[m.seat_id]).filter(s => s.ledger_status === 'occupied');
+    if (!occ.length) { toast('当前无在位待收号牌'); return; }
+    if (!confirm(`确认收回全部 ${occ.length} 张在位号牌并复位为空闲？`)) return;
+    occ.forEach(s => checkOut(s.seat_id, true, '08:00清场收卡'));
+    toast(`已完成 ${occ.length} 张号牌清场核销`, 'ok');
+  };
+  document.getElementById('exportLedgerCsvBtn').onclick = () => {
+    const head = ['序号','日期','床位号','区域','性别','凭证核验','号牌状态','入住时间','离场时间','备注'];
+    const rows = state.logs.map((l, i) => [
+      i+1, l.date, l.seat_id, l.zone==='B'?'B区女性专区':'A区综合区', l.gender,
+      l.credential_verified!==false?'已核验':'',
+      l.card_status==='returned'?'已回收':(l.card_status==='lost'?'未交回/遗失':'在位待收'),
+      l.assigned_at, l.returned_at, l.note
+    ]);
+    download(`过夜旅客登记表_${state.shiftDate}.csv`, '\uFEFF' + [head,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
+    toast('已导出登记表 CSV', 'ok');
+  };
+  document.getElementById('printLedgerBtn').onclick = () => window.print();
+  document.getElementById('newShiftBtn').onclick = () => {
+    if (!confirm('开启新班次将清空当前席位、登记表、盘点与巡视记录，确认继续？')) return;
+    const opts = Object.assign({}, state.opts);
+    const ratios = JSON.parse(JSON.stringify(state.amenity.ratios));
+    state = freshState(state.siteName, todayStr());
+    state.opts = opts; state.amenity.ratios = ratios;
+    saveState(); renderAll(); toast('已开启新班次', 'ok');
+  };
+
+  // 洗漱包签字与配比
+  ['sigOpen1','sigOpen2','sigOpen3'].forEach((id, i) => document.getElementById(id).addEventListener('change', e => { state.amenity.signOpen[i] = e.target.value; saveState(); }));
+  ['sigClose1','sigClose2','sigClose3'].forEach((id, i) => document.getElementById(id).addEventListener('change', e => { state.amenity.signClose[i] = e.target.value; saveState(); }));
+  document.getElementById('resetRatioBtn').onclick = () => { state.amenity.ratios = JSON.parse(JSON.stringify(DEFAULT_RATIOS)); saveState(); renderOverview(); renderAmenity(); toast('已恢复默认配比', 'ok'); };
+  document.getElementById('exportAmenityCsvBtn').onclick = () => {
+    const ded = calcAmenityDeductions();
+    const head = ['日期','单品','21:00期初实盘','套餐折算应扣','08:00理论结存','08:00实盘','差异','21:00签字','08:00签字'];
+    const rows = ITEMS.map(item => {
+      const op = Number(state.amenity.opening[item]) || 0, d = ded[item], theo = op - d;
+      const cl = state.amenity.closing[item];
+      return [state.shiftDate, item, op, d, theo, cl===''?'':cl, cl===''?'待盘':(Number(cl)-theo), state.amenity.signOpen.filter(Boolean).join('/'), state.amenity.signClose.filter(Boolean).join('/')];
+    });
+    download(`过夜洗漱包台账_${state.shiftDate}.csv`, '\uFEFF' + [head,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
+    toast('已导出洗漱包台账 CSV', 'ok');
+  };
+  document.getElementById('printAmenityBtn').onclick = () => window.print();
+
+  // 异常事件
+  document.getElementById('addIncBtn').onclick = () => {
+    const type = document.getElementById('incType').value;
+    const loc = document.getElementById('incLoc').value.trim();
+    const desc = document.getElementById('incDesc').value.trim();
+    if (!desc) { beep('err'); toast('请填写事件简述', 'err'); return; }
+    const pii = detectPII(loc + ' ' + desc);
+    if (pii) { beep('err'); toast(pii, 'err'); return; }
+    state.incidents.push({ id: `I${state.nextIncSeq++}`, time: nowHHMM(), type, loc, desc });
+    document.getElementById('incLoc').value = ''; document.getElementById('incDesc').value = '';
+    saveState(); beep('ok'); toast('已登记事件', 'ok'); renderPatrol(); renderLedger();
+  };
+
+  // 接口与备份抽屉事件
+  document.getElementById('optPendingCheck').onchange = e => { state.opts.pendingCheck = e.target.checked; saveState(); };
+  document.getElementById('optSound').onchange = e => { state.opts.sound = e.target.checked; saveState(); };
+  document.getElementById('simEnvOkBtn').onclick = () => { window.RestAreaAPI.updateEnvironment({ tempC: 24.8, humidity: 52 }); toast('已模拟 24.8℃ / 52%', 'ok'); };
+  document.getElementById('simEnvColdBtn').onclick = () => { window.RestAreaAPI.updateEnvironment({ tempC: 21.5, humidity: 48 }); toast('已模拟偏冷预警 21.5℃', 'warn'); };
+  document.getElementById('simOccBtn').onclick = () => { window.RestAreaAPI.updateOccupancy({ 'A-12': true, 'A-01': false }); toast('已模拟压力传感账实差异点', 'warn'); };
+  document.getElementById('clearExtBtn').onclick = () => { state.env = { tempC: null, humidity: null, updatedAt: null }; state.occSensor = {}; saveState(); renderAll(); toast('已恢复未接入状态'); };
+  document.getElementById('copyJsonBtn').onclick = async () => {
+    try { await navigator.clipboard.writeText(JSON.stringify(buildSnapshot(), null, 2)); toast('已复制接口 JSON', 'ok'); }
+    catch (e) { toast('当前环境禁止自动复制，请点击下载', 'warn'); }
+  };
+  document.getElementById('dlJsonBtn').onclick = () => { download(`过夜休息区接口_${state.shiftDate}.json`, JSON.stringify(buildSnapshot(), null, 2), 'application/json;charset=utf-8'); toast('已下载接口 JSON', 'ok'); };
+  document.getElementById('dlBackupBtn').onclick = () => { download(`过夜休息区备份_${state.shiftDate}.json`, JSON.stringify(state, null, 2), 'application/json;charset=utf-8'); toast('已导出完整备份', 'ok'); };
+  document.getElementById('importBackupInput').onchange = e => {
+    const f = e.target.files[0]; if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const obj = JSON.parse(String(reader.result));
+        if (!obj || !obj.seats) throw new Error('格式错误');
+        if (demoBackup) { demoBackup = null; document.getElementById('demoBar').classList.remove('show'); }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+        state = loadState(); renderAll(); toast('备份恢复成功', 'ok');
+      } catch (err) { beep('err'); toast('备份文件无效', 'err'); }
+      e.target.value = '';
+    };
+    reader.readAsText(f, 'utf-8');
+  };
+  document.getElementById('resetAllBtn').onclick = () => {
+    if (!confirm('确认清空当前全部数据？')) return;
+    state = freshState(state.siteName, todayStr()); saveState(); renderAll(); toast('已清空数据');
+  };
+
+  // 公开演示数据控制
+  document.getElementById('resetDemoBtn').onclick = () => {
+    state = buildDemoState();
+    ui.recommendedId = null; ui.hitId = null;
+    saveState(); renderAll();
+    toast('已重置为示例夜班数据', 'ok');
+  };
+  document.getElementById('blankDemoBtn').onclick = () => {
+    state = freshState('旅客过夜休息区 · 席位管理演示', todayStr());
+    ui.recommendedId = null; ui.hitId = null;
+    saveState(); renderAll();
+    toast('已清空为空白体验状态');
+  };
+
+  function download(name, text, mime) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: mime }));
+    a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  }
+
+  /* =========================================================
+   * 9. 预留扩展 API（温湿度 & 压力在位）
+   * ========================================================= */
+  window.RestAreaAPI = {
+    getSeatsSnapshot: buildSnapshot,
+    updateEnvironment({ tempC = null, humidity = null } = {}) {
+      state.env = {
+        tempC: tempC === null ? null : Number(tempC),
+        humidity: humidity === null ? null : Number(humidity),
+        updatedAt: nowHHMM()
+      };
+      saveState(); renderOverview(); renderExt();
+    },
+    updateOccupancy(map = {}) {
+      if (map && typeof map === 'object') {
+        state.occSensor = Object.assign({}, state.occSensor, map);
+        saveState(); renderMap();
+      }
+    }
+  };
+
+  function tick() {
+    const d = new Date();
+    document.getElementById('clockPill').textContent = `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+  }
+  tick(); setInterval(tick, 10000);
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
