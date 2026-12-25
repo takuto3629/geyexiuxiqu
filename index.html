@@ -39,6 +39,9 @@
   --danger:#DC2626;
   --danger-soft:#FEF2F2;
   --danger-border:#FCA5A5;
+  --purple:#7C3AED;
+  --purple-soft:#F5F3FF;
+  --purple-border:#DDD6FE;
 
   --shadow-sm:0 1px 2px rgba(15,23,42,.04),0 2px 8px rgba(15,23,42,.03);
   --shadow-md:0 10px 30px rgba(15,23,42,.09);
@@ -47,13 +50,10 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  min-height:100vh;
-  line-height:1.45;
+  background:var(--bg);color:var(--text);min-height:100vh;line-height:1.45;
   -webkit-font-smoothing:antialiased;
 }
-.app{max-width:1420px;margin:0 auto;padding:12px 16px 26px;display:flex;flex-direction:column;gap:12px}
+.app{max-width:1440px;margin:0 auto;padding:12px 16px 28px;display:flex;flex-direction:column;gap:12px}
 
 /* ========== 极简顶栏 ========== */
 .topbar{
@@ -64,16 +64,15 @@ body{
 }
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .logo{
-  width:36px;height:36px;border-radius:10px;flex-shrink:0;
+  width:38px;height:38px;border-radius:10px;flex-shrink:0;
   background:linear-gradient(135deg,var(--blue) 0%,var(--rose) 100%);
-  color:#fff;font-weight:800;font-size:13px;letter-spacing:.4px;
-  display:grid;place-items:center;
-  box-shadow:0 4px 12px rgba(219,39,119,.2);
+  color:#fff;font-weight:800;font-size:13.5px;letter-spacing:.4px;
+  display:grid;place-items:center;box-shadow:0 4px 12px rgba(219,39,119,.2);
 }
 .title-input{
   background:transparent;border:1px dashed transparent;color:var(--text);
-  font-size:16px;font-weight:700;padding:2px 6px;border-radius:7px;
-  width:255px;max-width:56vw;letter-spacing:-.2px;
+  font-size:16.5px;font-weight:700;padding:2px 6px;border-radius:7px;
+  width:270px;max-width:56vw;letter-spacing:-.2px;
 }
 .title-input:hover,.title-input:focus{border-color:var(--blue-border);background:var(--blue-soft);outline:none}
 .top-meta{font-size:12px;color:var(--muted);padding-left:6px}
@@ -86,9 +85,7 @@ body{
 .clock{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;font-weight:700;min-width:44px;text-align:right}
 
 /* ========== 顶部 6 卡总览 ========== */
-.overview-grid{
-  display:grid;grid-template-columns:repeat(6,1fr);gap:10px;
-}
+.overview-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
 @media(max-width:1180px){.overview-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:620px){.overview-grid{grid-template-columns:repeat(2,1fr)}}
 .ov-card{
@@ -105,11 +102,11 @@ body{
 .ov-card .os{font-size:11.5px;color:var(--muted)}
 .ov-card.green .ov{color:var(--ok)}
 .ov-card.blue .ov{color:var(--blue)}
+.ov-card.rose .ov{color:var(--rose)}
 .ov-card.warn{border-color:var(--warn-border);background:var(--warn-soft)}
 .ov-card.warn .ov{color:var(--warn)}
 .ov-card.danger{border-color:var(--danger-border);background:var(--danger-soft)}
 .ov-card.danger .ov{color:var(--danger)}
-.ov-card.rose .ov{color:var(--rose)}
 
 /* ========== 演示条 ========== */
 .demo-bar{
@@ -118,6 +115,44 @@ body{
   align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;
 }
 .demo-bar.show{display:flex}
+
+/* ========== 通栏大号 5 主导航 ========== */
+.tabs-bar{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%;
+}
+@media(max-width:1080px){.tabs-bar{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.tabs-bar{grid-template-columns:repeat(2,1fr)}}
+.tab-btn{
+  min-height:54px;padding:9px 12px;border-radius:13px;
+  background:var(--surface);border:1.5px solid var(--border);color:var(--text);
+  cursor:pointer;transition:.16s;font-family:inherit;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:14.5px;font-weight:700;letter-spacing:.1px;
+  box-shadow:var(--shadow-sm);position:relative;overflow:hidden;text-align:center;
+}
+.tab-btn:hover{border-color:var(--blue-border);background:#F8FBFF;transform:translateY(-1px)}
+.tab-btn.active{
+  background:linear-gradient(180deg,#FFFFFF 0%,#EFF6FF 100%);
+  border-color:var(--blue);color:var(--blue-text);
+  box-shadow:0 4px 14px rgba(37,99,235,.16);
+}
+.tab-btn.active::after{
+  content:"";position:absolute;left:18%;right:18%;bottom:0;height:3px;
+  border-radius:3px 3px 0 0;background:linear-gradient(90deg,var(--blue),var(--rose));
+}
+.tab-btn .tnum{
+  display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;
+  font-size:12px;font-weight:800;background:#F1F5F9;color:var(--muted);flex-shrink:0;
+}
+.tab-btn.active .tnum{background:var(--blue);color:#fff}
+.tab-btn.rose-tab.active .tnum{background:var(--rose)}
+.tab-btn.rose-tab.active{
+  background:linear-gradient(180deg,#FFFFFF 0%,#FDF2F8 100%);
+  border-color:var(--rose);color:var(--rose-text);
+  box-shadow:0 4px 14px rgba(219,39,119,.16);
+}
+.tab-pane{display:none;flex-direction:column;gap:12px}
+.tab-pane.active{display:flex}
 
 /* ========== 按钮与标签 ========== */
 .btn{
@@ -152,12 +187,13 @@ body{
 .tag.ok{background:var(--ok-soft);color:#15803D;border:1px solid var(--ok-border)}
 .tag.warn{background:var(--warn-soft);color:#B45309;border:1px solid var(--warn-border)}
 .tag.danger{background:var(--danger-soft);color:#B91C1C;border:1px solid var(--danger-border)}
+.tag.purple{background:var(--purple-soft);color:#5B21B6;border:1px solid var(--purple-border)}
 .tag.gray{background:#F1F5F9;color:var(--muted);border:1px solid var(--border)}
 
 .badge{
   display:inline-flex;align-items:center;justify-content:center;
-  min-width:18px;height:18px;padding:0 5px;border-radius:999px;
-  font-size:11px;font-weight:700;background:#E2E8F0;color:var(--text);font-variant-numeric:tabular-nums;
+  min-width:20px;height:20px;padding:0 6px;border-radius:999px;
+  font-size:11.5px;font-weight:700;background:#E2E8F0;color:var(--text);font-variant-numeric:tabular-nums;
 }
 .badge.warn{background:#FDE68A;color:#92400E}
 .badge.danger{background:#FECACA;color:#991B1B}
@@ -165,23 +201,6 @@ body{
 .dot{width:7px;height:7px;border-radius:50%;background:var(--subtle);flex-shrink:0}
 .dot.ok{background:var(--ok)}
 .dot.warn{background:var(--warn)}
-
-/* ========== 轻量 4 页签导航 ========== */
-.tabs-bar{
-  display:inline-flex;flex-wrap:wrap;gap:4px;
-  background:#E9EEF5;padding:4px;border-radius:12px;align-self:flex-start;
-  max-width:100%;
-}
-.tab-btn{
-  border:0;background:transparent;color:var(--muted);
-  padding:7px 14px;border-radius:9px;font-size:13px;font-weight:700;
-  cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:6px;
-  font-family:inherit;white-space:nowrap;
-}
-.tab-btn:hover{color:var(--text)}
-.tab-btn.active{background:var(--surface);color:var(--blue-text);box-shadow:0 1px 4px rgba(15,23,42,.08)}
-.tab-pane{display:none;flex-direction:column;gap:12px}
-.tab-pane.active{display:flex}
 
 /* ========== 卡片 ========== */
 .card{
@@ -199,18 +218,19 @@ input[type=text],input[type=number],input[type=date],select{
 }
 input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
 
-/* ========== ① 座位安排：操作条 & 60 座平面图 ========== */
+/* ========== ① 座位安排 ========== */
 .toolbar-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .seg{
   display:inline-flex;background:#F1F5F9;border:1px solid var(--border);
   border-radius:10px;padding:3px;gap:2px;flex-shrink:0;
 }
 .seg button{
-  background:transparent;border:0;color:var(--muted);padding:6px 16px;border-radius:7px;
-  font-size:13px;font-weight:700;cursor:pointer;transition:.15s;font-family:inherit;
+  background:transparent;border:0;color:var(--muted);padding:6px 15px;border-radius:7px;
+  font-size:13px;font-weight:700;cursor:pointer;transition:.15s;font-family:inherit;white-space:nowrap;
 }
 .seg button.active-male{background:var(--blue);color:#fff;box-shadow:0 2px 6px rgba(37,99,235,.26)}
 .seg button.active-female{background:var(--rose);color:#fff;box-shadow:0 2px 6px rgba(219,39,119,.26)}
+.seg button.active{background:#fff;color:var(--blue-text);box-shadow:0 1px 4px rgba(15,23,42,.1)}
 
 .toggle-chip{
   display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:9px;
@@ -219,10 +239,7 @@ input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,9
 }
 .toggle-chip input{accent-color:var(--blue);width:14px;height:14px;cursor:pointer}
 .toggle-chip.active{background:var(--blue-soft);border-color:var(--blue-border);color:var(--blue-text)}
-
-.search-wrap{
-  flex:1;min-width:220px;display:flex;align-items:center;gap:6px;
-}
+.search-wrap{flex:1;min-width:220px;display:flex;align-items:center;gap:6px}
 .search-wrap input{flex:1;min-width:140px}
 
 .feedback-line{
@@ -267,7 +284,6 @@ input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,9
 .zone-name.a{color:var(--blue-text)}
 .zone-name.b{color:var(--rose-text)}
 .zone-sub{font-size:11.5px;color:var(--muted)}
-
 .zone-a-body{display:grid;grid-template-columns:1.13fr 30px 1fr;gap:8px;align-items:stretch}
 .zone-b-wrap{display:grid;grid-template-columns:1fr 118px;gap:10px;align-items:stretch}
 .zone-b-seats{display:flex;flex-direction:column;gap:8px}
@@ -305,29 +321,24 @@ input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,9
 .seat .sst{font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.1;white-space:nowrap}
 .seat .lost-mark{position:absolute;top:4px;left:5px;width:7px;height:7px;border-radius:50%;background:var(--danger)}
 .seat .occ-sensor{position:absolute;top:4px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--warn)}
-
 .seat.available{background:#fff;border-color:var(--ok-border)}
 .seat.available .sst{color:#15803D}
 .seat.available:hover{border-color:#4ADE80;background:var(--ok-soft)}
 .seat.available.female-pref{background:#FFF5F9;border-color:var(--rose-border)}
 .seat.available.female-pref .sst{color:var(--rose-text)}
 .seat.available.female-pref:hover{background:#FCE7F3;border-color:var(--rose)}
-
 .seat.occupied-male{background:var(--blue-soft);border-color:#3B82F6;color:var(--blue-text)}
 .seat.occupied-male .sst{color:var(--blue)}
 .seat.occupied-female{background:var(--rose-soft);border-color:#EC4899;color:var(--rose-text)}
 .seat.occupied-female .sst{color:var(--rose)}
-
 .seat.pending_check{background:var(--warn-soft);border-color:#F59E0B;color:#92400E}
 .seat.pending_check .sst{color:#B45309}
 .seat.cleaning{background:var(--danger-soft);border-color:#EF4444;color:#991B1B;animation:softPulse 1.5s infinite alternate}
 .seat.cleaning .sst{color:#DC2626}
 @keyframes softPulse{from{box-shadow:0 0 0 rgba(239,68,68,.12)}to{box-shadow:0 0 12px rgba(239,68,68,.26)}}
-
 .seat.blocked{background:#F1F5F9;border-color:#E2E8F0;color:#94A3B8;box-shadow:none;cursor:not-allowed}
 .seat.blocked .sst{color:#94A3B8}
 .seat.blocked:hover{transform:none;box-shadow:none}
-
 .seat.recommended{outline:3px solid var(--blue);outline-offset:1px;box-shadow:0 0 0 5px rgba(37,99,235,.16)!important;z-index:3}
 .seat.recommended.b-rec{outline-color:var(--rose);box-shadow:0 0 0 5px rgba(219,39,119,.18)!important}
 .seat.hit{outline:3px solid #F59E0B;outline-offset:1px;box-shadow:0 0 0 5px rgba(245,158,11,.2)!important;z-index:3}
@@ -360,17 +371,22 @@ tr.row-err td{background:#FEF2F2}
 .sum-card .sl{font-size:11.5px;color:var(--muted);font-weight:600}
 .sum-card .sv{font-size:21px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
 
-/* ========== ③ 物品盘点 ========== */
-.pack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-@media(max-width:860px){.pack-grid{grid-template-columns:1fr}}
+/* ========== ③ 物品盘点（晚安小铺（示例） 5 套餐） ========== */
+.pack-grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media(max-width:1240px){.pack-grid-5{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.pack-grid-5{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:460px){.pack-grid-5{grid-template-columns:1fr}}
 .pack-card{
-  background:var(--surface-soft);border:1px solid var(--border);border-radius:12px;padding:13px;
-  display:flex;flex-direction:column;gap:9px;
+  background:var(--surface);border:1.5px solid var(--border);border-radius:13px;padding:12px;
+  display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden;
 }
-.pack-title{font-size:14.5px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
-.pack-comp{font-size:12px;color:var(--muted);min-height:36px}
-.stepper{display:flex;align-items:center;gap:6px}
-.stepper input{width:76px;text-align:center;font-weight:700;font-size:15px}
+.pack-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--pcolor,var(--blue))}
+.pack-title{font-size:15px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.pack-price{font-size:16px;font-weight:800;color:var(--pcolor,var(--blue));font-variant-numeric:tabular-nums}
+.pack-comp{font-size:11.5px;color:var(--muted);min-height:46px;line-height:1.45}
+.pack-sub-rev{font-size:12px;color:var(--text);font-weight:700;font-variant-numeric:tabular-nums}
+.stepper{display:flex;align-items:center;gap:5px}
+.stepper input{flex:1;min-width:48px;text-align:center;font-weight:700;font-size:15px;padding:5px 4px}
 .sign-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:820px){.sign-pair{grid-template-columns:1fr}}
 .sign-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -393,6 +409,47 @@ details.calib summary{cursor:pointer;font-size:12.5px;color:var(--blue-text);fon
 .aed-item{background:var(--ok-soft);border:1px solid var(--ok-border);border-radius:9px;padding:8px 11px;color:#166534;font-weight:600}
 .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;align-items:end}
 .field{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);font-weight:600}
+
+/* ========== ⑤ 客流与经营分析 ========== */
+.bi-kpi-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+@media(max-width:1200px){.bi-kpi-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){.bi-kpi-grid{grid-template-columns:repeat(2,1fr)}}
+.bi-kpi{
+  background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:12px 13px;
+  box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:3px;font-variant-numeric:tabular-nums;
+}
+.bi-kpi .bl{font-size:11.5px;color:var(--muted);font-weight:600}
+.bi-kpi .bv{font-size:23px;font-weight:800;line-height:1.15}
+.bi-kpi .bs{font-size:11.5px;color:var(--muted)}
+.bi-kpi.blue{border-top:3px solid var(--blue)}
+.bi-kpi.blue .bv{color:var(--blue)}
+.bi-kpi.rose{border-top:3px solid var(--rose)}
+.bi-kpi.rose .bv{color:var(--rose)}
+.bi-kpi.ok{border-top:3px solid var(--ok)}
+.bi-kpi.ok .bv{color:var(--ok)}
+.bi-kpi.purple{border-top:3px solid var(--purple)}
+.bi-kpi.purple .bv{color:var(--purple)}
+
+.bi-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:1024px){.bi-grid-2{grid-template-columns:1fr}}
+.svg-box{width:100%;overflow-x:auto}
+.svg-box svg{width:100%;height:auto;display:block;min-width:420px}
+.ratio-bar{height:12px;border-radius:999px;background:#E2E8F0;overflow:hidden;display:flex}
+.ratio-bar > i{display:block;height:100%}
+.mini-stat-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ms-item{background:var(--surface-soft);border:1px solid var(--border);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:5px}
+.ms-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);font-weight:600}
+.ms-head b{color:var(--text);font-size:13.5px;font-variant-numeric:tabular-nums}
+.insight-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:960px){.insight-grid{grid-template-columns:1fr}}
+.insight-card{
+  background:var(--surface-soft);border:1px solid var(--border);border-radius:12px;
+  padding:12px 13px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;
+}
+.insight-card h4{font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.dual-bar-cell{display:flex;flex-direction:column;gap:3px;min-width:120px}
+.db-line{height:8px;border-radius:999px;background:#EEF2F6;overflow:hidden}
+.db-line i{display:block;height:100%;border-radius:999px}
 
 /* ========== 弹窗 & 抽屉 ========== */
 .modal-mask{
@@ -486,7 +543,7 @@ pre.json-view{
       <div class="logo">YA</div>
       <div>
         <input id="siteNameInput" class="title-input" type="text" title="点击修改站点名称" value="旅客过夜休息区 · 席位管理演示">
-        <div class="top-meta">21:00 预受理 · 22:00 开放 · 次日 08:00–09:00 清场保洁</div>
+        <div class="top-meta">21:00 预受理 · 22:00 开放 · 次日 08:00–09:00 清场保洁 · 公开脱敏演示版（含 14 天经营分析）</div>
       </div>
     </div>
     <div class="top-actions">
@@ -496,12 +553,12 @@ pre.json-view{
     </div>
   </header>
 
-  <!-- 公开演示说明条 -->
+  <!-- 公开演示提示条 -->
   <div id="demoBar" class="demo-bar show">
-    <span><strong>公开演示版</strong>（已脱敏，不含内部专线）· 内置模拟夜班数据，操作仅保存在当前浏览器本地。</span>
-    <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <span><strong>公开演示版</strong>：本页已脱敏全部内部电话与点位信息，数据仅保存在您当前浏览器本地，可放心体验派位、核销、盘点、巡检及 14 天经营分析。</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
       <button id="resetDemoBtn" class="btn primary sm" type="button">重置演示数据</button>
-      <button id="blankDemoBtn" class="btn sm" type="button">清空为空白体验</button>
+      <button id="blankDemoBtn" class="btn ghost sm" type="button">清空为空白体验</button>
     </div>
   </div>
 
@@ -527,10 +584,10 @@ pre.json-view{
       <span class="ov" id="ovCardDiff">0</span>
       <span class="os" id="ovCardSub">发 0 / 收 0</span>
     </button>
-    <button class="ov-card clickable" id="ovAmenityCard" data-jump="amenity" type="button">
-      <span class="ol">洗漱包盘点</span>
-      <span class="ov" id="ovPackTotal">0</span>
-      <span class="os" id="ovPackSub">单 · 待08:00实盘</span>
+    <button class="ov-card rose clickable" id="ovShopCard" data-jump="amenity" type="button">
+      <span class="ol">晚安小铺营收</span>
+      <span class="ov" id="ovShopRev">¥0</span>
+      <span class="os" id="ovShopSub">0 单 · 转化 0%</span>
     </button>
     <button class="ov-card clickable" id="ovEnvCard" type="button">
       <span class="ol">环境温湿度 <span id="ovEnvDot" class="dot"></span></span>
@@ -539,12 +596,23 @@ pre.json-view{
     </button>
   </section>
 
-  <!-- 4 个轻量分段页签 -->
+  <!-- 大号 5 主导航 -->
   <nav class="tabs-bar" aria-label="功能导航">
-    <button class="tab-btn active" data-tab="seats" type="button">① 座位安排 <span id="tabPendBadge" class="badge hidden">0</span></button>
-    <button class="tab-btn" data-tab="ledger" type="button">② 号牌核销与过夜登记表 <span id="tabUnretBadge" class="badge">0</span></button>
-    <button class="tab-btn" data-tab="amenity" type="button">③ 物品盘点</button>
-    <button class="tab-btn" data-tab="patrol" type="button">④ 每小时巡视、温控与应急</button>
+    <button class="tab-btn active" data-tab="seats" type="button">
+      <span class="tnum">1</span><span>座位安排</span><span id="tabPendBadge" class="badge hidden">0</span>
+    </button>
+    <button class="tab-btn" data-tab="ledger" type="button">
+      <span class="tnum">2</span><span>号牌核销与登记表</span><span id="tabUnretBadge" class="badge">0</span>
+    </button>
+    <button class="tab-btn" data-tab="amenity" type="button">
+      <span class="tnum">3</span><span>物品盘点 · 小铺</span>
+    </button>
+    <button class="tab-btn" data-tab="patrol" type="button">
+      <span class="tnum">4</span><span>每小时巡视与应急</span>
+    </button>
+    <button class="tab-btn rose-tab" data-tab="analytics" type="button">
+      <span class="tnum">5</span><span>客流与经营分析</span>
+    </button>
   </nav>
 
   <!-- ========== ① 座位安排 ========== -->
@@ -588,8 +656,8 @@ pre.json-view{
         <div class="floorplan">
           <div class="landmark-strip">
             <span class="lm">消防栓</span>
-            <span class="lm">洗漱用品售卖机</span>
-            <span class="lm entry">卫生间 · 淋浴间</span>
+            <span class="lm">晚安小铺（示例）</span>
+            <span class="lm entry">卫生间 · 淋浴间（20分钟/次）</span>
             <span class="lm">休息桌椅</span>
           </div>
 
@@ -653,19 +721,19 @@ pre.json-view{
       <div id="pendingBar" class="pending-bar">
         <span style="font-size:12.5px;font-weight:700;color:#92400E">待处理席位：</span>
         <div id="pendingChips" class="pending-chips"></div>
-        <span style="font-size:12px;color:#B45309">保洁电话：内线-保洁调度（演示占位）</span>
+        <span style="font-size:12px;color:#B45309">保洁电话：内线-xxx（演示占位）</span>
       </div>
     </div>
   </section>
 
-  <!-- ========== ② 号牌核销与过夜登记表 ========== -->
+  <!-- ========== ② 号牌核销与登记表 ========== -->
   <section id="tab-ledger" class="tab-pane">
     <div class="print-only">
-      <h2 style="font-size:16px">旅客过夜休息区登记表（公开演示版）</h2>
+      <h2 style="font-size:16px">旅客过夜休息区登记表（演示）</h2>
       <p id="printLedgerMeta" style="font-size:12px;margin-top:4px"></p>
     </div>
 
-    <div class="card no-print" id="unretCard">
+    <div class="card no-print">
       <div class="card-head">
         <div class="card-title">未交回号码卡置顶区 <span class="tag warn" id="unretTag">0 张</span></div>
         <button id="batchCheckoutBtn" class="btn warn sm" type="button">08:00 一键清场收卡</button>
@@ -679,7 +747,7 @@ pre.json-view{
         <div class="no-print" style="display:flex;gap:7px;flex-wrap:wrap">
           <button id="exportLedgerCsvBtn" class="btn primary sm" type="button">导出 CSV</button>
           <button id="printLedgerBtn" class="btn sm" type="button">打印登记表</button>
-          <button id="newShiftBtn" class="btn danger sm" type="button">开启新班次</button>
+          <button id="newShiftBtn" class="btn danger sm" type="button">归档并开启新班次</button>
         </div>
       </div>
       <div class="summary-grid" id="ledgerSummary"></div>
@@ -701,7 +769,7 @@ pre.json-view{
           <option value="returned">已回收</option>
           <option value="lost">未交回/遗失</option>
         </select>
-        <span class="card-sub">证件与乘机凭证只看不留，本表仅记床位号、性别、凭证核验确认、号牌状态及合规备注。</span>
+        <span class="card-sub">证件与乘机凭证只看不留；点击“归档并开启新班次”会自动把当班数据存入「⑤ 客流与经营分析」历史曲线。</span>
       </div>
 
       <div class="table-wrap">
@@ -719,18 +787,18 @@ pre.json-view{
     </div>
   </section>
 
-  <!-- ========== ③ 物品盘点（洗漱包 3 套餐 → 5 单品） ========== -->
+  <!-- ========== ③ 物品盘点 · 晚安小铺（示例）（5 套餐） ========== -->
   <section id="tab-amenity" class="tab-pane">
     <div class="print-only">
-      <h2 style="font-size:16px">过夜洗漱包盘点台账（公开演示版）</h2>
+      <h2 style="font-size:16px">晚安小铺（示例）盘点与销售台账</h2>
       <p id="printAmenityMeta" style="font-size:12px;margin-top:4px"></p>
     </div>
 
     <div class="card">
       <div class="card-head">
         <div>
-          <div class="card-title">洗漱包盘点折算（3 套餐 → 5 单品）</div>
-          <div class="card-sub">毛毯属售卖套餐商品、不回收；输入核销单数自动折算理论应扣，每日 21:00 与 08:00 两次 3 人签字盘点。</div>
+          <div class="card-title">晚安小铺（示例） · 5 套餐销售与盘点折算 <span class="tag rose">基础过夜免费</span></div>
+          <div class="card-sub">按公示价目表：安睡 ¥12 / 轻睡 ¥20 / 舒睡 ¥30 / 无忧 ¥36 / 暖睡 ¥45（可带走单品不回收）；输入核销单数自动核算营收、4 类实物应扣与淋浴人次。</div>
         </div>
         <div class="no-print" style="display:flex;gap:7px;flex-wrap:wrap">
           <button id="exportAmenityCsvBtn" class="btn primary sm" type="button">导出 CSV</button>
@@ -738,35 +806,42 @@ pre.json-view{
         </div>
       </div>
 
-      <div class="pack-grid" id="packGrid"></div>
+      <!-- 当班小铺小计 -->
+      <div class="summary-grid" id="shopQuickSummary"></div>
 
+      <!-- 5 套餐卡片 -->
+      <div class="pack-grid-5" id="packGrid"></div>
+
+      <!-- 可调单价与配比校准 -->
       <details class="calib no-print">
-        <summary>展开调整套餐 → 单品配比件数（自动保存）</summary>
+        <summary>展开调整套餐单价与单品配比（自动保存）</summary>
         <div style="margin-top:9px;overflow-x:auto">
           <table>
             <thead>
-              <tr><th>套餐</th><th>洗漱套装</th><th>过夜套装</th><th>洗澡拖鞋</th><th>一次性拖鞋</th><th>毛毯</th></tr>
+              <tr><th>套餐</th><th>单价(元)</th><th>安睡套装</th><th>洗澡拖鞋</th><th>洗漱套装</th><th>四季毯</th><th>含淋浴</th></tr>
             </thead>
             <tbody id="ratioTbody"></tbody>
           </table>
         </div>
         <div style="margin-top:8px;display:flex;justify-content:flex-end">
-          <button id="resetRatioBtn" class="btn sm" type="button">恢复默认配比</button>
+          <button id="resetRatioBtn" class="btn sm" type="button">恢复公示价目表默认</button>
         </div>
       </details>
 
+      <!-- 4 类实物单品双盘点表 -->
       <div class="table-wrap" style="max-height:none">
         <table>
           <thead>
             <tr>
-              <th>单品名称</th><th>21:00 期初实盘（件）</th><th>套餐折算应扣（件）</th>
-              <th>08:00 理论结存（件）</th><th>08:00 实盘（件）</th><th>账实差异</th>
+              <th>实物单品</th><th>内含说明</th><th>21:00 期初实盘</th><th>套餐折算应扣</th>
+              <th>08:00 理论结存</th><th>08:00 实盘</th><th>账实差异</th>
             </tr>
           </thead>
           <tbody id="amenityTbody"></tbody>
         </table>
       </div>
 
+      <!-- 两次 3 人签字栏 -->
       <div class="sign-pair">
         <div class="card" style="background:var(--surface-soft);box-shadow:none;padding:12px">
           <div class="card-title" style="font-size:13px">21:00–22:00 预开放盘点签字（3人）</div>
@@ -794,7 +869,7 @@ pre.json-view{
       <div class="card">
         <div>
           <div class="card-title">每小时巡视与室温记录（22:00–08:00）</div>
-          <div class="card-sub">建议冬季制热 <strong>24℃</strong>、夏季制冷 <strong>26℃</strong>；偏离区间自动提醒联系空调维保（内线-空调维保（演示占位））。</div>
+          <div class="card-sub">建议冬季制热 <strong>24℃</strong>、夏季制冷 <strong>26℃</strong>；偏离区间自动提醒联系空调维保（内线-xxx（演示占位））。</div>
         </div>
         <div class="table-wrap" style="max-height:470px">
           <table>
@@ -846,23 +921,105 @@ pre.json-view{
         <div class="card">
           <div class="card-title">常用应急电话</div>
           <div class="phone-grid">
-            <div class="phone-card hl"><span>保洁/灯光/门锁调度</span><b>内线-保洁调度（演示占位）</b></div>
-            <div class="phone-card"><span>航站楼空调维保</span><b>内线-空调维保（演示占位）</b></div>
-            <div class="phone-card"><span>安检门禁值班</span><b>内线-门禁值班（演示占位）</b></div>
-            <div class="phone-card"><span>消防火警</span><b>内线-消防值班（演示占位）</b></div>
-            <div class="phone-card"><span>机场公安</span><b>内线-公安值班（演示占位）</b></div>
-            <div class="phone-card"><span>机场医疗</span><b>内线-医疗急救（演示占位）</b></div>
-            <div class="phone-card" style="grid-column:1 / -1"><span>中转值班经理（异常上报/暂离联系）</span><b>内线-值班经理（演示占位）</b></div>
+            <div class="phone-card hl"><span>运营指挥中心（灯/门锁/保洁）</span><b>内线-xxx（演示占位）</b></div>
+            <div class="phone-card"><span>航站楼空调维保</span><b>内线-xxx（演示占位）</b></div>
+            <div class="phone-card"><span>安检门禁值班</span><b>内线-xxx（演示占位）</b></div>
+            <div class="phone-card"><span>消防火警</span><b>内线-xxx（演示占位）</b></div>
+            <div class="phone-card"><span>机场公安</span><b>内线-xxx（演示占位）</b></div>
+            <div class="phone-card"><span>机场医疗</span><b>内线-xxx（演示占位）</b></div>
+            <div class="phone-card" style="grid-column:1 / -1"><span>中转值班经理（异常上报/暂离联系）</span><b>内线-xxx（演示占位）</b></div>
           </div>
           <div class="card-title" style="margin-top:4px;font-size:13.5px">附近 AED 点位（隔离区外）</div>
           <div class="aed-list">
-            <div class="aed-item">1. 航站楼贵宾区附近 1 台（示例）</div>
-            <div class="aed-item">2. 四楼 2 号门附近 1 台（示例）</div>
-            <div class="aed-item">3. 四楼 4 号门附近 1 台（示例）</div>
+            <div class="aed-item">1. 东侧贵宾室附近 1 台（演示点位）</div>
+            <div class="aed-item">2. 四楼 2 号门通道旁 1 台（演示点位）</div>
+            <div class="aed-item">3. 四楼 4 号门通道旁 1 台（演示点位）</div>
           </div>
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- ========== ⑤ 客流与经营分析 ========== -->
+  <section id="tab-analytics" class="tab-pane">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">客流与经营分析看板 <span class="tag rose">晚安小铺（示例）</span></div>
+          <div class="card-sub" id="biScopeDesc">统计口径：基于当班实录与历史归档班次自动汇总</div>
+        </div>
+        <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <div class="seg" role="group" aria-label="时间范围">
+            <button data-bi-range="shift" type="button">当班实时</button>
+            <button data-bi-range="7" type="button">近 7 天</button>
+            <button data-bi-range="14" class="active" type="button">近 14 天</button>
+          </div>
+          <button id="exportBiCsvBtn" class="btn primary sm" type="button">导出分析报表 CSV</button>
+        </div>
+      </div>
+
+      <!-- 6 项专业 KPI -->
+      <div class="bi-kpi-grid" id="biKpiGrid"></div>
+    </div>
+
+    <!-- 客流分析双图 -->
+    <div class="bi-grid-2">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">客流与满座率趋势</div>
+          <span class="card-sub">柱=总人次（蓝A区/玫红B区）· 线=满座率%</span>
+        </div>
+        <div class="svg-box" id="chartPaxTrend"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">当班分时段入场 vs 离场波次（21:00–08:00）</div>
+          <span class="card-sub">蓝=入场发卡 · 玫红=退卡离场</span>
+        </div>
+        <div class="svg-box" id="chartHourly"></div>
+      </div>
+    </div>
+
+    <!-- 营收×转化率 + 结构与服务质量 -->
+    <div class="bi-grid-2">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">小铺营收与付费转化率趋势</div>
+          <span class="card-sub">柱=营收(元) · 玫红线=渗透率(%)</span>
+        </div>
+        <div class="svg-box" id="chartRevTrend"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">客流结构与服务质量指标</div>
+          <span class="card-sub" id="biQualityScope">按所选统计周期计算</span>
+        </div>
+        <div id="biStructureBox" style="display:flex;flex-direction:column;gap:11px"></div>
+      </div>
+    </div>
+
+    <!-- 5 套餐量价双维对比矩阵 -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">晚安小铺（示例） · 5 套餐「销量占比 vs 营收贡献」量价矩阵</div>
+        <span class="card-sub">识别走量引流款、营收支柱款与高客单款</span>
+      </div>
+      <div class="table-wrap" style="max-height:none">
+        <table>
+          <thead>
+            <tr>
+              <th>套餐（单价）</th><th>定位标签</th><th>核心内容</th>
+              <th>销量（单）</th><th>营收（元）</th>
+              <th>销量占比（蓝）vs 营收占比（玫红）</th><th>渗透率（单/客流）</th>
+            </tr>
+          </thead>
+          <tbody id="biPackTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 自动经营研判与备货预警 -->
+    <div class="insight-grid" id="biInsights"></div>
   </section>
 
 </div>
@@ -876,7 +1033,7 @@ pre.json-view{
   </div>
 </div>
 
-<!-- 右侧抽屉：二期接口与本地备份 -->
+<!-- 右侧抽屉：接口与备份 -->
 <div id="extDrawer" class="drawer-mask">
   <div class="drawer">
     <div class="drawer-head">
@@ -936,7 +1093,7 @@ pre.json-view{
   'use strict';
 
   /* =========================================================
-   * 1. 60 座真实空间拓扑
+   * 1. 60 座真实空间拓扑 & 晚安小铺（示例） 5 套餐官方口径
    * ========================================================= */
   const LAYOUT = {
     A: {
@@ -981,23 +1138,36 @@ pre.json-view{
   LAYOUT.B.botLeft.forEach(n => addMeta('B', n, false));
   LAYOUT.B.botRight.forEach(n => addMeta('B', n, false));
 
-  const ITEMS = ['洗漱套装', '过夜套装', '洗澡拖鞋', '一次性拖鞋', '毛毯'];
+  // 晚安小铺（示例） 4 类实物单品 + 淋浴服务（非实物按人次计）
+  const ITEMS = ['安睡套装', '洗澡拖鞋', '洗漱套装', '四季毯'];
+  const ITEM_DESC = {
+    '安睡套装': '3M耳塞1对 + 遮光眼罩 + 珊瑚绒拖鞋',
+    '洗澡拖鞋': '淋浴配套（可带走）',
+    '洗漱套装': '牙膏/牙刷/洗发水/沐浴露/梳子/浴帽',
+    '四季毯': '100×140cm 毛毯（可带走）'
+  };
   const PACKS = [
-    { key: 'shushui', name: '舒睡包', desc: '含淋浴服务 + 洗漱套装 + 洗澡拖鞋' },
-    { key: 'anshui',  name: '安睡包', desc: '含过夜套装 + 一次性拖鞋 + 毛毯' },
-    { key: 'wuyou',   name: '无忧包', desc: '含淋浴服务 + 全部 5 类单品' }
+    { key: 'anshui',  name: '安睡', color: '#EC4899', desc: '过夜休息(免费) + 安睡套装（耳塞/眼罩/珊瑚绒拖鞋）' },
+    { key: 'qingshui',name: '轻睡', color: '#3B82F6', desc: '过夜休息(免费) + 淋浴20分钟（含吹风机/洗澡拖鞋）' },
+    { key: 'shushui', name: '舒睡', color: '#F59E0B', desc: '过夜休息(免费) + 淋浴20分钟 + 洗漱套装' },
+    { key: 'wuyou',   name: '无忧', color: '#DB2777', desc: '过夜休息(免费) + 淋浴20分钟 + 安睡套装 + 洗漱套装' },
+    { key: 'nuanshui',name: '暖睡', color: '#7C3AED', desc: '过夜休息(免费) + 四季毯 100×140cm（可带走）' }
   ];
+  const DEFAULT_PRICES = { anshui: 12, qingshui: 20, shushui: 30, wuyou: 36, nuanshui: 45 };
   const DEFAULT_RATIOS = {
-    shushui: { '洗漱套装': 1, '过夜套装': 0, '洗澡拖鞋': 1, '一次性拖鞋': 0, '毛毯': 0 },
-    anshui:  { '洗漱套装': 0, '过夜套装': 1, '洗澡拖鞋': 0, '一次性拖鞋': 1, '毛毯': 1 },
-    wuyou:   { '洗漱套装': 1, '过夜套装': 1, '洗澡拖鞋': 1, '一次性拖鞋': 1, '毛毯': 1 }
+    anshui:   { '安睡套装': 1, '洗澡拖鞋': 0, '洗漱套装': 0, '四季毯': 0, shower: 0 },
+    qingshui: { '安睡套装': 0, '洗澡拖鞋': 1, '洗漱套装': 0, '四季毯': 0, shower: 1 },
+    shushui:  { '安睡套装': 0, '洗澡拖鞋': 1, '洗漱套装': 1, '四季毯': 0, shower: 1 },
+    wuyou:    { '安睡套装': 1, '洗澡拖鞋': 1, '洗漱套装': 1, '四季毯': 0, shower: 1 },
+    nuanshui: { '安睡套装': 0, '洗澡拖鞋': 0, '洗漱套装': 0, '四季毯': 1, shower: 0 }
   };
   const PATROL_HOURS = ['22:00', '23:00', '00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00'];
+  const WAVE_HOURS = ['21', '22', '23', '00', '01', '02', '03', '04', '05', '06', '07', '08'];
 
-  const STORAGE_KEY = 'YA_REST_AREA_PUBLIC_DEMO_V1';
+  const STORAGE_KEY = 'YA_REST_AREA_PUBLIC_DEMO_V2';
 
   /* =========================================================
-   * 2. 工具函数（含隐私号码静默拦截）
+   * 2. 工具函数
    * ========================================================= */
   function detectPII(str) {
     if (!str) return null;
@@ -1014,6 +1184,11 @@ pre.json-view{
     const d = new Date();
     return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
   }
+  function offsetDateStr(daysAgo) {
+    const d = new Date();
+    d.setDate(d.getDate() - daysAgo);
+    return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+  }
   function nowHHMM() {
     const d = new Date();
     return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
@@ -1028,6 +1203,10 @@ pre.json-view{
     const safe = /^[=+\-@]/.test(s) ? "'" + s : s;
     return `"${safe.replace(/"/g, '""')}"`;
   }
+  function pct(num, den) {
+    if (!den || den <= 0) return 0;
+    return Math.round((num / den) * 1000) / 10;
+  }
 
   /* =========================================================
    * 3. 状态与持久化
@@ -1036,18 +1215,10 @@ pre.json-view{
     const obj = {};
     SEATS_META.forEach(m => {
       obj[m.seat_id] = {
-        seat_id: m.seat_id,
-        zone: m.zone,
-        seat_no: m.seat_no,
-        ledger_status: 'available', // available | occupied | pending_check | cleaning
-        gender: null,
-        early: false,
-        credential_verified: false,
-        assigned_at: null,
-        returned_at: null,
-        active_log_id: null,
-        lost_card: false,
-        note: ''
+        seat_id: m.seat_id, zone: m.zone, seat_no: m.seat_no,
+        ledger_status: 'available', gender: null, early: false,
+        credential_verified: false, assigned_at: null, returned_at: null,
+        active_log_id: null, lost_card: false, note: ''
       };
     });
     return obj;
@@ -1056,39 +1227,40 @@ pre.json-view{
     const opening = {}, closing = {};
     ITEMS.forEach(k => { opening[k] = 0; closing[k] = ''; });
     return {
+      prices: Object.assign({}, DEFAULT_PRICES),
       ratios: JSON.parse(JSON.stringify(DEFAULT_RATIOS)),
-      sold: { shushui: 0, anshui: 0, wuyou: 0 },
+      sold: { anshui: 0, qingshui: 0, shushui: 0, wuyou: 0, nuanshui: 0 },
       opening, closing,
-      signOpen: ['', '', ''],
-      signClose: ['', '', '']
+      signOpen: ['', '', ''], signClose: ['', '', '']
     };
   }
   function freshPatrol() {
-    return PATROL_HOURS.map(h => ({
-      hour: h, order: false, hygiene: false, shower: false, ac: false, temp: '', note: ''
-    }));
+    return PATROL_HOURS.map(h => ({ hour: h, order: false, hygiene: false, shower: false, ac: false, temp: '', note: '' }));
   }
   function freshState(siteName = '旅客过夜休息区 · 席位管理演示', shiftDate = todayStr()) {
     return {
-      siteName,
-      shiftDate,
+      siteName, shiftDate,
       opts: { pendingCheck: true, sound: true },
       env: { tempC: null, humidity: null, updatedAt: null },
-      occSensor: {}, // 二期压力传感回传占位：{ "A-05": true }
+      occSensor: {},
       seats: freshSeats(),
-      logs: [], // {id, date, seat_id, zone, gender, early, credential_verified, card_status, assigned_at, returned_at, note}
+      logs: [],
       amenity: freshAmenity(),
       patrol: freshPatrol(),
-      incidents: [], // {id, time, type, loc, desc}
-      nextLogSeq: 1,
-      nextIncSeq: 1
+      incidents: [],
+      history: [], // 每日归档快照数组
+      nextLogSeq: 1, nextIncSeq: 1
     };
   }
 
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return freshState();
+      if (!raw) {
+        const seeded = buildDemoState();
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded)); } catch (e) {}
+        return seeded;
+      }
       const p = JSON.parse(raw);
       const base = freshState(p.siteName || '旅客过夜休息区 · 席位管理演示', p.shiftDate || todayStr());
       if (p.opts) base.opts = Object.assign(base.opts, p.opts);
@@ -1101,8 +1273,14 @@ pre.json-view{
       }
       if (Array.isArray(p.logs)) base.logs = p.logs;
       if (p.amenity) {
-        base.amenity.ratios = Object.assign(JSON.parse(JSON.stringify(DEFAULT_RATIOS)), p.amenity.ratios || {});
-        base.amenity.sold = Object.assign({ shushui: 0, anshui: 0, wuyou: 0 }, p.amenity.sold || {});
+        base.amenity.prices = Object.assign({}, DEFAULT_PRICES, p.amenity.prices || {});
+        base.amenity.ratios = JSON.parse(JSON.stringify(DEFAULT_RATIOS));
+        if (p.amenity.ratios) {
+          PACKS.forEach(pk => {
+            if (p.amenity.ratios[pk.key]) base.amenity.ratios[pk.key] = Object.assign({}, DEFAULT_RATIOS[pk.key], p.amenity.ratios[pk.key]);
+          });
+        }
+        base.amenity.sold = Object.assign({ anshui:0, qingshui:0, shushui:0, wuyou:0, nuanshui:0 }, p.amenity.sold || {});
         base.amenity.opening = Object.assign(freshAmenity().opening, p.amenity.opening || {});
         base.amenity.closing = Object.assign(freshAmenity().closing, p.amenity.closing || {});
         base.amenity.signOpen = Array.isArray(p.amenity.signOpen) ? p.amenity.signOpen : ['', '', ''];
@@ -1110,53 +1288,18 @@ pre.json-view{
       }
       if (Array.isArray(p.patrol) && p.patrol.length === PATROL_HOURS.length) base.patrol = p.patrol;
       if (Array.isArray(p.incidents)) base.incidents = p.incidents;
+      if (Array.isArray(p.history)) base.history = p.history;
       base.nextLogSeq = Number(p.nextLogSeq) || (base.logs.length + 1);
       base.nextIncSeq = Number(p.nextIncSeq) || (base.incidents.length + 1);
       return base;
     } catch (e) {
-      return freshState();
+      return buildDemoState();
     }
   }
 
-  function buildDemoState() {
-    const st = freshState('旅客过夜休息区 · 席位管理演示', todayStr());
-    const seed = [
-      ['A-01','男',true,'21:15',''], ['A-02','男',true,'21:18',''], ['A-05','男',true,'21:22',''],
-      ['A-09','男',false,'21:27',''], ['A-10','男',false,'21:30',''], ['A-19','男',false,'21:34',''],
-      ['A-27','男',true,'21:38',''], ['A-33','男',false,'21:42',''], ['A-50','男',false,'21:46',''],
-      ['B-01','女',true,'21:14',''], ['B-02','女',true,'21:19',''], ['B-05','女',true,'21:25',''],
-      ['B-09','女',false,'21:31',''], ['B-19','女',true,'21:40',''], ['B-25','女',false,'21:49','']
-    ];
-    seed.forEach(([id, g, e, t, nt]) => {
-      const seat = st.seats[id]; const lid = `L${st.nextLogSeq++}`;
-      Object.assign(seat, { ledger_status:'occupied', gender:g, early:e, credential_verified:true, assigned_at:t, active_log_id:lid, note:nt });
-      st.logs.push({ id:lid, date:st.shiftDate, seat_id:id, zone:seat.zone, gender:g, early:e, credential_verified:true, card_status:'issued', assigned_at:t, returned_at:'', note:nt });
-    });
-    st.seats['A-06'].ledger_status = 'pending_check'; st.seats['A-06'].note = '04:10 提前退卡';
-    st.seats['B-06'].ledger_status = 'cleaning'; st.seats['B-06'].note = '饮品洒漏需消杀';
-    st.amenity.opening = { '洗漱套装': 20, '过夜套装': 20, '洗澡拖鞋': 15, '一次性拖鞋': 25, '毛毯': 20 };
-    st.amenity.sold = { shushui: 3, anshui: 2, wuyou: 1 };
-    st.amenity.signOpen = ['值守01', '值守02', '专员A'];
-    st.patrol[0] = { hour:'22:00', order:true, hygiene:true, shower:true, ac:true, temp:'24.8', note:'已开两台柜机' };
-    st.patrol[3] = { hour:'01:00', order:true, hygiene:true, shower:true, ac:true, temp:'22.4', note:'偏冷已调高' };
-    st.incidents.push({ id:`I${st.nextIncSeq++}`, time:'01:05', type:'设备故障', loc:'东侧柜机', desc:'温控切换偏慢，已报修（示例）' });
-    return st;
-  }
-
-  function loadInitialState() {
-    try {
-      if (!localStorage.getItem(STORAGE_KEY)) {
-        const demo = buildDemoState();
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(demo));
-        return demo;
-      }
-    } catch (e) {}
-    return loadState();
-  }
-
-  let state = loadInitialState();
+  let state = loadState();
   let demoBackup = null;
-  let ui = { gender: '男', early: false, recommendedId: null, hitId: null };
+  let ui = { gender: '男', early: false, recommendedId: null, hitId: null, biRange: '14' };
 
   function saveState() {
     if (demoBackup) return;
@@ -1213,17 +1356,61 @@ pre.json-view{
   }
 
   /* =========================================================
-   * 5. 核心规则
+   * 5. 核心计算：5 套餐营收 / 4 实物折算 / 淋浴人次 / 快照
    * ========================================================= */
+  function calcShopMetrics(soldMap = state.amenity.sold, prices = state.amenity.prices, ratios = state.amenity.ratios) {
+    const itemDed = {};
+    ITEMS.forEach(i => { itemDed[i] = 0; });
+    let totalOrders = 0, totalRev = 0, showerCount = 0;
+    const byPack = {};
+    PACKS.forEach(p => {
+      const qty = Math.max(0, Number(soldMap[p.key]) || 0);
+      const price = Math.max(0, Number(prices[p.key]) || 0);
+      const rev = qty * price;
+      totalOrders += qty;
+      totalRev += rev;
+      byPack[p.key] = { qty, price, rev };
+      const r = ratios[p.key] || {};
+      ITEMS.forEach(i => { itemDed[i] += qty * (Number(r[i]) || 0); });
+      showerCount += qty * (Number(r.shower) || 0);
+    });
+    return { itemDed, totalOrders, totalRev, showerCount, byPack };
+  }
+
+  function snapshotCurrentShift() {
+    const shop = calcShopMetrics();
+    const pax = state.logs.length;
+    const male = state.logs.filter(l => l.gender === '男').length;
+    const female = state.logs.filter(l => l.gender === '女').length;
+    const aPax = state.logs.filter(l => l.zone === 'A').length;
+    const bPax = state.logs.filter(l => l.zone === 'B').length;
+    const earlyCnt = state.logs.filter(l => l.early).length;
+    const ret = state.logs.filter(l => l.card_status === 'returned').length;
+    const temps = state.patrol.filter(p => p.temp !== '' && p.temp !== null).map(p => Number(p.temp));
+    const avgTemp = temps.length ? Math.round((temps.reduce((a, b) => a + b, 0) / temps.length) * 10) / 10 : null;
+    const tempOk = temps.filter(t => t >= 24 && t <= 26).length;
+    return {
+      date: state.shiftDate,
+      pax, male, female, aPax, bPax, earlyCnt,
+      peakOccRate: Math.min(100, Math.round((pax / 60) * 1000) / 10),
+      cardIssued: pax, cardReturned: ret,
+      sold: Object.assign({}, state.amenity.sold),
+      revenue: shop.totalRev,
+      orders: shop.totalOrders,
+      shower: shop.showerCount,
+      avgTemp,
+      tempChecks: temps.length,
+      tempOkChecks: tempOk
+    };
+  }
+
   function parseSeatInput(raw) {
     const s = String(raw || '').trim().toUpperCase().replace(/\s+/g, '');
     if (!s) return { kind: 'empty' };
     const mFull = s.match(/^([AB])[-_]?(\d{1,2})$/);
     if (mFull) {
-      const z = mFull[1], no = Number(mFull[2]);
-      const id = seatId(z, no);
-      if (SEAT_MAP.has(id)) return { kind: 'exact', seat_id: id };
-      return { kind: 'skipped', text: id };
+      const z = mFull[1], no = Number(mFull[2]), id = seatId(z, no);
+      return SEAT_MAP.has(id) ? { kind: 'exact', seat_id: id } : { kind: 'skipped', text: id };
     }
     const mNum = s.match(/^(\d{1,2})$/);
     if (mNum) {
@@ -1250,18 +1437,9 @@ pre.json-view{
     return null;
   }
 
-  function calcAmenityDeductions() {
-    const out = {};
-    ITEMS.forEach(item => {
-      let sum = 0;
-      PACKS.forEach(p => {
-        sum += (Number(state.amenity.sold[p.key]) || 0) * (Number((state.amenity.ratios[p.key] || {})[item]) || 0);
-      });
-      out[item] = sum;
-    });
-    return out;
-  }
-
+  /* =========================================================
+   * 6. 业务操作
+   * ========================================================= */
   function checkIn(sid, gender, early, credOk, note = '') {
     const s = state.seats[sid];
     if (!s || s.ledger_status !== 'available') return false;
@@ -1270,14 +1448,10 @@ pre.json-view{
       setFeedback(`<strong>已拦截：</strong>${sid} 属于 B 区女性专区，请选择 A 区空位。`, 'err');
       return false;
     }
-    if (!credOk) {
-      beep('err'); toast('请先勾选确认已核验乘机凭证与证件', 'err'); return false;
-    }
+    if (!credOk) { beep('err'); toast('请先勾选确认已核验乘机凭证与证件', 'err'); return false; }
     const pii = detectPII(note);
     if (pii) { beep('err'); toast(pii, 'err'); return false; }
-
-    const t = nowHHMM();
-    const lid = `L${state.nextLogSeq++}`;
+    const t = nowHHMM(), lid = `L${state.nextLogSeq++}`;
     Object.assign(s, {
       ledger_status: 'occupied', gender, early, credential_verified: true,
       assigned_at: t, returned_at: null, active_log_id: lid, lost_card: false, note: note.trim()
@@ -1287,11 +1461,9 @@ pre.json-view{
       credential_verified: true, card_status: 'issued', assigned_at: t, returned_at: '', note: note.trim()
     });
     ui.recommendedId = null; ui.hitId = sid;
-    saveState(); beep('ok');
-    toast(`${sid} 已发卡入住`, 'ok');
+    saveState(); beep('ok'); toast(`${sid} 已发卡入住`, 'ok');
     setFeedback(`<strong>已入住：</strong>${sid}（${gender}${early ? ' · 早班' : ''}）· ${t}`, 'ok');
-    renderAll();
-    return true;
+    renderAll(); return true;
   }
 
   function checkOut(sid, forceClear = false, note = '') {
@@ -1299,7 +1471,6 @@ pre.json-view{
     if (!s || s.ledger_status !== 'occupied') return false;
     const pii = detectPII(note);
     if (pii) { beep('err'); toast(pii, 'err'); return false; }
-
     const t = nowHHMM();
     const log = state.logs.find(l => l.id === s.active_log_id);
     if (log) {
@@ -1309,19 +1480,13 @@ pre.json-view{
     const toPending = !forceClear && state.opts.pendingCheck;
     s.ledger_status = toPending ? 'pending_check' : 'available';
     s.active_log_id = null; s.returned_at = t; s.lost_card = false;
-    if (toPending) {
-      s.note = note.trim() || '待检查遗留物与卫生';
-    } else {
-      s.gender = null; s.early = false; s.credential_verified = false; s.assigned_at = null; s.note = '';
-    }
+    if (toPending) { s.note = note.trim() || '待检查遗留物与卫生'; }
+    else { s.gender = null; s.early = false; s.credential_verified = false; s.assigned_at = null; s.note = ''; }
     ui.hitId = sid;
     saveState(); beep('ok');
     toast(toPending ? `${sid} 已退卡 → 待整理` : `${sid} 已退卡并恢复可派`, toPending ? 'warn' : 'ok');
-    setFeedback(toPending
-      ? `<strong>已退卡：</strong>${sid} 已收回号牌，请整理后恢复可派。`
-      : `<strong>已退卡：</strong>${sid} 已恢复为空闲可派。`, toPending ? 'warn' : 'ok');
-    renderAll();
-    return true;
+    setFeedback(toPending ? `<strong>已退卡：</strong>${sid} 已收回号牌，请整理后恢复可派。` : `<strong>已退卡：</strong>${sid} 已恢复为空闲可派。`, toPending ? 'warn' : 'ok');
+    renderAll(); return true;
   }
 
   function markLost(sid, reason) {
@@ -1332,25 +1497,17 @@ pre.json-view{
     if (pii) { beep('err'); toast(pii, 'err'); return false; }
     const t = nowHHMM();
     const log = state.logs.find(l => l.id === s.active_log_id);
-    if (log) {
-      log.card_status = 'lost'; log.returned_at = t;
-      log.note = log.note ? `${log.note}；号牌${r}` : `号牌${r}`;
-    }
+    if (log) { log.card_status = 'lost'; log.returned_at = t; log.note = log.note ? `${log.note}；号牌${r}` : `号牌${r}`; }
     s.ledger_status = 'pending_check'; s.active_log_id = null; s.returned_at = t;
     s.lost_card = true; s.note = `号牌未交回（${r}）`;
-    saveState(); beep('warn'); toast(`${sid} 已标记号牌未交回`, 'warn'); renderAll();
-    return true;
+    saveState(); beep('warn'); toast(`${sid} 已标记号牌未交回`, 'warn'); renderAll(); return true;
   }
 
   function resetSeat(sid) {
     const s = state.seats[sid]; if (!s) return;
-    Object.assign(s, {
-      ledger_status: 'available', gender: null, early: false, credential_verified: false,
-      assigned_at: null, lost_card: false, note: ''
-    });
+    Object.assign(s, { ledger_status: 'available', gender: null, early: false, credential_verified: false, assigned_at: null, lost_card: false, note: '' });
     saveState(); beep('ok'); toast(`${sid} 已恢复空闲可派`, 'ok');
-    setFeedback(`<strong>已复位：</strong>${sid} 可继续派发。`, 'ok');
-    renderAll();
+    setFeedback(`<strong>已复位：</strong>${sid} 可继续派发。`, 'ok'); renderAll();
   }
 
   function setCleaning(sid, reason) {
@@ -1359,18 +1516,15 @@ pre.json-view{
     const pii = detectPII(r);
     if (pii) { beep('err'); toast(pii, 'err'); return false; }
     s.ledger_status = 'cleaning'; s.note = r;
-    saveState(); beep('warn'); toast(`${sid} 已标为保洁中（内线-保洁调度（演示占位））`, 'warn');
-    setFeedback(`<strong>保洁中：</strong>${sid} · ${esc(r)}（保洁电话 内线-保洁调度（演示占位））`, 'err');
-    renderAll();
-    return true;
+    saveState(); beep('warn'); toast(`${sid} 已标为保洁中（内线-xxx（演示占位））`, 'warn');
+    setFeedback(`<strong>保洁中：</strong>${sid} · ${esc(r)}（保洁电话 内线-xxx（演示占位））`, 'err');
+    renderAll(); return true;
   }
 
   function transferSeat(fromId, toId) {
     const from = state.seats[fromId], to = state.seats[toId];
     if (!from || !to || from.ledger_status !== 'occupied' || to.ledger_status !== 'available') return false;
-    if (to.zone === 'B' && from.gender === '男') {
-      beep('err'); toast('男性旅客不能换入女性专区', 'err'); return false;
-    }
+    if (to.zone === 'B' && from.gender === '男') { beep('err'); toast('男性旅客不能换入女性专区', 'err'); return false; }
     const t = nowHHMM();
     Object.assign(to, {
       ledger_status: 'occupied', gender: from.gender, early: from.early,
@@ -1383,12 +1537,11 @@ pre.json-view{
     from.active_log_id = null; from.returned_at = t;
     from.note = state.opts.pendingCheck ? `原旅客已换至 ${toId}` : '';
     if (!state.opts.pendingCheck) { from.gender = null; from.early = false; from.credential_verified = false; from.assigned_at = null; }
-    saveState(); beep('ok'); toast(`已换座：${fromId} → ${toId}`, 'ok'); renderAll();
-    return true;
+    saveState(); beep('ok'); toast(`已换座：${fromId} → ${toId}`, 'ok'); renderAll(); return true;
   }
 
   /* =========================================================
-   * 6. 弹窗
+   * 7. 弹窗
    * ========================================================= */
   const modalMask = document.getElementById('modalMask');
   const modalTitle = document.getElementById('modalTitle');
@@ -1417,14 +1570,11 @@ pre.json-view{
         };
         const bCl = document.createElement('button'); bCl.className = 'btn'; bCl.textContent = '关闭'; bCl.onclick = closeModal;
         modalActions.append(bCl, bRec);
-        modalMask.classList.add('show');
-        return;
+        modalMask.classList.add('show'); return;
       }
-
       const bAvail = SEATS_META.filter(m => m.zone === 'B' && state.seats[m.seat_id].ledger_status === 'available').length;
       const tipHtml = (s.zone === 'A' && ui.gender === '女' && bAvail > 0)
         ? `<div class="note-box rose">B 区女性专区尚有 <strong>${bAvail}</strong> 个空位；如携家人同行可继续安排 A 区。</div>` : '';
-
       modalTitle.innerHTML = `${sid} · 办理入住 ${zTag}`;
       modalBody.innerHTML = `
         ${tipHtml}
@@ -1440,15 +1590,13 @@ pre.json-view{
         <label class="field"><span>备注（可选）</span><input id="mNote" type="text" placeholder="如：携童同行 / 05:30 离场"></label>
       `;
       const bOk = document.createElement('button');
-      bOk.className = ui.gender === '女' ? 'btn rose' : 'btn primary';
-      bOk.textContent = `确认发卡（${sid}）`;
+      bOk.className = ui.gender === '女' ? 'btn rose' : 'btn primary'; bOk.textContent = `确认发卡（${sid}）`;
       bOk.onclick = () => {
         if (checkIn(sid, document.getElementById('mG').value, document.getElementById('mE').value === '1', document.getElementById('mCred').checked, document.getElementById('mNote').value)) closeModal();
       };
       const bCl = document.createElement('button'); bCl.className = 'btn'; bCl.textContent = '取消'; bCl.onclick = closeModal;
       modalActions.append(bCl, bOk);
-      modalMask.classList.add('show');
-      return;
+      modalMask.classList.add('show'); return;
     }
 
     if (s.ledger_status === 'occupied') {
@@ -1477,8 +1625,7 @@ pre.json-view{
       bOut.onclick = () => { if (checkOut(sid, false, document.getElementById('mOutNote').value)) closeModal(); };
       const bCl = document.createElement('button'); bCl.className = 'btn'; bCl.textContent = '取消'; bCl.onclick = closeModal;
       modalActions.append(bCl, bLost, bOut);
-      modalMask.classList.add('show');
-      return;
+      modalMask.classList.add('show'); return;
     }
 
     if (s.ledger_status === 'pending_check') {
@@ -1500,12 +1647,11 @@ pre.json-view{
       };
       const bCl = document.createElement('button'); bCl.className = 'btn'; bCl.textContent = '关闭'; bCl.onclick = closeModal;
       modalActions.append(bCl, bClean, bOk);
-      modalMask.classList.add('show');
-      return;
+      modalMask.classList.add('show'); return;
     }
 
     modalTitle.innerHTML = `${sid} · 保洁中 ${zTag}`;
-    modalBody.innerHTML = `<div class="note-box danger"><strong>保洁电话：内线-保洁调度（演示占位）</strong><br>原因：${esc(s.note || '待保洁')}</div>`;
+    modalBody.innerHTML = `<div class="note-box danger"><strong>保洁电话：内线-xxx（演示占位）</strong><br>原因：${esc(s.note || '待保洁')}</div>`;
     const bDone = document.createElement('button'); bDone.className = 'btn ok'; bDone.textContent = '保洁完成 · 恢复可派';
     bDone.onclick = () => { resetSeat(sid); closeModal(); };
     const bCl = document.createElement('button'); bCl.className = 'btn'; bCl.textContent = '关闭'; bCl.onclick = closeModal;
@@ -1514,12 +1660,11 @@ pre.json-view{
   }
 
   /* =========================================================
-   * 7. 渲染函数
+   * 8. 渲染：总览 / 座位图 / 登记表 / 小铺盘点 / 巡视
    * ========================================================= */
   function renderOverview() {
     document.getElementById('siteNameInput').value = state.siteName;
     document.getElementById('shiftDateInput').value = state.shiftDate;
-
     const all = SEATS_META.map(m => state.seats[m.seat_id]);
     const aAv = all.filter(s => s.zone === 'A' && s.ledger_status === 'available').length;
     const bAv = all.filter(s => s.zone === 'B' && s.ledger_status === 'available').length;
@@ -1544,13 +1689,10 @@ pre.json-view{
     document.getElementById('ovCardSub').textContent = `发 ${issued} / 收 ${ret}${lost ? ' / 遗' + lost : ''}`;
     document.getElementById('ovCardCard').className = `ov-card clickable ${lost ? 'danger' : (unret ? 'warn' : 'green')}`;
 
-    const packTotal = PACKS.reduce((a, p) => a + (Number(state.amenity.sold[p.key]) || 0), 0);
-    const ded = calcAmenityDeductions();
-    const hasAllClose = ITEMS.every(i => state.amenity.closing[i] !== '' && state.amenity.closing[i] !== null);
-    const hasDiff = hasAllClose && ITEMS.some(i => Number(state.amenity.closing[i]) !== (Number(state.amenity.opening[i]) || 0) - ded[i]);
-    document.getElementById('ovPackTotal').textContent = packTotal;
-    document.getElementById('ovPackSub').textContent = hasAllClose ? (hasDiff ? '单 · 盘点有差异' : '单 · 账实相符') : '单 · 待08:00实盘';
-    document.getElementById('ovAmenityCard').className = `ov-card clickable ${hasAllClose ? (hasDiff ? 'danger' : 'green') : ''}`;
+    const shop = calcShopMetrics();
+    const conv = issued ? Math.round((shop.totalOrders / issued) * 100) : 0;
+    document.getElementById('ovShopRev').textContent = `¥${shop.totalRev}`;
+    document.getElementById('ovShopSub').textContent = `${shop.totalOrders} 单 · 转化 ${conv}%`;
 
     const envDot = document.getElementById('ovEnvDot');
     const envCard = document.getElementById('ovEnvCard');
@@ -1561,16 +1703,13 @@ pre.json-view{
       document.getElementById('ovEnvVal').textContent = `${state.env.tempC.toFixed(1)}℃`;
       document.getElementById('ovEnvSub').textContent = `${state.env.humidity !== null ? '湿度 ' + state.env.humidity + '% · ' : ''}${out ? '偏离24-26℃' : '适宜'}`;
     } else {
-      envDot.className = 'dot';
-      envCard.className = 'ov-card clickable';
+      envDot.className = 'dot'; envCard.className = 'ov-card clickable';
       document.getElementById('ovEnvVal').textContent = '未接入';
       document.getElementById('ovEnvSub').textContent = '预留二期接口';
     }
 
-    // 页签角标
     const tp = document.getElementById('tabPendBadge');
     tp.textContent = pend + clean;
-    tp.classList.toggle('hidden', pend + clean === 0);
     tp.className = `badge ${clean ? 'danger' : 'warn'}${pend + clean === 0 ? ' hidden' : ''}`;
     const tu = document.getElementById('tabUnretBadge');
     tu.textContent = unret;
@@ -1582,7 +1721,6 @@ pre.json-view{
     const s = state.seats[id];
     const btn = document.createElement('button');
     btn.type = 'button'; btn.className = 'seat';
-
     let stText = '空闲';
     if (s.ledger_status === 'available') {
       if (zone === 'B' && ui.gender === '男') { btn.classList.add('blocked'); stText = '禁派'; }
@@ -1590,18 +1728,14 @@ pre.json-view{
     } else if (s.ledger_status === 'occupied') {
       btn.classList.add(s.gender === '女' ? 'occupied-female' : 'occupied-male');
       stText = `${s.gender}${s.early ? '·早' : ''}`;
-    } else if (s.ledger_status === 'pending_check') {
-      btn.classList.add('pending_check'); stText = '待整理';
-    } else {
-      btn.classList.add('cleaning'); stText = '保洁中';
-    }
+    } else if (s.ledger_status === 'pending_check') { btn.classList.add('pending_check'); stText = '待整理'; }
+    else { btn.classList.add('cleaning'); stText = '保洁中'; }
     if (ui.recommendedId === id) btn.classList.add('recommended', zone === 'B' ? 'b-rec' : 'a-rec');
     if (ui.hitId === id) btn.classList.add('hit');
-
-    const hasSensorMismatch = (state.occSensor[id] === true && s.ledger_status !== 'occupied') ||
-                              (state.occSensor[id] === false && s.ledger_status === 'occupied');
-    btn.title = `${id}${s.assigned_at ? ' · ' + s.assigned_at : ''}${s.note ? ' · ' + s.note : ''}${hasSensorMismatch ? ' · 账实待核' : ''}`;
-    btn.innerHTML = `${s.lost_card ? '<i class="lost-mark"></i>' : ''}${hasSensorMismatch ? '<i class="occ-sensor" title="二期压力传感账实差异"></i>' : ''}<span class="sid">${id}</span><span class="sst">${stText}</span>`;
+    const hasMismatch = (state.occSensor[id] === true && s.ledger_status !== 'occupied') ||
+                        (state.occSensor[id] === false && s.ledger_status === 'occupied');
+    btn.title = `${id}${s.assigned_at ? ' · ' + s.assigned_at : ''}${s.note ? ' · ' + s.note : ''}${hasMismatch ? ' · 账实待核' : ''}`;
+    btn.innerHTML = `${s.lost_card ? '<i class="lost-mark"></i>' : ''}${hasMismatch ? '<i class="occ-sensor"></i>' : ''}<span class="sid">${id}</span><span class="sst">${stText}</span>`;
     btn.onclick = () => openSeatModal(id);
     return btn;
   }
@@ -1622,7 +1756,6 @@ pre.json-view{
     fillRows('zoneBTopRight', 'B', [{ label: '上右', seats: LAYOUT.B.topRight }]);
     fillRows('zoneBBotLeft', 'B', [{ label: '下左', seats: LAYOUT.B.botLeft }]);
     fillRows('zoneBBotRight', 'B', [{ label: '下右', seats: LAYOUT.B.botRight }]);
-
     const aAv = SEATS_META.filter(m => m.zone === 'A' && state.seats[m.seat_id].ledger_status === 'available').length;
     const bAv = SEATS_META.filter(m => m.zone === 'B' && state.seats[m.seat_id].ledger_status === 'available').length;
     document.getElementById('zoneABadge').textContent = `${aAv} / 39 空`;
@@ -1635,11 +1768,9 @@ pre.json-view{
     const pc = document.getElementById('pendingChips'); pc.innerHTML = '';
     pList.forEach(s => {
       const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = `p-chip ${s.ledger_status === 'cleaning' ? 'clean' : ''}`;
+      btn.type = 'button'; btn.className = `p-chip ${s.ledger_status === 'cleaning' ? 'clean' : ''}`;
       btn.textContent = `${s.seat_id} · ${s.ledger_status === 'cleaning' ? '保洁中' : '待整理'}`;
-      btn.onclick = () => openSeatModal(s.seat_id);
-      pc.appendChild(btn);
+      btn.onclick = () => openSeatModal(s.seat_id); pc.appendChild(btn);
     });
   }
 
@@ -1647,7 +1778,6 @@ pre.json-view{
     const fz = document.getElementById('fZone').value;
     const fg = document.getElementById('fGender').value;
     const fc = document.getElementById('fCard').value;
-
     const total = state.logs.length;
     const mCnt = state.logs.filter(l => l.gender === '男').length;
     const fCnt = state.logs.filter(l => l.gender === '女').length;
@@ -1658,7 +1788,7 @@ pre.json-view{
     const compCnt = state.incidents.filter(i => i.type === '投诉' || i.type === '温感不适投诉').length;
     const specCnt = state.incidents.filter(i => i.type === '特情').length;
 
-    document.getElementById('printLedgerMeta').textContent = `${state.siteName} ｜ 日期：${state.shiftDate} ｜ 总人数 ${total}（男${mCnt} / 女${fCnt}）｜ 发卡 ${total} / 回收 ${ret} / 差额 ${diff}（遗失 ${lost}）｜ 设备故障 ${faultCnt} / 投诉 ${compCnt} / 特情 ${specCnt}`;
+    document.getElementById('printLedgerMeta').textContent = `${state.siteName} ｜ 日期：${state.shiftDate} ｜ 总人数 ${total}（男${mCnt} / 女${fCnt}）｜ 发卡 ${total} / 回收 ${ret} / 差额 ${diff}（遗失 ${lost}）｜ 故障 ${faultCnt} / 投诉 ${compCnt} / 特情 ${specCnt}`;
     document.getElementById('ledgerSummary').innerHTML = `
       <div class="sum-card"><div class="sl">过夜总人数</div><div class="sv">${total}</div><div class="card-sub">男 ${mCnt} / 女 ${fCnt}</div></div>
       <div class="sum-card"><div class="sl">号牌发放 / 回收</div><div class="sv">${total} / ${ret}</div><div class="card-sub">差额 ${diff}（遗失 ${lost}）</div></div>
@@ -1676,90 +1806,90 @@ pre.json-view{
     } else {
       uw.innerHTML = `<table><thead><tr><th>床位号</th><th>区域</th><th>性别</th><th>入住</th><th>状态</th><th>备注</th><th>操作</th></tr></thead><tbody>${
         unret.map(l => `<tr class="${l.card_status==='lost'?'row-err':'row-warn'}">
-          <td><strong>${l.seat_id}</strong></td>
-          <td>${l.zone==='B'?'B区女性':'A区综合'}</td>
-          <td>${l.gender}</td>
-          <td>${l.assigned_at}</td>
+          <td><strong>${l.seat_id}</strong></td><td>${l.zone==='B'?'B区女性':'A区综合'}</td><td>${l.gender}</td><td>${l.assigned_at}</td>
           <td><span class="tag ${l.card_status==='lost'?'danger':'warn'}">${l.card_status==='lost'?'未交回/遗失':'待收回'}</span></td>
-          <td>${esc(l.note || '—')}</td>
-          <td>${l.card_status==='issued'
-            ? `<button class="btn ok xs" data-ret="${l.seat_id}" type="button">收卡并复位</button>`
-            : `<button class="btn ok xs" data-found="${l.id}" type="button">找回补收</button>`}</td>
+          <td>${esc(l.note||'—')}</td>
+          <td>${l.card_status==='issued'?`<button class="btn ok xs" data-ret="${l.seat_id}" type="button">收卡并复位</button>`:`<button class="btn ok xs" data-found="${l.id}" type="button">找回补收</button>`}</td>
         </tr>`).join('')
       }</tbody></table>`;
       uw.querySelectorAll('[data-ret]').forEach(b => b.onclick = () => checkOut(b.dataset.ret, true, '清场收卡'));
       uw.querySelectorAll('[data-found]').forEach(b => b.onclick = () => {
         const log = state.logs.find(x => x.id === b.dataset.found);
-        if (log) {
-          log.card_status = 'returned'; log.returned_at = nowHHMM();
-          if (state.seats[log.seat_id]) state.seats[log.seat_id].lost_card = false;
-          saveState(); beep('ok'); toast(`${log.seat_id} 号牌已补收`, 'ok'); renderAll();
-        }
+        if (log) { log.card_status = 'returned'; log.returned_at = nowHHMM(); if (state.seats[log.seat_id]) state.seats[log.seat_id].lost_card = false; saveState(); beep('ok'); toast(`${log.seat_id} 号牌已补收`, 'ok'); renderAll(); }
       });
     }
 
     const list = state.logs.filter(l => (fz === 'all' || l.zone === fz) && (fg === 'all' || l.gender === fg) && (fc === 'all' || l.card_status === fc));
     document.getElementById('ledgerTbody').innerHTML = list.length ? list.map((l, i) => `
       <tr class="${l.card_status==='lost'?'row-err':(l.card_status==='issued'?'row-warn':'')}">
-        <td>${i + 1}</td>
-        <td>${l.date}</td>
-        <td><strong>${l.seat_id}</strong></td>
+        <td>${i + 1}</td><td>${l.date}</td><td><strong>${l.seat_id}</strong></td>
         <td>${l.zone==='B'?'<span class="tag rose">B区</span>':'<span class="tag blue">A区</span>'}</td>
         <td>${l.gender}</td>
         <td>${l.credential_verified!==false?'<span class="tag ok">已核验</span>':'—'}</td>
         <td>${l.card_status==='returned'?'<span class="tag ok">已回收</span>':(l.card_status==='lost'?'<span class="tag danger">未交回</span>':'<span class="tag warn">在位待收</span>')}</td>
-        <td>${l.assigned_at||'—'}</td>
-        <td>${l.returned_at||'—'}</td>
-        <td>${esc(l.note||'—')}</td>
+        <td>${l.assigned_at||'—'}</td><td>${l.returned_at||'—'}</td><td>${esc(l.note||'—')}</td>
         <td class="no-print">${l.card_status==='issued'?`<button class="btn primary xs" data-go="${l.seat_id}" type="button">处理</button>`:'—'}</td>
       </tr>`).join('') : '<tr><td colspan="11" class="empty">暂无登记记录</td></tr>';
     document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => openSeatModal(b.dataset.go));
   }
 
   function renderAmenity() {
-    document.getElementById('printAmenityMeta').textContent = `${state.siteName} ｜ 日期：${state.shiftDate} ｜ 21:00签字：${state.amenity.signOpen.filter(Boolean).join('/')||'待签'} ｜ 08:00签字：${state.amenity.signClose.filter(Boolean).join('/')||'待签'}`;
+    const shop = calcShopMetrics();
+    const pax = state.logs.length;
+    document.getElementById('printAmenityMeta').textContent = `${state.siteName} ｜ 日期：${state.shiftDate} ｜ 营收：¥${shop.totalRev}（${shop.totalOrders}单，淋浴${shop.showerCount}人次）｜ 21:00签字：${state.amenity.signOpen.filter(Boolean).join('/')||'待签'} ｜ 08:00签字：${state.amenity.signClose.filter(Boolean).join('/')||'待签'}`;
+
+    document.getElementById('shopQuickSummary').innerHTML = `
+      <div class="sum-card"><div class="sl">当班总营收</div><div class="sv" style="color:var(--rose)">¥${shop.totalRev}</div><div class="card-sub">5 套餐合计</div></div>
+      <div class="sum-card"><div class="sl">核销总单数</div><div class="sv" style="color:var(--blue)">${shop.totalOrders}</div><div class="card-sub">转化率 ${pax ? pct(shop.totalOrders, pax) : 0}%</div></div>
+      <div class="sum-card"><div class="sl">人均消费 (ARPU)</div><div class="sv">¥${pax ? (shop.totalRev / pax).toFixed(1) : '0.0'}</div><div class="card-sub">付费客单 ¥${shop.totalOrders ? (shop.totalRev / shop.totalOrders).toFixed(1) : '0.0'}</div></div>
+      <div class="sum-card"><div class="sl">淋浴服务人次</div><div class="sv">${shop.showerCount}</div><div class="card-sub">预计 ${shop.showerCount * 20} 分钟负荷</div></div>
+    `;
 
     const pg = document.getElementById('packGrid');
     pg.innerHTML = PACKS.map(p => {
-      const comp = ITEMS.filter(i => (state.amenity.ratios[p.key][i] || 0) > 0)
-        .map(i => `${i}×${state.amenity.ratios[p.key][i]}`).join('、');
-      return `<div class="pack-card">
-        <div class="pack-title"><span>${p.name}</span><span class="tag blue">核销单数</span></div>
-        <div class="pack-comp">${esc(p.desc)}<br><span style="color:var(--blue-text)">配比：${comp || '无'}</span></div>
+      const bp = shop.byPack[p.key];
+      return `<div class="pack-card" style="--pcolor:${p.color}">
+        <div class="pack-title"><span>${p.name}</span><span class="pack-price">¥${bp.price}</span></div>
+        <div class="pack-comp">${esc(p.desc)}</div>
         <div class="stepper no-print">
           <button class="btn sm" data-pminus="${p.key}" type="button">-1</button>
-          <input type="number" min="0" value="${state.amenity.sold[p.key] || 0}" data-pinput="${p.key}">
+          <input type="number" min="0" value="${bp.qty}" data-pinput="${p.key}">
           <button class="btn primary sm" data-pplus="${p.key}" type="button">+1</button>
-          <span class="card-sub">单</span>
         </div>
+        <div class="pack-sub-rev">小计 ¥${bp.rev}（占营收 ${shop.totalRev ? pct(bp.rev, shop.totalRev) : 0}%）</div>
       </div>`;
     }).join('');
     pg.querySelectorAll('[data-pminus]').forEach(b => b.onclick = () => {
       const k = b.dataset.pminus; state.amenity.sold[k] = Math.max(0, (Number(state.amenity.sold[k]) || 0) - 1);
-      saveState(); renderOverview(); renderAmenity();
+      saveState(); renderOverview(); renderAmenity(); renderAnalytics();
     });
     pg.querySelectorAll('[data-pplus]').forEach(b => b.onclick = () => {
       const k = b.dataset.pplus; state.amenity.sold[k] = (Number(state.amenity.sold[k]) || 0) + 1;
-      saveState(); renderOverview(); renderAmenity();
+      saveState(); renderOverview(); renderAmenity(); renderAnalytics();
     });
     pg.querySelectorAll('[data-pinput]').forEach(inp => inp.onchange = () => {
       const k = inp.dataset.pinput; state.amenity.sold[k] = Math.max(0, parseInt(inp.value, 10) || 0);
-      saveState(); renderOverview(); renderAmenity();
+      saveState(); renderOverview(); renderAmenity(); renderAnalytics();
     });
 
     document.getElementById('ratioTbody').innerHTML = PACKS.map(p => `<tr>
       <td><strong>${p.name}</strong></td>
-      ${ITEMS.map(item => `<td><input type="number" min="0" style="width:62px;text-align:center" value="${state.amenity.ratios[p.key][item]||0}" data-rpack="${p.key}" data-ritem="${item}"></td>`).join('')}
+      <td><input type="number" min="0" style="width:62px;text-align:center" value="${state.amenity.prices[p.key]}" data-price="${p.key}"></td>
+      ${ITEMS.map(item => `<td><input type="number" min="0" style="width:56px;text-align:center" value="${state.amenity.ratios[p.key][item]||0}" data-rpack="${p.key}" data-ritem="${item}"></td>`).join('')}
+      <td><input type="number" min="0" max="1" style="width:48px;text-align:center" value="${state.amenity.ratios[p.key].shower||0}" data-rpack="${p.key}" data-ritem="shower"></td>
     </tr>`).join('');
+    document.querySelectorAll('[data-price]').forEach(inp => inp.onchange = () => {
+      state.amenity.prices[inp.dataset.price] = Math.max(0, Number(inp.value) || 0);
+      saveState(); renderOverview(); renderAmenity(); renderAnalytics();
+    });
     document.querySelectorAll('[data-rpack]').forEach(inp => inp.onchange = () => {
       state.amenity.ratios[inp.dataset.rpack][inp.dataset.ritem] = Math.max(0, parseInt(inp.value, 10) || 0);
-      saveState(); renderOverview(); renderAmenity();
+      saveState(); renderOverview(); renderAmenity(); renderAnalytics();
     });
 
-    const ded = calcAmenityDeductions();
     document.getElementById('amenityTbody').innerHTML = ITEMS.map(item => {
       const op = Number(state.amenity.opening[item]) || 0;
-      const d = ded[item];
+      const d = shop.itemDed[item];
       const theo = op - d;
       const clRaw = state.amenity.closing[item];
       const hasCl = clRaw !== '' && clRaw !== null && clRaw !== undefined;
@@ -1772,28 +1902,25 @@ pre.json-view{
       }
       return `<tr class="${cls}">
         <td><strong>${item}</strong></td>
-        <td><input type="number" min="0" style="width:86px" value="${op}" data-open="${item}"></td>
+        <td class="card-sub">${ITEM_DESC[item]}</td>
+        <td><input type="number" min="0" style="width:84px" value="${op}" data-open="${item}"></td>
         <td style="color:var(--blue);font-weight:700">-${d}</td>
         <td style="font-weight:700;${theo<0?'color:var(--danger)':''}">${theo}</td>
-        <td><input type="number" min="0" style="width:86px" placeholder="待盘" value="${hasCl?cl:''}" data-close="${item}"></td>
+        <td><input type="number" min="0" style="width:84px" placeholder="待盘" value="${hasCl?cl:''}" data-close="${item}"></td>
         <td>${badge}</td>
       </tr>`;
     }).join('');
     document.querySelectorAll('[data-open]').forEach(inp => inp.onchange = () => {
       state.amenity.opening[inp.dataset.open] = Math.max(0, parseInt(inp.value, 10) || 0);
-      saveState(); renderOverview(); renderAmenity();
+      saveState(); renderAmenity(); renderAnalytics();
     });
     document.querySelectorAll('[data-close]').forEach(inp => inp.onchange = () => {
       state.amenity.closing[inp.dataset.close] = inp.value === '' ? '' : Math.max(0, parseInt(inp.value, 10) || 0);
-      saveState(); renderOverview(); renderAmenity();
+      saveState(); renderAmenity();
     });
 
-    ['sigOpen1','sigOpen2','sigOpen3'].forEach((id, i) => {
-      const el = document.getElementById(id); if (document.activeElement !== el) el.value = state.amenity.signOpen[i] || '';
-    });
-    ['sigClose1','sigClose2','sigClose3'].forEach((id, i) => {
-      const el = document.getElementById(id); if (document.activeElement !== el) el.value = state.amenity.signClose[i] || '';
-    });
+    ['sigOpen1','sigOpen2','sigOpen3'].forEach((id, i) => { const el = document.getElementById(id); if (document.activeElement !== el) el.value = state.amenity.signOpen[i] || ''; });
+    ['sigClose1','sigClose2','sigClose3'].forEach((id, i) => { const el = document.getElementById(id); if (document.activeElement !== el) el.value = state.amenity.signClose[i] || ''; });
   }
 
   function renderPatrol() {
@@ -1801,7 +1928,7 @@ pre.json-view{
     pt.innerHTML = state.patrol.map((p, idx) => {
       const tv = p.temp === '' ? null : Number(p.temp);
       const out = tv !== null && (tv < 24 || tv > 26);
-      const tip = out ? '<span class="tag danger">偏离24-26℃ 报修内线-空调维保（演示占位）</span>' : (tv !== null ? '<span class="tag ok">适宜</span>' : '');
+      const tip = out ? '<span class="tag danger">偏离24-26℃ 报修内线-xxx（演示占位）</span>' : (tv !== null ? '<span class="tag ok">适宜</span>' : '');
       return `<tr class="${out?'row-err':''}">
         <td><strong>${p.hour}</strong></td>
         <td><input type="checkbox" ${p.order?'checked':''} data-pi="${idx}" data-pk="order"></td>
@@ -1821,7 +1948,7 @@ pre.json-view{
         }
         state.patrol[i][k] = el.type === 'checkbox' ? el.checked : el.value;
         saveState();
-        if (k === 'temp') renderPatrol();
+        if (k === 'temp') { renderPatrol(); renderAnalytics(); }
       });
     });
 
@@ -1832,8 +1959,7 @@ pre.json-view{
       ib.innerHTML = state.incidents.map(it => `<tr>
         <td>${it.time}</td>
         <td><span class="tag ${it.type.includes('投诉')||it.type==='特情'?'danger':'warn'}">${esc(it.type)}</span></td>
-        <td>${esc(it.loc||'—')}</td>
-        <td>${esc(it.desc)}</td>
+        <td>${esc(it.loc||'—')}</td><td>${esc(it.desc)}</td>
         <td class="no-print"><button class="btn danger xs" data-delinc="${it.id}" type="button">删除</button></td>
       </tr>`).join('');
       ib.querySelectorAll('[data-delinc]').forEach(b => b.onclick = () => {
@@ -1843,21 +1969,294 @@ pre.json-view{
     }
   }
 
+  /* =========================================================
+   * 9. ⑤ 客流与经营分析（纯内联 SVG，零外部依赖）
+   * ========================================================= */
+  function getAnalyticsDataset(range) {
+    const cur = snapshotCurrentShift();
+    if (range === 'shift') return [cur];
+    const n = Number(range);
+    const merged = [...state.history.filter(h => h.date !== cur.date), cur]
+      .sort((a, b) => a.date.localeCompare(b.date));
+    return merged.slice(-n);
+  }
+
+  function renderPaxTrendSvg(series) {
+    if (!series.length) return '<div class="empty">暂无数据</div>';
+    const W = 560, H = 225, pl = 38, pr = 40, pt = 20, pb = 34;
+    const cw = W - pl - pr, ch = H - pt - pb;
+    const maxPax = Math.max(60, ...series.map(d => d.pax));
+    const step = cw / series.length;
+    const bw = Math.max(10, Math.min(28, step * 0.54));
+
+    let grid = '';
+    for (let i = 0; i <= 4; i++) {
+      const y = pt + (ch * i) / 4;
+      const pv = Math.round(maxPax * (1 - i / 4));
+      const rv = Math.round(100 * (1 - i / 4));
+      grid += `<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" stroke="#E2E8F0" stroke-dasharray="3 3"/>`;
+      grid += `<text x="${pl-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#64748B">${pv}</text>`;
+      grid += `<text x="${W-pr+6}" y="${y+4}" text-anchor="start" font-size="10" fill="#DB2777">${rv}%</text>`;
+    }
+
+    let bars = '', pts = [], labels = '';
+    series.forEach((d, idx) => {
+      const cx = pl + step * idx + step / 2;
+      const aH = (d.aPax / maxPax) * ch;
+      const bH = (d.bPax / maxPax) * ch;
+      bars += `<rect x="${cx - bw/2}" y="${pt + ch - aH}" width="${bw}" height="${aH}" rx="2" fill="#2563EB" opacity="0.88"><title>${d.date} A区 ${d.aPax}人</title></rect>`;
+      bars += `<rect x="${cx - bw/2}" y="${pt + ch - aH - bH}" width="${bw}" height="${bH}" rx="2" fill="#DB2777" opacity="0.85"><title>${d.date} B区女性 ${d.bPax}人</title></rect>`;
+      const ly = pt + ch - (Math.min(100, d.peakOccRate) / 100) * ch;
+      pts.push(`${cx},${ly}`);
+      if (series.length <= 10 || idx % 2 === 0 || idx === series.length - 1) {
+        labels += `<text x="${cx}" y="${H - 12}" text-anchor="middle" font-size="10" fill="#64748B">${d.date.slice(5)}</text>`;
+      }
+      if (series.length === 1) {
+        labels += `<text x="${cx}" y="${pt + ch - aH - bH - 6}" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">${d.pax}人</text>`;
+      }
+    });
+
+    const line = pts.length > 1 ? `<polyline fill="none" stroke="#0F172A" stroke-width="2" points="${pts.join(' ')}"/>` : '';
+    const dots = pts.map((ptStr, idx) => {
+      const [x, y] = ptStr.split(',');
+      return `<circle cx="${x}" cy="${y}" r="3" fill="#fff" stroke="#0F172A" stroke-width="1.8"><title>${series[idx].date} 满座率 ${series[idx].peakOccRate}%</title></circle>`;
+    }).join('');
+
+    return `<svg viewBox="0 0 ${W} ${H}">${grid}${bars}${line}${dots}${labels}</svg>`;
+  }
+
+  function renderHourlySvg() {
+    const inCnt = {}, outCnt = {};
+    WAVE_HOURS.forEach(h => { inCnt[h] = 0; outCnt[h] = 0; });
+    state.logs.forEach(l => {
+      if (l.assigned_at) { const hh = l.assigned_at.slice(0, 2); if (inCnt[hh] !== undefined) inCnt[hh]++; }
+      if (l.returned_at) { const hh = l.returned_at.slice(0, 2); if (outCnt[hh] !== undefined) outCnt[hh]++; }
+    });
+    const maxV = Math.max(4, ...WAVE_HOURS.map(h => Math.max(inCnt[h], outCnt[h])));
+    const W = 560, H = 225, pl = 34, pr = 16, pt = 20, pb = 34;
+    const cw = W - pl - pr, ch = H - pt - pb;
+    const step = cw / WAVE_HOURS.length;
+    const bw = Math.min(13, step * 0.34);
+
+    let grid = '';
+    for (let i = 0; i <= 4; i++) {
+      const y = pt + (ch * i) / 4;
+      const v = Math.round(maxV * (1 - i / 4));
+      grid += `<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" stroke="#E2E8F0" stroke-dasharray="3 3"/>`;
+      grid += `<text x="${pl-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#64748B">${v}</text>`;
+    }
+    let bars = '', labels = '';
+    WAVE_HOURS.forEach((h, idx) => {
+      const cx = pl + step * idx + step / 2;
+      const hIn = (inCnt[h] / maxV) * ch;
+      const hOut = (outCnt[h] / maxV) * ch;
+      bars += `<rect x="${cx - bw - 1}" y="${pt + ch - hIn}" width="${bw}" height="${hIn}" rx="2" fill="#2563EB"><title>${h}:00 入场 ${inCnt[h]}人</title></rect>`;
+      bars += `<rect x="${cx + 1}" y="${pt + ch - hOut}" width="${bw}" height="${hOut}" rx="2" fill="#DB2777" opacity="0.85"><title>${h}:00 离场 ${outCnt[h]}人</title></rect>`;
+      labels += `<text x="${cx}" y="${H - 12}" text-anchor="middle" font-size="10" fill="#64748B">${h}时</text>`;
+    });
+    return `<svg viewBox="0 0 ${W} ${H}">${grid}${bars}${labels}</svg>`;
+  }
+
+  function renderRevTrendSvg(series) {
+    if (!series.length) return '<div class="empty">暂无数据</div>';
+    const W = 560, H = 225, pl = 44, pr = 40, pt = 20, pb = 34;
+    const cw = W - pl - pr, ch = H - pt - pb;
+    const maxRev = Math.max(200, ...series.map(d => d.revenue));
+    const step = cw / series.length;
+    const bw = Math.max(10, Math.min(28, step * 0.54));
+
+    let grid = '';
+    for (let i = 0; i <= 4; i++) {
+      const y = pt + (ch * i) / 4;
+      const rv = Math.round(maxRev * (1 - i / 4));
+      const cv = Math.round(100 * (1 - i / 4));
+      grid += `<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" stroke="#E2E8F0" stroke-dasharray="3 3"/>`;
+      grid += `<text x="${pl-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#64748B">¥${rv}</text>`;
+      grid += `<text x="${W-pr+6}" y="${y+4}" text-anchor="start" font-size="10" fill="#DB2777">${cv}%</text>`;
+    }
+    let bars = '', pts = [], labels = '';
+    series.forEach((d, idx) => {
+      const cx = pl + step * idx + step / 2;
+      const bh = (d.revenue / maxRev) * ch;
+      const conv = d.pax ? Math.min(100, (d.orders / d.pax) * 100) : 0;
+      const ly = pt + ch - (conv / 100) * ch;
+      bars += `<rect x="${cx - bw/2}" y="${pt + ch - bh}" width="${bw}" height="${bh}" rx="3" fill="#93C5FD"><title>${d.date} 营收 ¥${d.revenue}（${d.orders}单）</title></rect>`;
+      pts.push(`${cx},${ly}`);
+      if (series.length <= 10 || idx % 2 === 0 || idx === series.length - 1) {
+        labels += `<text x="${cx}" y="${H - 12}" text-anchor="middle" font-size="10" fill="#64748B">${d.date.slice(5)}</text>`;
+      }
+      if (series.length === 1) {
+        labels += `<text x="${cx}" y="${pt + ch - bh - 6}" text-anchor="middle" font-size="11" font-weight="700" fill="#1E40AF">¥${d.revenue}</text>`;
+      }
+    });
+    const line = pts.length > 1 ? `<polyline fill="none" stroke="#DB2777" stroke-width="2.2" points="${pts.join(' ')}"/>` : '';
+    const dots = pts.map((ptStr, idx) => {
+      const [x, y] = ptStr.split(',');
+      const c = series[idx].pax ? pct(series[idx].orders, series[idx].pax) : 0;
+      return `<circle cx="${x}" cy="${y}" r="3.2" fill="#fff" stroke="#DB2777" stroke-width="2"><title>${series[idx].date} 转化率 ${c}%</title></circle>`;
+    }).join('');
+    return `<svg viewBox="0 0 ${W} ${H}">${grid}${bars}${line}${dots}${labels}</svg>`;
+  }
+
+  function renderAnalytics() {
+    document.querySelectorAll('[data-bi-range]').forEach(b => b.classList.toggle('active', b.dataset.biRange === ui.biRange));
+    const series = getAnalyticsDataset(ui.biRange);
+    const days = series.length || 1;
+    const sumPax = series.reduce((a, d) => a + d.pax, 0);
+    const sumMale = series.reduce((a, d) => a + d.male, 0);
+    const sumFemale = series.reduce((a, d) => a + d.female, 0);
+    const sumAPax = series.reduce((a, d) => a + d.aPax, 0);
+    const sumBPax = series.reduce((a, d) => a + d.bPax, 0);
+    const sumEarly = series.reduce((a, d) => a + d.earlyCnt, 0);
+    const sumIssued = series.reduce((a, d) => a + d.cardIssued, 0);
+    const sumRet = series.reduce((a, d) => a + d.cardReturned, 0);
+    const sumRev = series.reduce((a, d) => a + d.revenue, 0);
+    const sumOrders = series.reduce((a, d) => a + d.orders, 0);
+    const sumShower = series.reduce((a, d) => a + d.shower, 0);
+    const sumTempChecks = series.reduce((a, d) => a + (d.tempChecks || 0), 0);
+    const sumTempOk = series.reduce((a, d) => a + (d.tempOkChecks || 0), 0);
+    const maxOcc = Math.max(0, ...series.map(d => d.peakOccRate || 0));
+    const avgOcc = Math.round((sumPax / (days * 60)) * 1000) / 10;
+    const bAvgOcc = Math.round((sumBPax / (days * 21)) * 1000) / 10;
+
+    const soldAgg = { anshui:0, qingshui:0, shushui:0, wuyou:0, nuanshui:0 };
+    series.forEach(d => PACKS.forEach(p => { soldAgg[p.key] += Number((d.sold || {})[p.key]) || 0; }));
+    const shopAgg = calcShopMetrics(soldAgg, state.amenity.prices, state.amenity.ratios);
+
+    const convRate = pct(sumOrders, sumPax);
+    const arpu = sumPax ? (sumRev / sumPax) : 0;
+    const aov = sumOrders ? (sumRev / sumOrders) : 0;
+
+    document.getElementById('biScopeDesc').textContent = ui.biRange === 'shift'
+      ? `统计范围：当班实时（${state.shiftDate}）`
+      : `统计范围：${series[0].date} 至 ${series[series.length-1].date}（共 ${days} 个班次）`;
+    document.getElementById('biQualityScope').textContent = `${days} 个班次口径`;
+
+    document.getElementById('biKpiGrid').innerHTML = `
+      <div class="bi-kpi blue"><span class="bl">过夜客流（人次）</span><span class="bv">${sumPax}</span><span class="bs">日均 ${(sumPax/days).toFixed(1)} · 峰值满座 ${maxOcc}%</span></div>
+      <div class="bi-kpi rose"><span class="bl">B区女性专区占比</span><span class="bv">${pct(sumBPax, sumPax)}%</span><span class="bs">B区均满座 ${bAvgOcc}%（21席）</span></div>
+      <div class="bi-kpi rose"><span class="bl">小铺总营收</span><span class="bv">¥${sumRev}</span><span class="bs">日均 ¥${(sumRev/days).toFixed(0)} · ${sumOrders} 单</span></div>
+      <div class="bi-kpi ok"><span class="bl">付费转化率（渗透）</span><span class="bv">${convRate}%</span><span class="bs">每 10 位旅客约 ${(convRate/10).toFixed(1)} 单</span></div>
+      <div class="bi-kpi purple"><span class="bl">ARPU / 付费客单价</span><span class="bv">¥${arpu.toFixed(1)}</span><span class="bs">付费客单价 ¥${aov.toFixed(1)}</span></div>
+      <div class="bi-kpi blue"><span class="bl">淋浴服务负荷</span><span class="bv">${sumShower}</span><span class="bs">人次 · 约 ${((sumShower*20)/days).toFixed(0)} 分钟/夜</span></div>
+    `;
+
+    document.getElementById('chartPaxTrend').innerHTML = renderPaxTrendSvg(series);
+    document.getElementById('chartHourly').innerHTML = renderHourlySvg();
+    document.getElementById('chartRevTrend').innerHTML = renderRevTrendSvg(series);
+
+    const fPct = pct(sumFemale, sumPax), mPct = sumPax ? Math.round((100 - fPct) * 10) / 10 : 0;
+    const ePct = pct(sumEarly, sumPax), nPct = sumPax ? Math.round((100 - ePct) * 10) / 10 : 0;
+    const retPct = sumIssued ? pct(sumRet, sumIssued) : 100;
+    const tempPct = sumTempChecks ? pct(sumTempOk, sumTempChecks) : 0;
+
+    document.getElementById('biStructureBox').innerHTML = `
+      <div class="ms-item">
+        <div class="ms-head"><span>男女客流结构</span><b>男 ${mPct}% / 女 ${fPct}%</b></div>
+        <div class="ratio-bar"><i style="width:${mPct}%;background:var(--blue)"></i><i style="width:${fPct}%;background:var(--rose)"></i></div>
+      </div>
+      <div class="ms-item">
+        <div class="ms-head"><span>早班靠前 vs 睡至清场</span><b>早 ${ePct}% / 整夜 ${nPct}%</b></div>
+        <div class="ratio-bar"><i style="width:${ePct}%;background:#F59E0B"></i><i style="width:${nPct}%;background:#16A34A"></i></div>
+      </div>
+      <div class="mini-stat-list">
+        <div class="ms-item"><div class="ms-head"><span>平均席位周转率</span><b>${avgOcc}%</b></div><span class="card-sub">A区 ${(sumAPax/days).toFixed(1)}人/夜 · B区 ${(sumBPax/days).toFixed(1)}人/夜</span></div>
+        <div class="ms-item"><div class="ms-head"><span>号牌回收率</span><b>${retPct}%</b></div><span class="card-sub">已收 ${sumRet} / 发放 ${sumIssued}</span></div>
+        <div class="ms-item" style="grid-column:1/-1"><div class="ms-head"><span>室温 24–26℃ 达标率</span><b>${sumTempChecks ? tempPct + '%' : '暂无数据'}</b></div><span class="card-sub">达标 ${sumTempOk} / 已测 ${sumTempChecks} 次（建议冬24℃ / 夏26℃）</span></div>
+      </div>
+    `;
+
+    // 5 套餐量价矩阵
+    const maxQty = Math.max(1, ...PACKS.map(p => shopAgg.byPack[p.key].qty));
+    const maxRevP = Math.max(1, ...PACKS.map(p => shopAgg.byPack[p.key].rev));
+    document.getElementById('biPackTbody').innerHTML = PACKS.map(p => {
+      const bp = shopAgg.byPack[p.key];
+      const qShare = pct(bp.qty, shopAgg.totalOrders);
+      const rShare = pct(bp.rev, shopAgg.totalRev);
+      const pConv = pct(bp.qty, sumPax);
+      let role = '<span class="tag gray">待产生销量</span>';
+      if (bp.qty > 0) {
+        if (bp.rev === maxRevP && bp.qty === maxQty) role = '<span class="tag rose">王牌爆款</span>';
+        else if (bp.rev === maxRevP) role = '<span class="tag rose">营收支柱</span>';
+        else if (bp.qty === maxQty) role = '<span class="tag blue">走量引流</span>';
+        else if (bp.price >= 36) role = '<span class="tag purple">高客单升级</span>';
+        else role = '<span class="tag ok">均衡补充</span>';
+      }
+      return `<tr>
+        <td><strong style="color:${p.color}">${p.name}</strong> <span class="card-sub">¥${bp.price}</span></td>
+        <td>${role}</td>
+        <td class="card-sub">${esc(p.desc.replace('过夜休息(免费) + ', ''))}</td>
+        <td><strong>${bp.qty}</strong> <span class="card-sub">(${qShare}%)</span></td>
+        <td><strong>¥${bp.rev}</strong> <span class="card-sub">(${rShare}%)</span></td>
+        <td>
+          <div class="dual-bar-cell">
+            <div class="db-line" title="销量占比 ${qShare}%"><i style="width:${qShare}%;background:var(--blue)"></i></div>
+            <div class="db-line" title="营收占比 ${rShare}%"><i style="width:${rShare}%;background:var(--rose)"></i></div>
+          </div>
+        </td>
+        <td>${pConv}%</td>
+      </tr>`;
+    }).join('');
+
+    // 自动经营研判与备货预警
+    const qQing = shopAgg.byPack.qingshui.qty;
+    const qShu = shopAgg.byPack.shushui.qty;
+    const qWu = shopAgg.byPack.wuyou.qty;
+    const showerSum = qQing + qShu + qWu;
+    const upgradePct = showerSum ? pct(qShu + qWu, showerSum) : 0;
+
+    // 温度与暖睡观察
+    const coldDays = series.filter(d => d.avgTemp !== null && d.avgTemp < 23.5);
+    const normDays = series.filter(d => d.avgTemp !== null && d.avgTemp >= 23.5);
+    const avgNuanCold = coldDays.length ? (coldDays.reduce((a, d) => a + (Number((d.sold||{}).nuanshui)||0), 0) / coldDays.length).toFixed(1) : null;
+    const avgNuanNorm = normDays.length ? (normDays.reduce((a, d) => a + (Number((d.sold||{}).nuanshui)||0), 0) / normDays.length).toFixed(1) : null;
+
+    // 4 单品库存可售天数 DOS（按近7天或当前周期日均消耗）
+    const curShop = calcShopMetrics();
+    const dosLines = ITEMS.map(it => {
+      const rem = Math.max(0, (Number(state.amenity.opening[it]) || 0) - curShop.itemDed[it]);
+      const avgDaily = shopAgg.itemDed[it] / days;
+      if (avgDaily <= 0) return `<div>${it}：余 <b>${rem}</b>（暂无消耗）</div>`;
+      const dos = Math.floor((rem / avgDaily) * 10) / 10;
+      const cls = dos <= 2 ? 'color:var(--danger);font-weight:700' : (dos <= 4 ? 'color:var(--warn);font-weight:700' : 'color:var(--ok);font-weight:700');
+      return `<div style="display:flex;justify-content:space-between"><span>${it}（余 ${rem} · 日均 ${avgDaily.toFixed(1)}）</span><span style="${cls}">可售 ${dos} 天</span></div>`;
+    }).join('');
+
+    document.getElementById('biInsights').innerHTML = `
+      <div class="insight-card">
+        <h4><span>淋浴系阶梯升级分析</span><span class="tag blue">轻睡→舒睡→无忧</span></h4>
+        <div>淋浴总订单 <strong>${showerSum}</strong> 单：轻睡(¥20) <strong>${qQing}</strong> ｜ 舒睡(¥30) <strong>${qShu}</strong> ｜ 无忧(¥36) <strong>${qWu}</strong>。</div>
+        <div class="card-sub">中/高档升级占比 <strong>${upgradePct}%</strong>。建议在前台推荐“+10元升舒睡/再+6元升无忧（配齐耳塞眼罩珊瑚绒拖鞋）”，进一步拉升 ARPU。</div>
+      </div>
+      <div class="insight-card">
+        <h4><span>温度 × 暖睡毯(¥45)联动</span><span class="tag purple">场景定价观察</span></h4>
+        ${avgNuanCold !== null && avgNuanNorm !== null
+          ? `<div>偏冷夜（&lt;23.5℃）日均暖睡 <strong>${avgNuanCold}</strong> 单，常规夜 <strong>${avgNuanNorm}</strong> 单。</div>`
+          : `<div>当前周期暖睡(¥45)共售 <strong>${shopAgg.byPack.nuanshui.qty}</strong> 单（日均 ${(shopAgg.byPack.nuanshui.qty/days).toFixed(1)} 单）。</div>`}
+        <div class="card-sub">建议结合每小时巡视室温记录持续观察，寒潮/空调偏冷夜可提前在入口展示四季毯实物样张。</div>
+      </div>
+      <div class="insight-card">
+        <h4><span>4 类实物库存可售天数 (DOS)</span><span class="tag warn">备货预警</span></h4>
+        <div style="display:flex;flex-direction:column;gap:4px;font-variant-numeric:tabular-nums">${dosLines}</div>
+        <div class="card-sub">可售 ≤2 天建议立即补货，3–4 天列入下次申领。</div>
+      </div>
+    `;
+  }
+
   function buildSnapshot() {
     return {
-      schema: 'REST_AREA_LEDGER_V1',
-      site: state.siteName,
-      shift_date: state.shiftDate,
+      schema: 'REST_AREA_LEDGER_V2',
+      site: state.siteName, shift_date: state.shiftDate,
       generated_at: new Date().toISOString(),
       env: state.env,
+      shop_today: calcShopMetrics(),
       seat_count: SEATS_META.length,
       seats: SEATS_META.map(m => {
         const s = state.seats[m.seat_id];
         return {
           seat_id: s.seat_id, zone: s.zone, seat_no: s.seat_no,
           ledger_status: s.ledger_status, gender: s.gender, early: s.early,
-          credential_verified: s.credential_verified,
-          assigned_at: s.assigned_at, returned_at: s.returned_at, note: s.note
+          credential_verified: s.credential_verified, assigned_at: s.assigned_at, returned_at: s.returned_at, note: s.note
         };
       })
     };
@@ -1874,18 +2273,90 @@ pre.json-view{
     renderLedger();
     renderAmenity();
     renderPatrol();
+    renderAnalytics();
     renderExt();
   }
 
   /* =========================================================
-   * 8. 页签 / 抽屉 / 事件绑定
+   * 10. 仿真演示数据（含 14 天真实感历史序列）
+   * ========================================================= */
+  function buildDemoHistory() {
+    const pattern = [
+      // [daysAgo, pax, femaleRatio, earlyRatio, avgTemp, sold:{a,q,s,w,n}]
+      [13, 36, 0.36, 0.38, 24.7, { anshui:5, qingshui:3, shushui:4, wuyou:3, nuanshui:1 }],
+      [12, 34, 0.35, 0.35, 24.9, { anshui:4, qingshui:3, shushui:3, wuyou:4, nuanshui:1 }],
+      [11, 39, 0.38, 0.41, 24.3, { anshui:6, qingshui:3, shushui:4, wuyou:4, nuanshui:2 }],
+      [10, 44, 0.41, 0.43, 23.1, { anshui:5, qingshui:4, shushui:5, wuyou:5, nuanshui:4 }],
+      [9,  52, 0.42, 0.48, 22.8, { anshui:7, qingshui:5, shushui:6, wuyou:6, nuanshui:5 }],
+      [8,  49, 0.40, 0.45, 23.9, { anshui:6, qingshui:4, shushui:5, wuyou:6, nuanshui:3 }],
+      [7,  55, 0.44, 0.50, 24.2, { anshui:8, qingshui:5, shushui:6, wuyou:7, nuanshui:3 }],
+      [6,  38, 0.37, 0.39, 24.8, { anshui:5, qingshui:3, shushui:4, wuyou:4, nuanshui:2 }],
+      [5,  41, 0.39, 0.41, 24.6, { anshui:6, qingshui:3, shushui:5, wuyou:4, nuanshui:2 }],
+      [4,  46, 0.41, 0.43, 23.0, { anshui:6, qingshui:4, shushui:5, wuyou:5, nuanshui:4 }],
+      [3,  50, 0.42, 0.46, 22.6, { anshui:7, qingshui:4, shushui:6, wuyou:6, nuanshui:6 }],
+      [2,  57, 0.39, 0.52, 23.3, { anshui:8, qingshui:5, shushui:7, wuyou:7, nuanshui:5 }],
+      [1,  53, 0.40, 0.47, 24.4, { anshui:7, qingshui:5, shushui:6, wuyou:6, nuanshui:3 }]
+    ];
+    return pattern.map(([ago, pax, fR, eR, temp, sold]) => {
+      const female = Math.round(pax * fR);
+      const male = pax - female;
+      const bPax = Math.min(21, Math.round(female * 0.92));
+      const aPax = pax - bPax;
+      const shop = calcShopMetrics(sold, DEFAULT_PRICES, DEFAULT_RATIOS);
+      return {
+        date: offsetDateStr(ago), pax, male, female, aPax, bPax,
+        earlyCnt: Math.round(pax * eR),
+        peakOccRate: Math.min(100, Math.round((pax / 60) * 1000) / 10),
+        cardIssued: pax, cardReturned: pax - (ago === 2 ? 1 : 0),
+        sold, revenue: shop.totalRev, orders: shop.totalOrders, shower: shop.showerCount,
+        avgTemp: temp, tempChecks: 10, tempOkChecks: temp < 23.5 ? 6 : 9
+      };
+    });
+  }
+
+  function buildDemoState(siteName = '旅客过夜休息区 · 席位管理演示') {
+    const st = freshState(siteName, todayStr());
+    const seed = [
+      ['A-01','男',true,'21:12','05:10',''], ['A-02','男',true,'21:18','05:45',''], ['A-05','男',true,'21:22','',''],
+      ['A-09','男',false,'21:27','',''], ['A-10','男',false,'21:34','',''], ['A-19','男',false,'21:48','',''],
+      ['A-27','男',true,'22:06','06:15',''], ['A-33','男',false,'22:18','',''], ['A-50','男',false,'22:42','',''],
+      ['A-51','男',false,'23:25','',''], ['A-55','男',false,'00:38','',''],
+      ['B-01','女',true,'21:14','05:25',''], ['B-02','女',true,'21:20','',''], ['B-05','女',true,'21:32','',''],
+      ['B-09','女',false,'21:46','',''], ['B-19','女',true,'22:12','',''], ['B-22','女',false,'22:36','',''],
+      ['B-25','女',false,'23:18','','']
+    ];
+    seed.forEach(([id, g, e, tIn, tOut, nt]) => {
+      const seat = st.seats[id]; const lid = `L${st.nextLogSeq++}`;
+      const isOut = Boolean(tOut);
+      if (!isOut) {
+        Object.assign(seat, { ledger_status:'occupied', gender:g, early:e, credential_verified:true, assigned_at:tIn, active_log_id:lid, note:nt });
+      }
+      st.logs.push({ id:lid, date:st.shiftDate, seat_id:id, zone:seat.zone, gender:g, early:e, credential_verified:true, card_status:isOut?'returned':'issued', assigned_at:tIn, returned_at:tOut, note:nt });
+    });
+    st.seats['A-06'].ledger_status = 'pending_check'; st.seats['A-06'].note = '04:10 提前退卡';
+    st.seats['B-06'].ledger_status = 'cleaning'; st.seats['B-06'].note = '饮品洒漏需消杀';
+    st.amenity.opening = { '安睡套装': 28, '洗澡拖鞋': 26, '洗漱套装': 24, '四季毯': 12 };
+    st.amenity.sold = { anshui: 3, qingshui: 2, shushui: 4, wuyou: 5, nuanshui: 2 };
+    st.amenity.signOpen = ['值守01', '值守02', '专员A'];
+    st.patrol[0] = { hour:'22:00', order:true, hygiene:true, shower:true, ac:true, temp:'24.8', note:'已开两台柜机' };
+    st.patrol[3] = { hour:'01:00', order:true, hygiene:true, shower:true, ac:true, temp:'22.6', note:'偏冷已调高' };
+    st.patrol[6] = { hour:'04:00', order:true, hygiene:true, shower:true, ac:true, temp:'24.3', note:'温度恢复适宜' };
+    st.incidents.push({ id:`I${st.nextIncSeq++}`, time:'01:05', type:'设备故障', loc:'东侧柜机', desc:'温控切换偏慢，已报修' });
+    st.history = buildDemoHistory();
+    return st;
+  }
+
+  /* =========================================================
+   * 11. 事件绑定
    * ========================================================= */
   function switchTab(name) {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
     document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === `tab-${name}`));
+    if (name === 'analytics') renderAnalytics();
   }
   document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
   document.querySelectorAll('[data-jump]').forEach(el => el.onclick = () => switchTab(el.dataset.jump));
+  document.querySelectorAll('[data-bi-range]').forEach(b => b.onclick = () => { ui.biRange = b.dataset.biRange; renderAnalytics(); });
 
   function openExt() { renderExt(); document.getElementById('extDrawer').classList.add('show'); }
   function closeExt() { document.getElementById('extDrawer').classList.remove('show'); }
@@ -1897,70 +2368,43 @@ pre.json-view{
   document.getElementById('siteNameInput').onchange = e => { state.siteName = e.target.value.trim() || state.siteName; saveState(); renderExt(); };
   document.getElementById('shiftDateInput').onchange = e => { state.shiftDate = e.target.value || todayStr(); saveState(); renderAll(); };
 
-  // 性别与早班偏好
   document.getElementById('genderMaleBtn').onclick = () => {
     ui.gender = '男'; ui.recommendedId = null;
-    document.getElementById('genderMaleBtn').className = 'active-male';
-    document.getElementById('genderFBtn').className = '';
-    setFeedback('已选 <strong>男</strong> · 点击空闲席位即可办理入住（B 区女性专区已锁定）');
-    renderMap();
+    document.getElementById('genderMaleBtn').className = 'active-male'; document.getElementById('genderFBtn').className = '';
+    setFeedback('已选 <strong>男</strong> · 点击空闲席位即可办理入住（B 区女性专区已锁定）'); renderMap();
   };
   document.getElementById('genderFBtn').onclick = () => {
     ui.gender = '女'; ui.recommendedId = null;
-    document.getElementById('genderFBtn').className = 'active-female';
-    document.getElementById('genderMaleBtn').className = '';
-    setFeedback('已选 <strong>女</strong> · 已优先高亮 B 区女性专区空位');
-    renderMap();
+    document.getElementById('genderFBtn').className = 'active-female'; document.getElementById('genderMaleBtn').className = '';
+    setFeedback('已选 <strong>女</strong> · 已优先高亮 B 区女性专区空位'); renderMap();
   };
   document.getElementById('earlyChk').onchange = e => {
     ui.early = e.target.checked; ui.recommendedId = null;
-    document.getElementById('earlyChip').classList.toggle('active', ui.early);
-    renderMap();
+    document.getElementById('earlyChip').classList.toggle('active', ui.early); renderMap();
   };
-
   document.getElementById('recBtn').onclick = () => {
     const r = recommendSeat(ui.gender, ui.early);
     if (!r) { beep('warn'); toast('当前已满员，无空闲座位', 'warn'); return; }
-    ui.recommendedId = r; ui.hitId = null;
-    renderMap();
-    setFeedback(`推荐空位：<strong>${r}</strong>（点击高亮席位办理入住）`, 'ok');
-    beep('ok');
+    ui.recommendedId = r; ui.hitId = null; renderMap();
+    setFeedback(`推荐空位：<strong>${r}</strong>（点击高亮席位办理入住）`, 'ok'); beep('ok');
   };
-
   function runSearch() {
-    const raw = document.getElementById('seatSearchInput').value;
-    const p = parseSeatInput(raw);
+    const p = parseSeatInput(document.getElementById('seatSearchInput').value);
     if (p.kind === 'empty') { setFeedback('请输入床位号（如 A-05、B-12，或仅输 5 / 14）'); return; }
-    if (p.kind === 'skipped') {
-      beep('err'); toast(`无此座位：${p.text}`, 'err');
-      setFeedback(`<strong>无此座位：</strong>${esc(p.text)} 不存在，请重新核对。`, 'err');
-      return;
-    }
-    if (p.kind === 'invalid') {
-      beep('err');
-      setFeedback(`<strong>未识别：</strong>${esc(p.text)}，请按 A-01~A-56 或 B-01~B-27 输入。`, 'err');
-      return;
-    }
-    if (p.kind === 'ambiguous') {
-      beep('warn');
-      setFeedback(`<strong>重号提示：</strong>A 区和 B 区均有 ${pad2(p.no)} 号，请选择：`, 'warn', p.candidates);
-      return;
-    }
-    ui.hitId = p.seat_id; renderMap();
-    setFeedback(`已定位 <strong>${p.seat_id}</strong>`, 'ok');
-    openSeatModal(p.seat_id);
+    if (p.kind === 'skipped') { beep('err'); toast(`无此座位：${p.text}`, 'err'); setFeedback(`<strong>无此座位：</strong>${esc(p.text)} 不存在，请重新核对。`, 'err'); return; }
+    if (p.kind === 'invalid') { beep('err'); setFeedback(`<strong>未识别：</strong>${esc(p.text)}，请按 A-01~A-56 或 B-01~B-27 输入。`, 'err'); return; }
+    if (p.kind === 'ambiguous') { beep('warn'); setFeedback(`<strong>重号提示：</strong>A 区和 B 区均有 ${pad2(p.no)} 号，请选择：`, 'warn', p.candidates); return; }
+    ui.hitId = p.seat_id; renderMap(); setFeedback(`已定位 <strong>${p.seat_id}</strong>`, 'ok'); openSeatModal(p.seat_id);
   }
   document.getElementById('seatSearchBtn').onclick = runSearch;
   document.getElementById('seatSearchInput').addEventListener('keydown', e => { if (e.key === 'Enter') runSearch(); });
 
-  // 登记表事件
   ['fZone','fGender','fCard'].forEach(id => document.getElementById(id).addEventListener('change', renderLedger));
   document.getElementById('batchCheckoutBtn').onclick = () => {
     const occ = SEATS_META.map(m => state.seats[m.seat_id]).filter(s => s.ledger_status === 'occupied');
     if (!occ.length) { toast('当前无在位待收号牌'); return; }
     if (!confirm(`确认收回全部 ${occ.length} 张在位号牌并复位为空闲？`)) return;
-    occ.forEach(s => checkOut(s.seat_id, true, '08:00清场收卡'));
-    toast(`已完成 ${occ.length} 张号牌清场核销`, 'ok');
+    occ.forEach(s => checkOut(s.seat_id, true, '08:00清场收卡')); toast(`已完成 ${occ.length} 张号牌清场核销`, 'ok');
   };
   document.getElementById('exportLedgerCsvBtn').onclick = () => {
     const head = ['序号','日期','床位号','区域','性别','凭证核验','号牌状态','入住时间','离场时间','备注'];
@@ -1975,32 +2419,51 @@ pre.json-view{
   };
   document.getElementById('printLedgerBtn').onclick = () => window.print();
   document.getElementById('newShiftBtn').onclick = () => {
-    if (!confirm('开启新班次将清空当前席位、登记表、盘点与巡视记录，确认继续？')) return;
+    if (!confirm('将当班数据归档进「⑤ 客流与经营分析」历史记录，并开启新班次？')) return;
+    const snap = snapshotCurrentShift();
+    const history = [...state.history.filter(h => h.date !== snap.date), snap].slice(-90);
     const opts = Object.assign({}, state.opts);
+    const prices = Object.assign({}, state.amenity.prices);
     const ratios = JSON.parse(JSON.stringify(state.amenity.ratios));
     state = freshState(state.siteName, todayStr());
-    state.opts = opts; state.amenity.ratios = ratios;
-    saveState(); renderAll(); toast('已开启新班次', 'ok');
+    state.opts = opts; state.amenity.prices = prices; state.amenity.ratios = ratios; state.history = history;
+    saveState(); renderAll(); toast('已归档当班数据并开启新班次', 'ok');
   };
 
-  // 洗漱包签字与配比
   ['sigOpen1','sigOpen2','sigOpen3'].forEach((id, i) => document.getElementById(id).addEventListener('change', e => { state.amenity.signOpen[i] = e.target.value; saveState(); }));
   ['sigClose1','sigClose2','sigClose3'].forEach((id, i) => document.getElementById(id).addEventListener('change', e => { state.amenity.signClose[i] = e.target.value; saveState(); }));
-  document.getElementById('resetRatioBtn').onclick = () => { state.amenity.ratios = JSON.parse(JSON.stringify(DEFAULT_RATIOS)); saveState(); renderOverview(); renderAmenity(); toast('已恢复默认配比', 'ok'); };
+  document.getElementById('resetRatioBtn').onclick = () => {
+    state.amenity.prices = Object.assign({}, DEFAULT_PRICES);
+    state.amenity.ratios = JSON.parse(JSON.stringify(DEFAULT_RATIOS));
+    saveState(); renderOverview(); renderAmenity(); renderAnalytics(); toast('已恢复公示价目表默认', 'ok');
+  };
   document.getElementById('exportAmenityCsvBtn').onclick = () => {
-    const ded = calcAmenityDeductions();
-    const head = ['日期','单品','21:00期初实盘','套餐折算应扣','08:00理论结存','08:00实盘','差异','21:00签字','08:00签字'];
-    const rows = ITEMS.map(item => {
-      const op = Number(state.amenity.opening[item]) || 0, d = ded[item], theo = op - d;
-      const cl = state.amenity.closing[item];
-      return [state.shiftDate, item, op, d, theo, cl===''?'':cl, cl===''?'待盘':(Number(cl)-theo), state.amenity.signOpen.filter(Boolean).join('/'), state.amenity.signClose.filter(Boolean).join('/')];
-    });
-    download(`过夜洗漱包台账_${state.shiftDate}.csv`, '\uFEFF' + [head,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
-    toast('已导出洗漱包台账 CSV', 'ok');
+    const shop = calcShopMetrics();
+    const head = ['日期','类别','名称','期初实盘/单价','应扣/销量','理论结存/小计(元)','实盘','差异'];
+    const rows = [
+      ...PACKS.map(p => [state.shiftDate, '套餐销售', p.name, shop.byPack[p.key].price, shop.byPack[p.key].qty, shop.byPack[p.key].rev, '', '']),
+      ...ITEMS.map(it => {
+        const op = Number(state.amenity.opening[it]) || 0, d = shop.itemDed[it], theo = op - d, cl = state.amenity.closing[it];
+        return [state.shiftDate, '实物盘点', it, op, d, theo, cl===''?'':cl, cl===''?'待盘':(Number(cl)-theo)];
+      }),
+      [state.shiftDate, '服务人次', '淋浴服务(20分钟)', '', shop.showerCount, shop.showerCount * 20 + '分钟', '', '']
+    ];
+    download(`晚安小铺示例台账_${state.shiftDate}.csv`, '\uFEFF' + [head,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
+    toast('已导出晚安小铺 CSV', 'ok');
   };
   document.getElementById('printAmenityBtn').onclick = () => window.print();
 
-  // 异常事件
+  document.getElementById('exportBiCsvBtn').onclick = () => {
+    const series = getAnalyticsDataset(ui.biRange);
+    const head = ['日期','总客流','男','女','A区','B区女性','早班人数','满座率%','安睡单','轻睡单','舒睡单','无忧单','暖睡单','总单数','总营收元','淋浴人次','平均室温'];
+    const rows = series.map(d => {
+      const sd = d.sold || {};
+      return [d.date, d.pax, d.male, d.female, d.aPax, d.bPax, d.earlyCnt, d.peakOccRate, sd.anshui||0, sd.qingshui||0, sd.shushui||0, sd.wuyou||0, sd.nuanshui||0, d.orders, d.revenue, d.shower, d.avgTemp??''];
+    });
+    download(`客流与经营分析_${state.shiftDate}.csv`, '\uFEFF' + [head,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
+    toast('已导出经营分析 CSV', 'ok');
+  };
+
   document.getElementById('addIncBtn').onclick = () => {
     const type = document.getElementById('incType').value;
     const loc = document.getElementById('incLoc').value.trim();
@@ -2013,7 +2476,6 @@ pre.json-view{
     saveState(); beep('ok'); toast('已登记事件', 'ok'); renderPatrol(); renderLedger();
   };
 
-  // 接口与备份抽屉事件
   document.getElementById('optPendingCheck').onchange = e => { state.opts.pendingCheck = e.target.checked; saveState(); };
   document.getElementById('optSound').onchange = e => { state.opts.sound = e.target.checked; saveState(); };
   document.getElementById('simEnvOkBtn').onclick = () => { window.RestAreaAPI.updateEnvironment({ tempC: 24.8, humidity: 52 }); toast('已模拟 24.8℃ / 52%', 'ok'); };
@@ -2033,7 +2495,6 @@ pre.json-view{
       try {
         const obj = JSON.parse(String(reader.result));
         if (!obj || !obj.seats) throw new Error('格式错误');
-        if (demoBackup) { demoBackup = null; document.getElementById('demoBar').classList.remove('show'); }
         localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
         state = loadState(); renderAll(); toast('备份恢复成功', 'ok');
       } catch (err) { beep('err'); toast('备份文件无效', 'err'); }
@@ -2046,17 +2507,20 @@ pre.json-view{
     state = freshState(state.siteName, todayStr()); saveState(); renderAll(); toast('已清空数据');
   };
 
-  // 公开演示数据控制
   document.getElementById('resetDemoBtn').onclick = () => {
+    demoBackup = null;
     state = buildDemoState();
     ui.recommendedId = null; ui.hitId = null;
-    saveState(); renderAll();
-    toast('已重置为示例夜班数据', 'ok');
+    saveState();
+    renderAll();
+    toast('已重置为完整演示数据（含14天历史分析）', 'ok');
   };
   document.getElementById('blankDemoBtn').onclick = () => {
+    demoBackup = null;
     state = freshState('旅客过夜休息区 · 席位管理演示', todayStr());
     ui.recommendedId = null; ui.hitId = null;
-    saveState(); renderAll();
+    saveState();
+    renderAll();
     toast('已清空为空白体验状态');
   };
 
@@ -2068,23 +2532,16 @@ pre.json-view{
   }
 
   /* =========================================================
-   * 9. 预留扩展 API（温湿度 & 压力在位）
+   * 12. 预留扩展 API（温湿度 & 压力在位）
    * ========================================================= */
   window.RestAreaAPI = {
     getSeatsSnapshot: buildSnapshot,
     updateEnvironment({ tempC = null, humidity = null } = {}) {
-      state.env = {
-        tempC: tempC === null ? null : Number(tempC),
-        humidity: humidity === null ? null : Number(humidity),
-        updatedAt: nowHHMM()
-      };
+      state.env = { tempC: tempC === null ? null : Number(tempC), humidity: humidity === null ? null : Number(humidity), updatedAt: nowHHMM() };
       saveState(); renderOverview(); renderExt();
     },
     updateOccupancy(map = {}) {
-      if (map && typeof map === 'object') {
-        state.occSensor = Object.assign({}, state.occSensor, map);
-        saveState(); renderMap();
-      }
+      if (map && typeof map === 'object') { state.occSensor = Object.assign({}, state.occSensor, map); saveState(); renderMap(); }
     }
   };
 
